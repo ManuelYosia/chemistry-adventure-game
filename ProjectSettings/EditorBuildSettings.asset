@@ -6,8 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Game_/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/_Game_/Scenes/Home.unity
+    guid: ec4b18bd2c9716f438efb5294f7f7be7
+  - enabled: 1
+    path: Assets/_Game_/Scenes/SelectMap.unity
+    guid: 8c75dd700a2e40142a40bafd4011102f
+  - enabled: 1
+    path: Assets/_Game_/Scenes/SchoolMap.unity
+    guid: 5a5b69cf4e3317d4da9c875fd84ec00d
+  - enabled: 1
+    path: Assets/_Game_/Scenes/CityMap.unity
+    guid: cd335a54450687447aae6d112f58a7d6
+  - enabled: 1
+    path: Assets/_Game_/Scenes/ForestMap.unity
+    guid: f463c45435d611947861b40c68a77ee7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
