@@ -1,24 +1,32 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public Rigidbody2D rb;
     public int speed;
+    public InputAction playerControls;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    Vector2 movementDirection = Vector2.zero;
+
+    void OnEnable()
     {
-        
+        playerControls.Enable();
+    }
+
+    void onDisable()
+    {
+        playerControls.Disable();
     }
 
     // Update is called once per frame
     void Update()
     {
+        movementDirection = playerControls.ReadValue<Vector2>();
+    }
 
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
-
-        Vector2 movement = new Vector2(horizontal, vertical);
-
-        transform.Translate(movement * speed * Time.deltaTime);
+    void FixedUpdate()
+    {
+        rb.linearVelocity = new Vector2(movementDirection.x * speed, movementDirection.y * speed);
     }
 }

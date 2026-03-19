@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Walls
+  - Interactable
+  - NPC
   layers:
   - Default
   - TransparentFX
@@ -14,7 +16,7 @@ TagManager:
   - UI
   - Floor
   - Walls
-  - 
+  - Interactable
   - 
   - 
   - 
@@ -48,7 +50,13 @@ TagManager:
   - name: Walls
     uniqueID: 1696322071
     locked: 0
-  - name: Player
+  - name: Door
+    uniqueID: 3902442047
+    locked: 0
+  - name: Interactable
+    uniqueID: 2723097459
+    locked: 0
+  - name: Character
     uniqueID: 2380847013
     locked: 0
   m_RenderingLayers:
