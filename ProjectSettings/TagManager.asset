@@ -53,6 +53,9 @@ TagManager:
   - name: Door
     uniqueID: 3902442047
     locked: 0
+  - name: Accesories
+    uniqueID: 1892459255
+    locked: 0
   - name: Interactable
     uniqueID: 2723097459
     locked: 0
