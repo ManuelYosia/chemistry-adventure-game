@@ -3,7 +3,8 @@ using UnityEngine;
 public class Main : MonoBehaviour
 {
     public static Main Instance;
-    private ApiManager ApiManager;
+    public static ApiManager ApiManager;
+    public static GameManager GameManager;
 
     void Awake()
     {
@@ -14,11 +15,9 @@ public class Main : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
-    }
 
-    void Start()
-    {
         ApiManager = GetComponent<ApiManager>();
+        GameManager = GetComponent<GameManager>();
     }
 
 

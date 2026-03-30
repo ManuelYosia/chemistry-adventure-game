@@ -2,16 +2,14 @@ using UnityEngine;
 
 public class SceneManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+    public void Play()
     {
-        
+        if (PlayerPrefs.HasKey("token"))
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap");
+        }
+       
     }
 
     public void NextScene(string sceneName)
