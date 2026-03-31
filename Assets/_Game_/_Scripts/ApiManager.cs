@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Networking;
+using static UnityEngine.Audio.ProcessorInstance;
 
 public class ApiManager : MonoBehaviour
 {
@@ -58,25 +59,31 @@ public class ApiManager : MonoBehaviour
         }
     }
 
-    public IEnumerator Index()
+    public IEnumerator GetUser<TResponse>(Action<TResponse> onSuccess)
     {
-        UnityWebRequest www = UnityWebRequest.Get(baseUrl);
+        UnityWebRequest www = UnityWebRequest.Get(baseUrl + "user");
+
+        Debug.Log(PlayerPrefs.GetString("token"));
+
+        www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
+        www.SetRequestHeader("content-type", "application/json");
+
         yield return www.SendWebRequest();
 
-        if (www.result != UnityWebRequest.Result.Success)
+        if (www.result == UnityWebRequest.Result.Success)
         {
-            Debug.Log(www.error);
+            string json = www.downloadHandler.text;
+            TResponse response = JsonUtility.FromJson<TResponse>(json);
+
+            Debug.Log(json);
+
+
+            onSuccess?.Invoke(response);
         }
         else
         {
-            // Show results as text
-            Debug.Log(www.downloadHandler.text);
+            Debug.Log(www.error);
         }
     }
 
-    public class User
-    {
-        public string userToken;
-        public string username;
-    }
 }

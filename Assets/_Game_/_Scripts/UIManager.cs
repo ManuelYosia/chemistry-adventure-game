@@ -17,20 +17,11 @@ public class UIManager : MonoBehaviour
         {
             authButtons.SetActive(false);
             profileContainer.SetActive(true);
-            GetProfile();
         }
         else {
             authButtons.SetActive(true);
             profileContainer.SetActive(false);
             
         }
-    }
-
-    void GetProfile()
-    {
-
-
-        profileContainer.GetComponentsInChildren<Text>()[0].text =  PlayerPrefs.GetString("username");
-        profileContainer.GetComponentsInChildren<Text>()[1].text = "Level 1-1";
     }
 }
