@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1971689529172774520, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
       propertyPath: m_Text
-      value: 1/3
+      value: 0/3
       objectReference: {fileID: 0}
     - target: {fileID: 2647967384139772540, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
       propertyPath: m_Name

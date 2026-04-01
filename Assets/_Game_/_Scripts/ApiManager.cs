@@ -61,29 +61,49 @@ public class ApiManager : MonoBehaviour
 
     public IEnumerator GetUser<TResponse>(Action<TResponse> onSuccess)
     {
-        UnityWebRequest www = UnityWebRequest.Get(baseUrl + "user");
 
-        Debug.Log(PlayerPrefs.GetString("token"));
-
-        www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
-        www.SetRequestHeader("content-type", "application/json");
-
-        yield return www.SendWebRequest();
-
-        if (www.result == UnityWebRequest.Result.Success)
+        using (UnityWebRequest www = UnityWebRequest.Get(baseUrl + "user"))
         {
-            string json = www.downloadHandler.text;
-            TResponse response = JsonUtility.FromJson<TResponse>(json);
+            www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
+            www.SetRequestHeader("content-type", "application/json");
 
-            Debug.Log(json);
+            yield return www.SendWebRequest();
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                string json = www.downloadHandler.text;
+                TResponse response = JsonUtility.FromJson<TResponse>(json);
 
-
-            onSuccess?.Invoke(response);
+                onSuccess?.Invoke(response);
+            }
+            else
+            {
+                Debug.Log(www.error);
+            }
         }
-        else
-        {
-            Debug.Log(www.error);
-        }
+
     }
 
+    public IEnumerator GetPlayerProgress<TResponse>(Action<TResponse> onSuccess)
+    {
+
+        using (UnityWebRequest www = UnityWebRequest.Get(baseUrl + "user"))
+        {
+            www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
+            www.SetRequestHeader("content-type", "application/json");
+
+            yield return www.SendWebRequest();
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                string json = www.downloadHandler.text;
+                TResponse response = JsonUtility.FromJson<TResponse>(json);
+
+                onSuccess?.Invoke(response);
+            }
+            else
+            {
+                Debug.Log(www.error);
+            }
+        }
+
+    }
 }
