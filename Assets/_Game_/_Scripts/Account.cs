@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,21 +29,12 @@ public class Account : MonoBehaviour
         public User data;
     }
 
-    private void Start()
+    private void OnEnable()
     {
         if(PlayerPrefs.HasKey("token"))
         {
             StartCoroutine(Main.ApiManager.GetUser<GetUserResponse>(OnGetUserSuccess));
         }
-    }
-
-    private void Update()
-    {
-        if(PlayerPrefs.HasKey("token"))
-        {
-            StartCoroutine(Main.ApiManager.GetUser<GetUserResponse>(OnGetUserSuccess));
-        }
-
     }
 
     private void OnGetUserSuccess(GetUserResponse response)

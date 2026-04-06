@@ -8,5 +8,7 @@ public class MapData : ScriptableObject
     public string mapName;
     public Sprite thumbnail;
     public List<LevelData> levels;
+    public string sceneName;
+
 
 }

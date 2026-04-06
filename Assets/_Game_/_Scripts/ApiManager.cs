@@ -62,7 +62,31 @@ public class ApiManager : MonoBehaviour
     public IEnumerator GetUser<TResponse>(Action<TResponse> onSuccess)
     {
 
-        using (UnityWebRequest www = UnityWebRequest.Get(baseUrl + "user"))
+        UnityWebRequest www = UnityWebRequest.Get(baseUrl + "user");
+        
+        www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
+        www.SetRequestHeader("content-type", "application/json");
+
+        yield return www.SendWebRequest();
+        if (www.result == UnityWebRequest.Result.Success)
+        {
+            string json = www.downloadHandler.text;
+            TResponse response = JsonUtility.FromJson<TResponse>(json);
+
+            onSuccess?.Invoke(response);
+        }
+        else
+        {
+            Debug.Log(www.error);
+        }
+        
+
+    }
+
+    public IEnumerator GetPlayerProgress<TResponse>(Action<TResponse> onSuccess)
+    {
+
+        using (UnityWebRequest www = UnityWebRequest.Get(baseUrl + "progress"))
         {
             www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
             www.SetRequestHeader("content-type", "application/json");
@@ -83,10 +107,10 @@ public class ApiManager : MonoBehaviour
 
     }
 
-    public IEnumerator GetPlayerProgress<TResponse>(Action<TResponse> onSuccess)
+    public IEnumerator GetPlayerMapData<TResponse>(Action<TResponse> onSuccess)
     {
 
-        using (UnityWebRequest www = UnityWebRequest.Get(baseUrl + "user"))
+        using (UnityWebRequest www = UnityWebRequest.Get(baseUrl + "level-result/map-stars"))
         {
             www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
             www.SetRequestHeader("content-type", "application/json");
@@ -104,6 +128,54 @@ public class ApiManager : MonoBehaviour
                 Debug.Log(www.error);
             }
         }
+    }
 
+    public IEnumerator SaveLevelResult<TResponse>(int mapId, int levelId, int score, int stars, bool isCompleted, bool isFinalLevel, Action<TResponse> onSuccess)
+    {
+        WWWForm form = new WWWForm();
+        form.AddField("map_id", mapId);
+        form.AddField("level_id", levelId);
+        form.AddField("score", score);
+        form.AddField("stars", stars);
+        form.AddField("is_completed", isCompleted ? 1 : 0);
+        form.AddField("is_final_level", isFinalLevel ? 1 : 0);
+
+        using (UnityWebRequest www = UnityWebRequest.Post(baseUrl + "level-result/save", form))
+        {
+            www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
+
+            yield return www.SendWebRequest();
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                string json = www.downloadHandler.text;
+                TResponse response = JsonUtility.FromJson<TResponse>(json);
+                onSuccess?.Invoke(response);
+            }
+            else
+            {
+                Debug.Log(www.error);
+            }
+        }
+    }
+
+    public IEnumerator GetMapLevelResults<TResponse>(int mapId, Action<TResponse> onSuccess)
+    {
+        string url = $"{baseUrl}level-result/map?map_id={mapId}";
+        using (UnityWebRequest www = UnityWebRequest.Get(url))
+        {
+            www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
+
+            yield return www.SendWebRequest();
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                string json = www.downloadHandler.text;
+                TResponse response = JsonUtility.FromJson<TResponse>(json);
+                onSuccess?.Invoke(response);
+            }
+            else
+            {
+                Debug.Log(www.error);
+            }
+        }
     }
 }
