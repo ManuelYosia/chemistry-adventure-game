@@ -1,138 +1,234 @@
-# Chemistry Adventure Game - GitHub Issues
-
-Here is the breakdown of the Unity Implementation Plan into actionable GitHub Issues, following your requested format.
+# GitHub Issues — Dialogue, Task & Timer System
 
 ---
 
-### Issue 1: [Module 1] Stabilize Core System & API Infrastructure
-- **Description:** Handle global system access, startup flow, scene persistence, and API communication. This foundational module ensures all other game systems have reliable service locations.
-- **Tasks:**
-  - [ ] Stabilize `Main.cs` singleton behavior.
-  - [ ] Ensure `ApiManager.cs` is globally accessible via `Main.cs`.
-  - [ ] Ensure `GameManager.cs` survives scene changes safely.
-  - [ ] Consolidate session logic into `SessionManager.cs` and `LevelSessionManager.cs`.
-  - [ ] Guarantee active map and level state persistence.
-- **Goals:** Produce a stable global system where login data persists, scenes change safely, and the API can be securely accessed from any gameplay module.
+## Issue #1 — Create DialogueData ScriptableObject
+
+### Description
+Create a new `DialogueData` ScriptableObject that stores sequential dialogue lines for NPC conversations. This is the data foundation for the entire dialogue system — every professor interaction references a `DialogueData` asset.
+
+### Task List
+- [ ] Create `DialogueData.cs` in `Assets/_Game_/_Scripts/`
+- [ ] Add fields: `speakerName` (string), `speakerPortrait` (Sprite), `lines` (string array with TextArea attribute)
+- [ ] Add `CreateAssetMenu` attribute with menu path `Scriptable Objects/DialogueData`
+- [ ] Verify asset can be created via `Right-click → Create → Scriptable Objects → DialogueData` in Unity Editor
+
+### Goals
+- A reusable data container for dialogue that can be assigned to any NPC or level
+- Dialogue content is fully editable from the Inspector without touching code
 
 ---
 
-### Issue 2: [Module 2] Implement Authentication System
-- **Description:** Provide a secure gateway for users to create accounts, log in to existing ones, and manage their session state to access the restricted game components.
-- **Tasks:**
-  - [ ] Validate registration form input and hook up the `POST /register` API.
-  - [ ] Validate login inputs, route the `POST /login` API, and store the returned token locally.
-  - [ ] Clear inputs and handle error/success feedback gracefully.
-  - [ ] Auto-validate tokens on game startup to auto-login the player.
-  - [ ] Fetch the user profile upon successful login using `GET /user`.
-  - [ ] Support a standard session logout flow.
-- **Goals:** A fully operational authentication flow allowing frictionless user entry, account profiling, and automated session loading.
+## Issue #2 — Update LevelData with Dialogue and Timer Configuration
+
+### Description
+Extend the existing `LevelData` ScriptableObject to include references to intro/completion dialogues and timer configuration fields. This connects each level to its dialogue content and timer rules.
+
+### Task List
+- [ ] Add `introDialogue` field (type `DialogueData`) — the professor's task explanation dialogue
+- [ ] Add `completionDialogue` field (type `DialogueData`) — the professor's congratulation dialogue
+- [ ] Add `timerDuration` field (float, default 300f) — countdown duration in seconds
+- [ ] Add `wrongPenalty` field (float, default 20f) — seconds deducted for wrong compound
+- [ ] Add `bonusTime` field (float, default 60f) — seconds added for article/bonus puzzle
+- [ ] Verify existing `LevelData` assets still load correctly after modification (no data loss)
+
+### Goals
+- Each level's dialogue and timer behavior is fully configurable from the Inspector
+- Default values match the project design spec (5 min timer, -20s penalty, +60s bonus)
 
 ---
 
-### Issue 3: [Module 3] Implement Progression System (Map & Levels)
-- **Description:** Control and visually update player progression through maps and levels based strictly on their progress records retrieved from the backend API.
-- **Tasks:**
-  - [ ] Fetch highest unlocked map and level using `GET /progress`.
-  - [ ] Visually unlock valid map/level cards and disable interaction on locked maps/levels.
-  - [ ] Fetch and display stars for each unlocked map via `GET /level-result/map-stars`.
-  - [ ] Optimize `LevelManager.cs` by migrating API calls from `Update()` to `Start()` or `OnEnable()`.
-- **Goals:** A functional progression gateway where the player is restricted to only their unlocked content, accurately calculating and displaying earned stars.
+## Issue #3 — Implement Dialogue System (DialogueManager + DialogueUI)
+
+### Description
+Build the core dialogue playback system. `DialogueManager` handles sequencing and state, while `DialogueUI` handles the visual presentation with a typewriter text effect. All dialogue auto-plays when triggered — the player clicks to advance through lines.
+
+### Task List
+- [ ] Create `DialogueManager.cs` as a scene-level singleton
+- [ ] Implement `StartDialogue(DialogueData data, System.Action onComplete)` method
+- [ ] Implement `AdvanceLine()` method — complete typewriter if mid-reveal, else show next line
+- [ ] Implement `IsDialogueActive` property
+- [ ] Add C# events: `onDialogueStart`, `onDialogueEnd`
+- [ ] Freeze player movement on dialogue start, unfreeze on dialogue end
+- [ ] Create `DialogueUI.cs` for visual presentation
+- [ ] Implement typewriter text effect (character-by-character reveal at configurable speed)
+- [ ] Show/hide dialogue panel based on `DialogueManager` events
+- [ ] Display speaker name, portrait, and current dialogue line
+- [ ] Add continue indicator (▼ arrow with pulse animation)
+- [ ] Handle click input to call `DialogueManager.AdvanceLine()`
+- [ ] Design and build `DialoguePanel` prefab in Unity Editor (anchored bottom of screen)
+
+### Goals
+- Dialogue plays line-by-line with a polished typewriter effect
+- Player movement is frozen while dialogue is active
+- The system fires events that other systems (timer, etc.) can subscribe to
+- Panel hides automatically after the last line
 
 ---
 
-### Issue 4: [Module 4] Setup Chemistry Content Data (ScriptableObjects)
-- **Description:** Establish a scalable, code-free data structure for managing chemistry level components (elements, compounds, and challenge logic).
-- **Tasks:**
-  - [ ] Create `ElementData` ScriptableObjects encompassing atomic symbols, names, and icons.
-  - [ ] Create `CompoundData` ScriptableObjects encompassing formulas, bonds, and correct element requirements.
-  - [ ] Create `QuestionData` defining the prompt text, specific hints, target compounds, and available elements pool.
-  - [ ] Map all logic securely inside the Unity Inspector and link specific scenes to appropriate `LevelData`.
-- **Goals:** Build a robust, reusable content system allowing levels to pull specific elements and questions from isolated data files without requiring codebase modifications.
+## Issue #4 — Add Player Movement Freeze During Dialogue
+
+### Description
+Modify `PlayerMovement.cs` to support freezing/unfreezing player movement. When a dialogue box is active, the player must not be able to move. The `DialogueManager` will call `SetFrozen(true/false)`.
+
+### Task List
+- [ ] Add `private bool isFrozen` field to `PlayerMovement.cs`
+- [ ] Add `public void SetFrozen(bool frozen)` method
+- [ ] When frozen: set velocity to zero, skip input reading in `Update()`
+- [ ] When unfrozen: resume normal input reading
+- [ ] Verify player stops immediately when frozen (no slide/drift)
+
+### Goals
+- Player cannot move while any dialogue box is active
+- Movement resumes cleanly after dialogue ends with no side effects
 
 ---
 
-### Issue 5: [Module 5] Develop World Exploration & NPC Interaction
-- **Description:** Implement the interactive playable hub layer. Players must be able to explore the level, interact with guides, collect items, and face standard exploration boundaries.
-- **Tasks:**
-  - [ ] Complete `PlayerMovement.cs` confirming 2D movement, physical boundaries, and facing animations utilizing the new Unity Input System.
-  - [ ] Block player movement securely during active dialogues or popups.
-  - [ ] Connect `NPCInteraction.cs` so players can converse with the professor.
-  - [ ] Implement `CollectableItem.cs` spreading collectable elements within the scene.
-  - [ ] Establish basic barrier/hazard functionality via `Obstacle.cs`.
-- **Goals:** Deliver a polished interactive exploration sequence before engaging the workspace—the player can move, talk to NPCs, navigate hurdles, and harvest required elements.
+## Issue #5 — Implement Task State Manager
+
+### Description
+Create `TaskManager.cs` — a lightweight state tracker that tracks whether the player has received their task from the professor and whether they've completed it. Other systems (combiner, timer, save result) subscribe to its events.
+
+### Task List
+- [ ] Create `TaskManager.cs` as a scene-level singleton
+- [ ] Define `TaskState` enum: `None`, `Active`, `Completed`
+- [ ] Implement `CurrentState` property
+- [ ] Implement `CurrentLevelData` property (set when task assigned)
+- [ ] Implement `AssignTask(LevelData level)` method — transitions state from `None` to `Active`
+- [ ] Implement `CompleteTask()` method — transitions state from `Active` to `Completed`
+- [ ] Add C# events: `onTaskAssigned`, `onTaskCompleted`
+- [ ] Prevent invalid state transitions (e.g., can't complete a task that hasn't been assigned)
+
+### Goals
+- Single source of truth for "what phase is the player in" within a level
+- Clean event-based hooks for timer, combiner, and save systems to subscribe to
 
 ---
 
-### Issue 6: [Module 6] Implement Dialogue & Task System
-- **Description:** Guide the player by delivering the learning objectives and gameplay instructions via standard dialogue logic with the professor NPC.
-- **Tasks:**
-  - [ ] Implement `DialogueManager.cs` to handle popup sequencing.
-  - [ ] Trigger chemistry tasks dynamically via `TaskManager.cs` after dialogue finishes.
-  - [ ] Deliver the specific target compound objective accurately.
-  - [ ] Connect any necessary chemistry hints or informative article clues natively into the dialogue box.
-- **Goals:** A responsive instruction system that contextualizes the player's primary goal, bridging narrative NPC elements naturally into the actionable task.
+## Issue #6 — Implement NPC Auto-Trigger Interaction
+
+### Description
+Create `NPCInteraction.cs` extending the existing `Interactable` base class. When the player walks into the NPC's trigger zone, the intro dialogue starts automatically — no button press required. After dialogue completes, the task is assigned via `TaskManager`.
+
+### Task List
+- [ ] Create `NPCInteraction.cs` extending `Interactable`
+- [ ] Add `LevelData` reference field (assigned in Inspector)
+- [ ] Implement `OnTriggerEnter2D` to detect player entering trigger zone
+- [ ] On trigger enter: call `Interact()` automatically
+- [ ] In `Interact()`: call `DialogueManager.StartDialogue(levelData.introDialogue)`
+- [ ] On dialogue complete callback: call `TaskManager.Instance.AssignTask(levelData)`
+- [ ] Add guard: skip interaction if `TaskManager.CurrentState != None` (prevent re-trigger)
+- [ ] Add guard: skip if `DialogueManager.IsDialogueActive` (prevent overlap)
+- [ ] Add `CircleCollider2D` (Is Trigger) to NPC prefab in Unity Editor
+- [ ] Wire `NPCInteraction` component to existing `NPC.prefab`
+
+### Goals
+- Dialogue triggers seamlessly when the player approaches the professor
+- Task is assigned automatically after the professor finishes talking
+- No duplicate triggers or dialogue overlaps
 
 ---
 
-### Issue 7: [Module 7] Build Chemistry Workspace System
-- **Description:** Create the core interaction phase—an interactive sandbox workspace enabling drag-and-drop mechanics to sequence chemistry elements and define specific bond arrays.
-- **Tasks:**
-  - [ ] Equip items with `DraggableItem.cs` mechanics.
-  - [ ] Equip designated grids with `DropableSlot.cs` and `DropableArea.cs`.
-  - [ ] Restrict duplicate and invalid placements effectively via `WorkspaceManager.cs`.
-  - [ ] Enable atom-coupling with variable single, double, and triple bond tracking utilizing `BondConnector.cs`.
-- **Goals:** A tactile drag-and-drop interface capable of visually recording precisely what chemical structure the player attempts to forge in real time.
+## Issue #7 — Implement Timer System
+
+### Description
+Create `TimerManager.cs` — a countdown timer that starts when the task is assigned, pauses during dialogue, and supports time bonuses and penalties. When time runs out, the level fails.
+
+### Task List
+- [ ] Create `TimerManager.cs` as a scene-level singleton
+- [ ] Implement countdown from configurable duration (reads from `LevelData.timerDuration`)
+- [ ] Implement `StartTimer(float duration)` method
+- [ ] Implement `PauseTimer()` and `ResumeTimer()` methods
+- [ ] Implement `StopTimer()` method (freezes remaining time for score calculation)
+- [ ] Implement `AddTime(float seconds)` for article/bonus rewards (+60s)
+- [ ] Implement `DeductTime(float seconds)` for wrong compound penalty (-20s)
+- [ ] Expose `RemainingTime`, `MaxTime`, `IsRunning`, `IsPaused` properties
+- [ ] Add C# events: `onTimerStart`, `onTimerStop`, `onTimeUp`
+- [ ] Subscribe to `TaskManager.onTaskAssigned` → start timer
+- [ ] Subscribe to `DialogueManager.onDialogueStart` → pause timer
+- [ ] Subscribe to `DialogueManager.onDialogueEnd` → resume timer
+- [ ] Fire `onTimeUp` when remaining time reaches 0 (level failed)
+- [ ] Clamp remaining time to 0 (no negative values)
+
+### Goals
+- Timer counts down accurately during gameplay
+- Timer pauses cleanly during any dialogue and resumes from the same point
+- Bonus/penalty time modifications work correctly
+- Level fails automatically when time runs out
 
 ---
 
-### Issue 8: [Module 8] Implement Compound Validation System
-- **Description:** Establish an automated checker to evaluate the final chemistry configuration placed on the workspace, determining whether it represents the required structure.
-- **Tasks:**
-  - [ ] Connect `CompoundValidator.cs` to intercept the submitted structure.
-  - [ ] Validate elements populated against the allowed elements listed in `QuestionData`.
-  - [ ] Verify atom counts structurally against data in `CompoundData`.
-  - [ ] Check geometric bond values against expected correct answers.
-- **Goals:** A strict framework returning conclusive pass or fail states instantly when comparing player input versus the ScriptableObject reference data.
+## Issue #8 — Implement Score and Star Calculation
+
+### Description
+Create `ScoreManager.cs` that calculates the player's final score and star rating when a level is completed. Score is based on remaining time plus bonus points earned.
+
+### Task List
+- [ ] Create `ScoreManager.cs` as a scene-level singleton
+- [ ] Implement `BonusPoints` property (tracks bonus points earned during level)
+- [ ] Implement `AddBonusPoint(int points)` method (+1 for article puzzle)
+- [ ] Implement `CalculateResult()` method — computes final score and star rating
+- [ ] Score formula: `FinalScore = RemainingTimeSeconds + (BonusPoints × Multiplier)`
+- [ ] Star thresholds: 3 stars (≥70% max), 2 stars (≥40% max), 1 star (completed), 0 stars (failed)
+- [ ] Expose `FinalScore`, `Stars` properties
+- [ ] Add C# event: `onResultCalculated(int stars, float score, int bonus)`
+- [ ] Subscribe to `TaskManager.onTaskCompleted` → call `CalculateResult()`
+
+### Goals
+- Score is calculated accurately based on time + bonus
+- Star rating provides meaningful performance feedback
+- Result data is ready to be sent to the backend save endpoint
 
 ---
 
-### Issue 9: [Module 9] Implement Timer & Score System
-- **Description:** Create a pressure-based scoring system measuring the player's performance accuracy and speed against predefined challenge standards.
-- **Tasks:**
-  - [ ] Setup `TimerManager.cs` starting exactly at the task acceptance (default 5 minutes).
-  - [ ] Enable bonus time functions (+1 minute config) for finding hints.
-  - [ ] Enable error penalty functions (-20 seconds) for fielding a wrong compound.
-  - [ ] Route all final stats strictly toward `ScoreManager.cs` calculating remaining time, total bonus, and total penalties.
-  - [ ] Attribute final score logically mapping to: 3-star, 2-star, 1-star, or fail bracket.
-- **Goals:** A functional HUD and calculator accurately distributing stress and rewards based strictly on speed and correctness.
+## Issue #9 — Implement Level HUD (Timer + Score Display)
+
+### Description
+Create `HUDManager.cs` that displays the countdown timer and bonus points on screen during gameplay. Timer text changes color as time gets low to create urgency.
+
+### Task List
+- [ ] Create `HUDManager.cs` as a MonoBehaviour
+- [ ] Add TextMeshProUGUI references for timer text and bonus text
+- [ ] Read `TimerManager.RemainingTime` every frame and display as MM:SS format
+- [ ] Implement timer color rules: green (>120s), yellow (60-120s), red (<60s)
+- [ ] Add pulse animation on timer text when under 60 seconds
+- [ ] Update bonus point display when `ScoreManager.BonusPoints` changes
+- [ ] Show HUD when `TaskManager.CurrentState == Active`, hide otherwise
+- [ ] Design and build `HUDPanel` prefab in Unity Editor (anchored top of screen)
+- [ ] Add timer icon and bonus/star icon to the HUD layout
+
+### Goals
+- Player always sees how much time remains during gameplay
+- Visual urgency increases as time runs low (color + animation)
+- HUD is clean and non-intrusive
 
 ---
 
-### Issue 10: [Module 10] Design Result & Feedback Screens
-- **Description:** Generate the immediate visual feedback loops responding to the completion, expiration, verification, or failure states of any challenge.
-- **Tasks:**
-  - [ ] Trigger correct answer or incorrect answer feedback popups via `ResultUI.cs`.
-  - [ ] Trigger a failure explosion/timeout UI when the active timer stops.
-  - [ ] Summarize the active score, stars gained, and next action options globally utilizing `PopupManager.cs`.
-- **Goals:** Provide definitive, well-designed end-state wrap-ups to ensure players definitively know exactly what outcome they achieved.
+## Issue #10 — Scene Wiring and Integration Testing
 
----
+### Description
+Wire all new managers and prefabs into the School Level 1 scene and run integration tests to verify the complete flow works end-to-end.
 
-### Issue 11: [Module 11] Establish Save Result Integration
-- **Description:** Implement secure bidirectional communication saving end-state level results actively into the remote MySQL Database backend and resetting local progression statuses.
-- **Tasks:**
-  - [ ] Compile the final score, stars, and completion state into a localized payload utilizing `LevelSessionManager.cs` or `ProgressManager.cs`.
-  - [ ] Execute `POST /level-result/save` linking via `ApiManager.cs`.
-  - [ ] Execute `GET /progress` via `ApiManager.cs` instantly upon successful save execution.
-  - [ ] Safely authorize the transition unlocking sequential level instances contextually.
-- **Goals:** Guaranteed backend persistence saving accurate representations of game events, permanently registering newly gained star assets and enabling logical progression.
+### Task List
+- [ ] Create DialogueData assets for School Level 1 (intro + completion)
+- [ ] Assign dialogue assets to `SchoolMap/Level1.asset` LevelData
+- [ ] Set timer config on LevelData (300s default, 20s penalty, 60s bonus)
+- [ ] Add `DialogueManager` GameObject to Corridor scene
+- [ ] Add `TaskManager` GameObject to Corridor scene
+- [ ] Add `TimerManager` GameObject to Corridor scene
+- [ ] Add `ScoreManager` GameObject to Corridor scene
+- [ ] Place `DialoguePanel` prefab in scene Canvas
+- [ ] Place `HUDPanel` prefab in scene Canvas
+- [ ] Wire `NPCInteraction` on Professor NPC with LevelData reference
+- [ ] **Test:** Walk to NPC → dialogue auto-starts, player frozen
+- [ ] **Test:** Click through dialogue → task assigned, timer starts
+- [ ] **Test:** Trigger dialogue mid-timer → timer pauses
+- [ ] **Test:** Close dialogue → timer resumes
+- [ ] **Test:** Deduct/add time → values update correctly
+- [ ] **Test:** Let timer reach 0 → fail state triggers
+- [ ] **Test:** Complete task → score calculated, stars determined
+- [ ] **Test:** Walk into NPC again → no duplicate dialogue
 
----
-
-### Issue 12: [Module 12] Integrate Leaderboard System
-- **Description:** Formulate a competitive UI dashboard utilizing global player statistics extracted systematically from backend databases.
-- **Tasks:**
-  - [ ] Perform `GET /leaderboard/global` for worldwide overarching status.
-  - [ ] Perform `GET /leaderboard/level` indexing specialized rank subsets.
-  - [ ] Populate `LeaderboardUI.cs` components matching user names, ranks, and exact scores smoothly.
-- **Goals:** A seamless global performance comparison board generating active engagement without stalling other localized game operations.
+### Goals
+- All systems work together in a complete end-to-end flow
+- One fully working School level scene as the reference for replicating to other levels

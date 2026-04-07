@@ -205,6 +205,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard Variant (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3180282543701896013, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 320
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 282
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0000076293945
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1373362131}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NextScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: _Game_/Scenes/School/Level3/Corridor
+      objectReference: {fileID: 0}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -311,6 +343,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard Variant (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3110347988923365483, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1373362131}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NextScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: _Game_/Scenes/School/Level4/Corridor
+      objectReference: {fileID: 0}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -416,6 +464,22 @@ PrefabInstance:
     - target: {fileID: 3733610697070690145, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Name
       value: LevelCard Variant (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6662776489202701774, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1373362131}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NextScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: _Game_/Scenes/School/Level5/Corridor
       objectReference: {fileID: 0}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
@@ -816,6 +880,38 @@ PrefabInstance:
     - target: {fileID: 3733610697070690145, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Name
       value: LevelCard Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3338861281744521331, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 320
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 282
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1373362131}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NextScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: _Game_/Scenes/School/Level2/Corridor
       objectReference: {fileID: 0}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
@@ -1830,9 +1926,45 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard
       objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3917295195884708508, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
     - target: {fileID: 6428680943745624363, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Name
       value: LockedImage
+      objectReference: {fileID: 0}
+    - target: {fileID: 6428680943745624363, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 320
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 282
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.000015259
+      objectReference: {fileID: 0}
+    - target: {fileID: 6610679325215781907, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.000015259
+      objectReference: {fileID: 0}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1373362131}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NextScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: _Game_/Scenes/School/Level1/Corridor
       objectReference: {fileID: 0}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x

@@ -351,6 +351,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard Variant (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2022025557744214911, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -764,6 +768,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard Variant (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7903593551825789945, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1459,6 +1467,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard
       objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -7338299114928310112, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
     - target: {fileID: 6428680943745624363, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Name
       value: LockedImage
@@ -1624,6 +1636,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard Variant (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1527300793294500912, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1818,6 +1834,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5894387650398043154, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

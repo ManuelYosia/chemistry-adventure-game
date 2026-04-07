@@ -20,6 +20,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game_/Scenes/ForestMap.unity
     guid: f463c45435d611947861b40c68a77ee7
+  - enabled: 1
+    path: Assets/_Game_/Scenes/School/Level1/Corridor.unity
+    guid: 393da75cfdc62a74f9ed4db78457a4e7
+  - enabled: 1
+    path: Assets/_Game_/Scenes/School/Level1/LabRoom.unity
+    guid: 9d42c9efc16ee89459871170bf73b727
+  - enabled: 1
+    path: Assets/_Game_/Scenes/School/Level2/Corridor.unity
+    guid: a228e3fabbb114c4bb154e42a7f56eaa
+  - enabled: 1
+    path: Assets/_Game_/Scenes/School/Level2/LabRoom.unity
+    guid: d5431348f3674d244853f983348d2c3d
+  - enabled: 1
+    path: Assets/_Game_/Scenes/School/Level3/Corridor.unity
+    guid: b3ce98f3b63a5e544a69f27951127acf
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
