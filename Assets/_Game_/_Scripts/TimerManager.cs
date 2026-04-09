@@ -58,6 +58,7 @@ public class TimerManager : MonoBehaviour
         if (RemainingTime > 0)
         {
             RemainingTime -= Time.deltaTime;
+
             if (RemainingTime <= 0)
             {
                 RemainingTime = 0;

@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 73d148da86866c84e91575d0efad8250, type: 3}
-  m_Name: QuestionData`
+  m_Name: QuestionData1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
   QuestionID: 1
-  questionText: Do you know
-  hintText: In library
+  questionText: Kombinasikan unsur untuk mendapatkan gas hidrogen.
+  hintText: 
   correctAnswer: 
-  targetCompound: {fileID: 0}
+  targetCompound: {fileID: 11400000, guid: 19a6e20fb11987746a0a714a4196dec5, type: 2}

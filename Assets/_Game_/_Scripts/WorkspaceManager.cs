@@ -8,6 +8,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
     [SerializeField] private GameObject bondPrefab;
     [SerializeField] private Transform bondContainer;
+    [SerializeField] private GameObject workspaceUI;
 
     private List<CombinerNode> nodes = new List<CombinerNode>();
     private List<BondConnector> bonds = new List<BondConnector>();
@@ -21,6 +22,44 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         else Destroy(gameObject);
     }
 
+    private void Start()
+    {
+        if (workspaceUI != null) workspaceUI.SetActive(false);
+    }
+
+    public void OpenWorkspace()
+    {
+        if (workspaceUI != null) workspaceUI.SetActive(true);
+        
+        PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
+        if (player != null) player.SetFrozen(true);
+    }
+
+    public void CloseWorkspace()
+    {
+        if (workspaceUI != null) workspaceUI.SetActive(false);
+        
+        PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
+        if (player != null) player.SetFrozen(false);
+
+        ReturnElementsToInventory();
+    }
+
+    private void ReturnElementsToInventory()
+    {
+        if (InventoryManager.Instance != null)
+        {
+            foreach (var node in nodes)
+            {
+                if (node != null && node.elementData != null)
+                {
+                    InventoryManager.Instance.AddItem(node.elementData);
+                }
+            }
+        }
+        ClearWorkspace();
+    }
+
     public void OnDrop(PointerEventData eventData)
     {
         GameObject droppedObject = eventData.pointerDrag;
@@ -28,6 +67,9 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
         DraggableItem draggableItem = droppedObject.GetComponent<DraggableItem>();
         if (draggableItem == null) return;
+
+        // Restriction: Only raw elements can be dropped into the workspace!
+        if (draggableItem.elementData == null) return;
 
         // Add CombinerNode logic
         CombinerNode node = droppedObject.GetComponent<CombinerNode>();
@@ -38,7 +80,8 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
             nodes.Add(node);
         }
 
-        draggableItem.parentAfterDrag = transform;
+        // Parent the UI element to the UI Canvas, not the Manager GameObject
+        draggableItem.parentAfterDrag = workspaceUI != null ? workspaceUI.transform : transform;
         CheckValidation();
     }
 
@@ -111,6 +154,17 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 CancelActiveBond();
+            }
+        }
+        else
+        {
+            // If No active bond, Esc closes the workspace
+            if (activeBond == null && Input.GetKeyDown(KeyCode.Escape))
+            {
+                if (workspaceUI != null && workspaceUI.activeSelf)
+                {
+                    CloseWorkspace();
+                }
             }
         }
     }

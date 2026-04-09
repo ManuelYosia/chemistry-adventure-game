@@ -41,8 +41,28 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         if (eventData.button != PointerEventData.InputButton.Left && 
             eventData.button != PointerEventData.InputButton.Right) return;
 
-        Debug.Log("Dragging");
-        transform.position = Input.mousePosition;
+        Vector3 newPos = Input.mousePosition;
+
+        if (parentAfterDrag != null)
+        {
+            // If the element belongs to the workspace, keep it inside the workspace bounds
+            WorkspaceDropArea dropArea = parentAfterDrag.GetComponent<WorkspaceDropArea>();
+            if (dropArea != null)
+            {
+                RectTransform workspaceRect = parentAfterDrag.GetComponent<RectTransform>();
+                if (workspaceRect != null)
+                {
+                    Vector3[] corners = new Vector3[4];
+                    workspaceRect.GetWorldCorners(corners);
+                    
+                    // corners[0] is bottom-left, corners[2] is top-right
+                    newPos.x = Mathf.Clamp(newPos.x, corners[0].x, corners[2].x);
+                    newPos.y = Mathf.Clamp(newPos.y, corners[0].y, corners[2].y);
+                }
+            }
+        }
+
+        transform.position = newPos;
     }
 
     public void OnEndDrag(PointerEventData eventData)

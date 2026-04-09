@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class HUDManager : MonoBehaviour
 {
@@ -7,8 +8,8 @@ public class HUDManager : MonoBehaviour
 
     [Header("UI References")]
     [SerializeField] private GameObject hudPanel;
-    [SerializeField] private Text timerText;
-    [SerializeField] private Text bonusText;
+    [SerializeField] private TextMeshProUGUI timerText;
+    [SerializeField] private TextMeshProUGUI bonusText;
 
     [Header("Timer Settings")]
     [SerializeField] private Color normalColor = Color.green;
@@ -31,8 +32,10 @@ public class HUDManager : MonoBehaviour
         if (TaskManager.Instance == null || TimerManager.Instance == null) return;
 
         // Only show HUD when a task is active
-        bool shouldShow = TaskManager.Instance.CurrentState == TaskState.Active;
-        if (hudPanel.activeSelf != shouldShow)
+        TaskState currentState = TaskManager.Instance.CurrentState;
+        bool shouldShow = currentState == TaskState.Active;
+        
+        if (hudPanel != null && hudPanel.activeSelf != shouldShow)
         {
             hudPanel.SetActive(shouldShow);
         }
@@ -46,13 +49,19 @@ public class HUDManager : MonoBehaviour
 
     private void UpdateTimerDisplay()
     {
-        if (timerText == null || TimerManager.Instance == null) return;
+        if (TimerManager.Instance == null) return;
+        
+        if (timerText == null)
+        {
+            return;
+        }
 
         float time = TimerManager.Instance.RemainingTime;
         int minutes = Mathf.FloorToInt(time / 60);
         int seconds = Mathf.FloorToInt(time % 60);
 
-        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+        string timeStr = string.Format("{0:00}:{1:00}", minutes, seconds);
+        timerText.text = timeStr;
 
         // Color coding
         if (time > 120) timerText.color = normalColor;

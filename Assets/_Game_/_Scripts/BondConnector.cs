@@ -32,14 +32,14 @@ public class BondConnector : MonoBehaviour, IPointerDownHandler
     {
         startNode = node;
         IsDrawing = true;
-        rectTransform.position = node.transform.position;
+        rectTransform.position = GetNodeCenter(node);
     }
 
     public void FinishDrawing(CombinerNode node)
     {
         endNode = node;
         IsDrawing = false;
-        UpdateLine(node.transform.position);
+        UpdateLine(GetNodeCenter(node));
         
         // Check if bond already exists between these two
         // If so, increment level (Requirement: "repeat action to upgrade bond")
@@ -63,13 +63,43 @@ public class BondConnector : MonoBehaviour, IPointerDownHandler
                 }
             }
         }
+        else if (startNode != null && endNode != null)
+        {
+            // Dynamically track the atoms if they are dragged around
+            UpdateLine(GetNodeCenter(endNode));
+        }
+    }
+
+    private Vector3 GetNodeCenter(CombinerNode node)
+    {
+        if (node != null)
+        {
+            RectTransform rt = node.GetComponent<RectTransform>();
+            if (rt != null)
+            {
+                Vector3[] corners = new Vector3[4];
+                rt.GetWorldCorners(corners);
+                return (corners[0] + corners[2]) / 2f;
+            }
+            return node.transform.position;
+        }
+        return rectTransform.position;
     }
 
     private void UpdateLine(Vector3 targetPosition)
     {
-        Vector3 startPos = startNode.transform.position;
+        Vector3 startPos = GetNodeCenter(startNode);
+        rectTransform.position = startPos; // Crucial fix: tie the actual visual line's start position dynamically
+        
         Vector3 direction = targetPosition - startPos;
         float distance = direction.magnitude;
+
+        // When actively drawing tracking the mouse, shorten the visual line slightly 
+        // so it doesn't overlap the mouse cursor and block your clicks!
+        if (IsDrawing)
+        {
+            distance = Mathf.Max(0, distance - 5f);
+        }
 
         // Visual adjustment for thickness based on BondLevel
         float thickness = 4f * BondLevel;
@@ -83,7 +113,7 @@ public class BondConnector : MonoBehaviour, IPointerDownHandler
     {
         BondLevel++;
         if (BondLevel > 3) BondLevel = 1; // Double/Triple/Back to single
-        UpdateLine(endNode.transform.position);
+        UpdateLine(GetNodeCenter(endNode));
     }
 
     public void OnPointerDown(PointerEventData eventData)
