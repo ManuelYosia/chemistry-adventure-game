@@ -14,6 +14,11 @@ public class TaskManager : MonoBehaviour
 
     public TaskState CurrentState { get; private set; } = TaskState.None;
     public LevelData CurrentLevelData { get; private set; }
+    public int CurrentQuestionIndex { get; private set; } = 0;
+
+    public QuestionData CurrentQuestion => (CurrentLevelData != null && CurrentQuestionIndex < CurrentLevelData.questions.Count) 
+        ? CurrentLevelData.questions[CurrentQuestionIndex] 
+        : null;
 
     public event Action<LevelData> OnTaskAssigned;
     public event Action OnTaskCompleted;

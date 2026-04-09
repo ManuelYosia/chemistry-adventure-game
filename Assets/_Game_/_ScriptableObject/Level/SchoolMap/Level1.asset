@@ -12,6 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a710f32d3103d9a42b8a08afe292ec75, type: 3}
   m_Name: Level1
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  levelId: 0
-  unlockedByDefault: 0
-  questions: []
+  levelId: 1
+  unlockedByDefault: 1
+  questions:
+  - {fileID: 11400000, guid: 3573ddb5037a9534cb561c92c1c37dfa, type: 2}
+  dialogueData: {fileID: 11400000, guid: 2d210e1872354714dafec8788eaaecd2, type: 2}
+  timeLimit: 300
+  penaltyAmount: 20
+  bonusAmount: 60

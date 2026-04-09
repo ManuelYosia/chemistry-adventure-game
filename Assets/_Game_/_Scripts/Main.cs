@@ -4,7 +4,6 @@ public class Main : MonoBehaviour
 {
     public static Main Instance;
     public static ApiManager ApiManager;
-    public static GameManager GameManager;
 
     void Awake()
     {
@@ -17,7 +16,6 @@ public class Main : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         ApiManager = GetComponent<ApiManager>();
-        GameManager = GetComponent<GameManager>();
     }
 
 }

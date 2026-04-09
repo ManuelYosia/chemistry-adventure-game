@@ -9,4 +9,9 @@ public class CompoundData : ScriptableObject
     public string formula;
     public string bondType;
     public List<ElementData> elements;
+    public Sprite icon;
+    
+    [Header("Centrality Approach")]
+    public List<ElementData> centralElements;
+    public List<ElementData> peripheralElements;
 }

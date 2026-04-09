@@ -7,4 +7,5 @@ public class QuestionData : ScriptableObject
     public string questionText;
     public string hintText;
     public string correctAnswer;
+    public CompoundData targetCompound;
 }
