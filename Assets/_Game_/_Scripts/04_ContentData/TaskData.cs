@@ -14,6 +14,7 @@ public class TaskData : ScriptableObject
     
     [Header("Submission Settings")]
     public CompoundData targetCompound;
+    [TextArea(3, 5)] public string workspaceHint;
     public DialogueData successDialogue;
     
     [Header("Quiz Settings")]

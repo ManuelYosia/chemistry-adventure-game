@@ -12,6 +12,7 @@ public class QuizUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI questionText;
     [SerializeField] private Transform optionsContainer;
     [SerializeField] private GameObject optionButtonPrefab;
+    [SerializeField] private TextMeshProUGUI feedbackText;
 
     [Header("Hint UI")]
     [SerializeField] private Button hintButton;
@@ -21,6 +22,7 @@ public class QuizUI : MonoBehaviour
     private List<GameObject> activeButtons = new List<GameObject>();
     private QuestionData currentQuestion;
     private string currentHint;
+    private int wrongAnswerCount;
 
     public bool IsQuizActive => quizPanel != null && quizPanel.activeSelf;
 
@@ -45,10 +47,12 @@ public class QuizUI : MonoBehaviour
         currentQuestion = question;
         questionText.text = question.questionText;
         currentHint = question.hintText;
+        wrongAnswerCount = 0;
 
         if (hintButton != null) hintButton.gameObject.SetActive(false);
         if (hintDisplayContainer != null) hintDisplayContainer.SetActive(false);
         if (hintText != null) hintText.text = currentHint;
+        if (feedbackText != null) feedbackText.gameObject.SetActive(false);
 
         // Clear old buttons
         foreach (var btn in activeButtons) Destroy(btn);
@@ -110,15 +114,39 @@ public class QuizUI : MonoBehaviour
         }
         else
         {
-            Debug.Log($"<color=red>QuizUI: Wrong Answer!</color> Chosen: {index}, Correct: {current.correctOptionIndex}");
-            if (hintButton != null) hintButton.gameObject.SetActive(true);
+            wrongAnswerCount++;
+            Debug.Log($"<color=red>QuizUI: Wrong Answer!</color> Attempt: {wrongAnswerCount}. Chosen: {index}, Correct: {current.correctOptionIndex}");
+            
+            if (wrongAnswerCount >= 3 && hintButton != null)
+            {
+                hintButton.gameObject.SetActive(true);
+            }
 
             if (TimerManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
             {
                 TimerManager.Instance.DeductTime(TaskManager.Instance.CurrentLevelData.penaltyAmount);
             }
+
+            ShowFeedback("Jawaban Salah!");
         }
         // We could shake the screen or show a "Wrong" indicator
+    }
+
+    private void ShowFeedback(string message)
+    {
+        if (feedbackText == null) return;
+
+        feedbackText.text = message;
+        feedbackText.gameObject.SetActive(true);
+
+        // Cancel previous hide if player clicks rapidly
+        CancelInvoke(nameof(HideFeedback));
+        Invoke(nameof(HideFeedback), 2.0f);
+    }
+
+    private void HideFeedback()
+    {
+        if (feedbackText != null) feedbackText.gameObject.SetActive(false);
     }
 
     private void ToggleHint()

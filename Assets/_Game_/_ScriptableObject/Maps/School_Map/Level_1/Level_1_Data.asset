@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: 1
   unlockedByDefault: 1
-  dialogueData: {fileID: 11400000, guid: 380ec3b0b944dc343ba8eec23e2292d6, type: 2}
+  dialogueData: {fileID: 11400000, guid: ed5becc33e0c54e4297aee5d3781595a, type: 2}
   elementTriggers:
   - element: {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
-    dialogue: {fileID: 11400000, guid: 58475523edbfdfc45869e28370043971, type: 2}
+    dialogue: {fileID: 11400000, guid: 42fa5167b4763a44daa401de15d60edc, type: 2}
   compoundTriggers:
   - compound: {fileID: 11400000, guid: d147e0a2dbd947d45ac38e13077487a8, type: 2}
-    dialogue: {fileID: 11400000, guid: 082f0da1adbb2e5489ad882e85c0fb21, type: 2}
+    dialogue: {fileID: 11400000, guid: e36a51fcb8f7ade4f9bb3152b58ef783, type: 2}
   timeLimit: 300
   penaltyAmount: 20
   bonusAmount: 60

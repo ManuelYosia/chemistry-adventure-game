@@ -10,12 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c97d72f3883608479ae4f4f9067511e, type: 3}
-  m_Name: Task_3
+  m_Name: Task_1_2
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskId: 3
-  type: 0
+  taskId: 2
+  type: 2
   showTaskOnHUD: 1
-  hudDescription: Temui professor john dan berikan senyawa yang telah dibuat!
+  hudDescription: Buat senyawa H2 menggunakan combiner!
   targetCompound: {fileID: 11400000, guid: d147e0a2dbd947d45ac38e13077487a8, type: 2}
-  successDialogue: {fileID: 11400000, guid: f3ff2eaf5010c494ba4b11d2305ad636, type: 2}
   question: {fileID: 0}

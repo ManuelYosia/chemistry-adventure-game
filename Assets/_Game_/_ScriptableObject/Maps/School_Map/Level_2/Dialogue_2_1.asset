@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1120baad925650488d1edd0fb2d26f0, type: 3}
+  m_Name: Dialogue_2_1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  dialogueEntries:
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Hey perkenalkan aku john, professor di sekolah ini.
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Aku mau minta tolong nih. Cari unsur H dan stabilkan senyawa H2O
+  taskToAssign: {fileID: 11400000, guid: 66f63f26a1f155148bf25b5e32174e8f, type: 2}
+  quizToTrigger: {fileID: 0}
+  completesLevelOnEnd: 0

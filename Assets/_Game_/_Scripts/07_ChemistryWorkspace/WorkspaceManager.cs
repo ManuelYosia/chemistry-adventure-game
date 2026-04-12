@@ -12,6 +12,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
     [Header("Hint Settings")]
     [SerializeField] private GameObject hintPanel;
+    [SerializeField] private GameObject hintButton;
     [SerializeField] private TMPro.TextMeshProUGUI hintText;
 
     private List<CombinerNode> nodes = new List<CombinerNode>();
@@ -19,6 +20,9 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
     private BondConnector activeBond;
     private CombinerNode startNode;
+    private int wrongValidationCount;
+    private float lastPenaltyTime;
+    [SerializeField] private float penaltyCooldown = 3f;
 
     private void Awake()
     {
@@ -30,6 +34,17 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         if (workspaceUI != null) workspaceUI.SetActive(false);
         if (hintPanel != null) hintPanel.SetActive(false);
+        
+        if (hintButton != null)
+        {
+            UnityEngine.UI.Button btn = hintButton.GetComponent<UnityEngine.UI.Button>();
+            if (btn != null)
+            {
+                // Ensure no duplicates then add listener
+                btn.onClick.RemoveListener(ToggleValenceHint);
+                btn.onClick.AddListener(ToggleValenceHint);
+            }
+        }
     }
 
     public void OpenWorkspace()
@@ -39,6 +54,11 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
             workspaceUI.SetActive(true);
             if (bondContainer != null) bondContainer.SetAsFirstSibling();
         }
+
+        wrongValidationCount = 0;
+        lastPenaltyTime = -penaltyCooldown; // Allow immediate first penalty if needed
+        if (hintButton != null) hintButton.SetActive(false);
+        if (hintPanel != null) hintPanel.SetActive(false);
         
         PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
         if (player != null) player.SetFrozen(true);
@@ -216,6 +236,23 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         {
             HandleSuccess(target);
         }
+        else if (nodes.Count > 1 && bonds.Count > 0)
+        {
+            // Only count as a "real mistake" if the player has actually started bonding elements
+            wrongValidationCount++;
+            Debug.Log($"Workspace: Mistake {wrongValidationCount}/3 recorded.");
+
+            if (wrongValidationCount >= 3 && hintButton != null)
+            {
+                hintButton.SetActive(true);
+            }
+
+            // Apply time penalty immediately without cooldown
+            if (TimerManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
+            {
+                TimerManager.Instance.DeductTime(TaskManager.Instance.CurrentLevelData.penaltyAmount);
+            }
+        }
     }
 
     private void HandleSuccess(CompoundData target)
@@ -280,29 +317,48 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
     private void UpdateHintContent()
     {
-        if (hintText == null || TaskManager.Instance == null || TaskManager.Instance.CurrentLevelData == null) return;
+        if (hintText == null || TaskManager.Instance == null) return;
         
-        string content = "<b>Valence Electron Reference:</b>\n\n";
-        HashSet<ElementData> elements = new HashSet<ElementData>();
-        
-        // Find all elements required by triggers in this level
-        if (TaskManager.Instance.CurrentLevelData.elementTriggers != null)
+        string content = "";
+
+        // 1. Show Current Objective Hint
+        if (TaskManager.Instance.CurrentTask != null && TaskManager.Instance.CurrentTask.targetCompound != null)
         {
-            foreach (var trigger in TaskManager.Instance.CurrentLevelData.elementTriggers)
+            CompoundData target = TaskManager.Instance.CurrentTask.targetCompound;
+            content += $"<b>Tujuan Target:</b>\n";
+            content += $"Buat Senyawa <b>{target.compoundName}</b>\n";
+            content += $"Rumus Kimia: <color=yellow>{target.formula}</color>\n\n";
+
+            if (!string.IsNullOrEmpty(TaskManager.Instance.CurrentTask.workspaceHint))
             {
-                if (trigger.element != null) elements.Add(trigger.element);
+                content += $"<b>Petunjuk:</b> {TaskManager.Instance.CurrentTask.workspaceHint}\n\n";
             }
         }
 
-        if (TaskManager.Instance.CurrentLevelData.compoundTriggers != null)
+        content += "<b>Referensi Elektron Valensi:</b>\n\n";
+        HashSet<ElementData> elements = new HashSet<ElementData>();
+        
+        // Find all elements required by triggers in this level
+        if (TaskManager.Instance.CurrentLevelData != null)
         {
-            foreach (var trigger in TaskManager.Instance.CurrentLevelData.compoundTriggers)
+            if (TaskManager.Instance.CurrentLevelData.elementTriggers != null)
             {
-                if (trigger.compound != null && trigger.compound.elements != null)
+                foreach (var trigger in TaskManager.Instance.CurrentLevelData.elementTriggers)
                 {
-                    foreach (var el in trigger.compound.elements)
+                    if (trigger.element != null) elements.Add(trigger.element);
+                }
+            }
+
+            if (TaskManager.Instance.CurrentLevelData.compoundTriggers != null)
+            {
+                foreach (var trigger in TaskManager.Instance.CurrentLevelData.compoundTriggers)
+                {
+                    if (trigger.compound != null && trigger.compound.elements != null)
                     {
-                        if (el != null) elements.Add(el);
+                        foreach (var el in trigger.compound.elements)
+                        {
+                            if (el != null) elements.Add(el);
+                        }
                     }
                 }
             }
@@ -310,7 +366,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
         if (elements.Count == 0)
         {
-            content += "No data for current level.";
+            content += "Tidak ada data valensi untuk level saat ini.";
         }
         else
         {
