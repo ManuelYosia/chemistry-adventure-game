@@ -16,7 +16,6 @@ MonoBehaviour:
   unlockedByDefault: 1
   questions:
   - {fileID: 11400000, guid: 3573ddb5037a9534cb561c92c1c37dfa, type: 2}
-  - {fileID: 11400000, guid: 2979d366f255633448b9eafa83368b69, type: 2}
   dialogueData: {fileID: 11400000, guid: 2d210e1872354714dafec8788eaaecd2, type: 2}
   timeLimit: 300
   penaltyAmount: 20

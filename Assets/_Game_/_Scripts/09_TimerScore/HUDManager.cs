@@ -10,6 +10,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private GameObject hudPanel;
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private TextMeshProUGUI bonusText;
+    [SerializeField] private TextMeshProUGUI actionHintText;
 
     [Header("Timer Settings")]
     [SerializeField] private Color normalColor = Color.green;
@@ -25,15 +26,64 @@ public class HUDManager : MonoBehaviour
     private void Start()
     {
         if (hudPanel != null) hudPanel.SetActive(false);
+        if (actionHintText != null) actionHintText.text = "";
+
+        if (TaskManager.Instance != null)
+        {
+            TaskManager.Instance.OnTaskAssigned += HandleTaskAssigned;
+            TaskManager.Instance.OnTaskCompleted += HandleTaskCompleted;
+
+            // Check if there's already an active task (e.g., if HUD was initialized after the task started)
+            if (TaskManager.Instance.CurrentState == TaskState.Active && TaskManager.Instance.CurrentTask != null)
+            {
+                HandleTaskAssigned(TaskManager.Instance.CurrentTask);
+            }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (TaskManager.Instance != null)
+        {
+            TaskManager.Instance.OnTaskAssigned -= HandleTaskAssigned;
+            TaskManager.Instance.OnTaskCompleted -= HandleTaskCompleted;
+        }
+    }
+
+    public void SetActionHint(string text)
+    {
+        if (actionHintText != null)
+        {
+            actionHintText.text = text;
+        }
+    }
+
+    private void HandleTaskAssigned(TaskData task)
+    {
+        if (task != null && task.showTaskOnHUD)
+        {
+            SetActionHint(task.hudDescription);
+        }
+        else
+        {
+            SetActionHint("");
+            Debug.Log("HUDManager: No task assigned or task does not show on HUD");
+        }
+    }
+
+    private void HandleTaskCompleted()
+    {
+        SetActionHint("");
     }
 
     private void Update()
     {
         if (TaskManager.Instance == null || TimerManager.Instance == null) return;
 
-        // Only show HUD when a task is active
+        // Only show HUD when a task is active OR during a quiz
         TaskState currentState = TaskManager.Instance.CurrentState;
-        bool shouldShow = currentState == TaskState.Active;
+        bool isQuizActive = QuizUI.Instance != null && QuizUI.Instance.IsQuizActive;
+        bool shouldShow = currentState == TaskState.Active || isQuizActive;
         
         if (hudPanel != null && hudPanel.activeSelf != shouldShow)
         {

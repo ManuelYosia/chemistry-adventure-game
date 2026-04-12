@@ -33,6 +33,7 @@ public class BondConnector : MonoBehaviour, IPointerDownHandler
         startNode = node;
         IsDrawing = true;
         rectTransform.position = GetNodeCenter(node);
+        transform.SetAsFirstSibling(); // Ensure it stays behind element sprites
     }
 
     public void FinishDrawing(CombinerNode node)

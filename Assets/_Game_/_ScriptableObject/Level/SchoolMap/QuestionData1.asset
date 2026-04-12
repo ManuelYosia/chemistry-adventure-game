@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: QuestionData1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
   QuestionID: 1
-  questionText: Kombinasikan unsur untuk mendapatkan gas hidrogen.
+  type: 0
+  questionText: Buat senyawa hidrogen
   hintText: 
-  correctAnswer: 
-  targetCompound: {fileID: 11400000, guid: 9da8cab7435cff845aa233f11ec358be, type: 2}
+  displayActionHint: 1
+  targetCompound: {fileID: 11400000, guid: d147e0a2dbd947d45ac38e13077487a8, type: 2}
+  options: []
+  correctOptionIndex: 0

@@ -10,6 +10,10 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     [SerializeField] private Transform bondContainer;
     [SerializeField] private GameObject workspaceUI;
 
+    [Header("Hint Settings")]
+    [SerializeField] private GameObject hintPanel;
+    [SerializeField] private TMPro.TextMeshProUGUI hintText;
+
     private List<CombinerNode> nodes = new List<CombinerNode>();
     private List<BondConnector> bonds = new List<BondConnector>();
 
@@ -25,11 +29,16 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     private void Start()
     {
         if (workspaceUI != null) workspaceUI.SetActive(false);
+        if (hintPanel != null) hintPanel.SetActive(false);
     }
 
     public void OpenWorkspace()
     {
-        if (workspaceUI != null) workspaceUI.SetActive(true);
+        if (workspaceUI != null)
+        {
+            workspaceUI.SetActive(true);
+            if (bondContainer != null) bondContainer.SetAsFirstSibling();
+        }
         
         PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
         if (player != null) player.SetFrozen(true);
@@ -188,9 +197,9 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
     public void CheckValidation()
     {
-        if (TaskManager.Instance == null || TaskManager.Instance.CurrentQuestion == null) return;
+        if (TaskManager.Instance == null || TaskManager.Instance.CurrentTask == null) return;
         
-        CompoundData target = TaskManager.Instance.CurrentQuestion.targetCompound;
+        CompoundData target = TaskManager.Instance.CurrentTask.targetCompound;
         if (target == null) return;
 
         ValidationResult result = CompoundValidator.Instance.Validate(nodes, bonds, target);
@@ -219,12 +228,99 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
             InventoryManager.Instance.AddItem(target);
         }
 
-        // 2. Clear Workspace
-        ClearWorkspace();
+        // 2. Notify HUD to bring item to professor
+        if (HUDManager.Instance != null)
+        {
+            if (TaskManager.Instance != null && TaskManager.Instance.CurrentTask != null && !string.IsNullOrEmpty(TaskManager.Instance.CurrentTask.hudDescription))
+            {
+                HUDManager.Instance.SetActionHint(TaskManager.Instance.CurrentTask.hudDescription);
+            }
+            else
+            {
+                HUDManager.Instance.SetActionHint("You created " + target.compoundName + "! Bring it to the Professor.");
+            }
+        }
 
-        // 3. Notify TaskManager / Level Progression
-        // For now, just Log. We might want a "Next Question" logic.
-        // TaskManager.Instance.CompleteQuestion();
+        // 3. Trigger Dialogue if there is any
+        CheckCompoundTrigger(target);
+
+        // 4. Clear Workspace
+        ClearWorkspace();
+        CloseWorkspace();
+    }
+
+    private void CheckCompoundTrigger(CompoundData target)
+    {
+        if (TaskManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
+        {
+            var triggers = TaskManager.Instance.CurrentLevelData.compoundTriggers;
+            if (triggers != null)
+            {
+                foreach (var trigger in triggers)
+                {
+                    if (trigger.compound == target && trigger.dialogue != null)
+                    {
+                        if (DialogueManager.Instance != null)
+                        {
+                            DialogueManager.Instance.StartDialogue(trigger.dialogue);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public void ToggleValenceHint()
+    {
+        if (hintPanel == null) return;
+        hintPanel.SetActive(!hintPanel.activeSelf);
+        if (hintPanel.activeSelf) UpdateHintContent();
+    }
+
+    private void UpdateHintContent()
+    {
+        if (hintText == null || TaskManager.Instance == null || TaskManager.Instance.CurrentLevelData == null) return;
+        
+        string content = "<b>Valence Electron Reference:</b>\n\n";
+        HashSet<ElementData> elements = new HashSet<ElementData>();
+        
+        // Find all elements required by triggers in this level
+        if (TaskManager.Instance.CurrentLevelData.elementTriggers != null)
+        {
+            foreach (var trigger in TaskManager.Instance.CurrentLevelData.elementTriggers)
+            {
+                if (trigger.element != null) elements.Add(trigger.element);
+            }
+        }
+
+        if (TaskManager.Instance.CurrentLevelData.compoundTriggers != null)
+        {
+            foreach (var trigger in TaskManager.Instance.CurrentLevelData.compoundTriggers)
+            {
+                if (trigger.compound != null && trigger.compound.elements != null)
+                {
+                    foreach (var el in trigger.compound.elements)
+                    {
+                        if (el != null) elements.Add(el);
+                    }
+                }
+            }
+        }
+
+        if (elements.Count == 0)
+        {
+            content += "No data for current level.";
+        }
+        else
+        {
+            foreach (var el in elements)
+            {
+                content += string.Format("• {0} ({1}): <b>{2}</b>\n", el.elementName, el.symbol, el.valenceElectrons);
+            }
+        }
+        
+        hintText.text = content;
     }
 
     public void ClearWorkspace()

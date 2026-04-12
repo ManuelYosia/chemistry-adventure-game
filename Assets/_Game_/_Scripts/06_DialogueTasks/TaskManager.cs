@@ -14,14 +14,11 @@ public class TaskManager : MonoBehaviour
 
     public TaskState CurrentState { get; private set; } = TaskState.None;
     public LevelData CurrentLevelData { get; private set; }
-    public int CurrentQuestionIndex { get; private set; } = 0;
+    public TaskData CurrentTask { get; private set; }
 
-    public QuestionData CurrentQuestion => (CurrentLevelData != null && CurrentQuestionIndex < CurrentLevelData.questions.Count) 
-        ? CurrentLevelData.questions[CurrentQuestionIndex] 
-        : null;
-
-    public event Action<LevelData> OnTaskAssigned;
+    public event Action<TaskData> OnTaskAssigned;
     public event Action OnTaskCompleted;
+    public event Action OnLevelCompleted;
 
     private void Awake()
     {
@@ -35,45 +32,52 @@ public class TaskManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Assigns a new task based on LevelData. Transitions state from None to Active.
-    /// </summary>
-    public void AssignTask(LevelData level)
+    public void InitializeLevel(LevelData level)
     {
-        if (CurrentState != TaskState.None)
-        {
-            Debug.LogWarning("TaskManager: Cannot assign task when state is not None. Current state: " + CurrentState);
-            return;
-        }
-
         CurrentLevelData = level;
-        CurrentState = TaskState.Active;
-        OnTaskAssigned?.Invoke(level);
-        Debug.Log("TaskManager: Task assigned for level " + level.levelId);
+        CurrentState = TaskState.None;
+        CurrentTask = null;
+        Debug.Log("TaskManager: Level Initialized: " + level.levelId);
     }
 
-    /// <summary>
-    /// Completes the current active task. Transitions state from Active to Completed.
-    /// </summary>
+    public void AssignTask(TaskData task)
+    {
+        if (task == null) return;
+
+        CurrentTask = task;
+        CurrentState = TaskState.Active;
+        
+        OnTaskAssigned?.Invoke(task);
+        
+        Debug.Log("TaskManager: Task assigned: " + task.name);
+    }
+
     public void CompleteTask()
     {
         if (CurrentState != TaskState.Active)
         {
-            Debug.LogWarning("TaskManager: Cannot complete task when no active task exists. Current state: " + CurrentState);
+            Debug.LogWarning("TaskManager: Cannot complete task when no active task exists.");
             return;
         }
 
-        CurrentState = TaskState.Completed;
+        TaskData completedTask = CurrentTask;
+        CurrentState = TaskState.None; // Reset to none so a new task can be assigned
+        CurrentTask = null;
+        
         OnTaskCompleted?.Invoke();
-        Debug.Log("TaskManager: Task completed.");
+        Debug.Log("TaskManager: Task completed: " + (completedTask != null ? completedTask.name : "Unknown"));
     }
 
-    /// <summary>
-    /// Resets the task state for the current scene.
-    /// </summary>
+    public void CompleteLevel()
+    {
+        Debug.Log("TaskManager: Level Completed!");
+        OnLevelCompleted?.Invoke();
+    }
+
     public void ResetTask()
     {
         CurrentState = TaskState.None;
         CurrentLevelData = null;
+        CurrentTask = null;
     }
 }

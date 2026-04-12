@@ -24,6 +24,7 @@ public class DialogueManager : MonoBehaviour
     private bool isTyping;
     private string currentSentence;
     private PlayerMovement player;
+    private DialogueData currentDialogueData;
 
     void Awake()
     {
@@ -41,6 +42,7 @@ public class DialogueManager : MonoBehaviour
 
     public void StartDialogue(DialogueData dialogue)
     {
+        currentDialogueData = dialogue;
         OnDialogueStart?.Invoke();
         if (player != null) player.SetFrozen(true);
 
@@ -103,6 +105,32 @@ public class DialogueManager : MonoBehaviour
     {
         dialoguePanel.SetActive(false);
         if (player != null) player.SetFrozen(false);
+        
+        if (currentDialogueData != null)
+        {
+            if (currentDialogueData.taskToAssign != null)
+            {
+                TaskManager.Instance.AssignTask(currentDialogueData.taskToAssign);
+            }
+
+            if (currentDialogueData.quizToTrigger != null)
+            {
+                if (QuizUI.Instance != null)
+                {
+                    QuizUI.Instance.ShowQuiz(currentDialogueData.quizToTrigger);
+                }
+                else
+                {
+                    Debug.LogWarning("DialogueManager: QuizUI instance is missing, cannot trigger quiz.");
+                }
+            }
+
+            if (currentDialogueData.completesLevelOnEnd)
+            {
+                TaskManager.Instance.CompleteLevel();
+            }
+        }
+        
         OnDialogueEnd?.Invoke();
     }
 }

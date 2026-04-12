@@ -1,11 +1,15 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "QuestionData", menuName = "Scriptable Objects/QuestionData")]
 public class QuestionData : ScriptableObject
 {
-    public int QuestionID;
-    public string questionText;
+    [TextArea(3, 5)] public string questionText;
     public string hintText;
-    public string correctAnswer;
-    public CompoundData targetCompound;
+    public bool completesLevelOnRightAnswer;
+    
+    [Header("Multiple Choice Settings")]
+    public List<string> options;
+    public int correctOptionIndex;
 }

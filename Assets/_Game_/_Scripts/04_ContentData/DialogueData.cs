@@ -15,4 +15,9 @@ public class DialogueEntry
 public class DialogueData : ScriptableObject
 {
     public List<DialogueEntry> dialogueEntries;
+
+    [Header("End of Dialogue Triggers")]
+    public TaskData taskToAssign;
+    public QuestionData quizToTrigger;
+    public bool completesLevelOnEnd;
 }

@@ -81,7 +81,7 @@ public class MapManager : MonoBehaviour
             Debug.Log($"Map {maps[index].mapId} ({maps[index].mapName}) selected. Transitioning to: {maps[index].sceneName}");
 
             // Trigger Scene Transition
-            SceneManager sceneManager = FindObjectOfType<SceneManager>();
+            SceneManager sceneManager = FindFirstObjectByType<SceneManager>();
             if (sceneManager != null)
             {
                 sceneManager.NextScene(maps[index].sceneName);

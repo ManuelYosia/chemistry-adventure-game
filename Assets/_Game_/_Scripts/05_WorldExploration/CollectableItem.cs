@@ -13,6 +13,13 @@ public class CollectableItem : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            // Restricted access: Items can only be collected after talking to the professor
+            if (TaskManager.Instance == null || TaskManager.Instance.CurrentState == TaskState.None)
+            {
+                Debug.Log("CollectableItem: Items can only be collected after talking to the professor.");
+                return;
+            }
+
             Collect();
         }
     }
@@ -24,6 +31,7 @@ public class CollectableItem : MonoBehaviour
             case ItemType.Element:
                 if (InventoryManager.Instance.AddItem(elementData))
                 {
+                    CheckElementTrigger(elementData);
                     Destroy(gameObject);
                 }
                 break;
@@ -52,5 +60,27 @@ public class CollectableItem : MonoBehaviour
 
         TimerManager.Instance.AddTime(bonus);
         Debug.Log("CollectableItem: Added " + bonus + "s time bonus.");
+    }
+
+    private void CheckElementTrigger(ElementData element)
+    {
+        if (TaskManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
+        {
+            var triggers = TaskManager.Instance.CurrentLevelData.elementTriggers;
+            if (triggers != null)
+            {
+                foreach (var trigger in triggers)
+                {
+                    if (trigger.element == element && trigger.dialogue != null)
+                    {
+                        if (DialogueManager.Instance != null)
+                        {
+                            DialogueManager.Instance.StartDialogue(trigger.dialogue);
+                            return; // Only trigger one dialogue
+                        }
+                    }
+                }
+            }
+        }
     }
 }

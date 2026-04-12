@@ -60,4 +60,36 @@ public class InventoryManager : MonoBehaviour
         DraggableItem draggableItem = newItem.GetComponent<DraggableItem>();
         draggableItem.Setup(compound);
     }
+
+    public bool HasItem(CompoundData compound)
+    {
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot.IsOccupied)
+            {
+                DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
+                if (item != null && item.compoundData == compound)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void RemoveItem(CompoundData compound)
+    {
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot.IsOccupied)
+            {
+                DraggableItem item = slot.GetComponentInChildren<DraggableItem>();
+                if (item != null && item.compoundData == compound)
+                {
+                    Destroy(item.gameObject);
+                    return;
+                }
+            }
+        }
+    }
 }

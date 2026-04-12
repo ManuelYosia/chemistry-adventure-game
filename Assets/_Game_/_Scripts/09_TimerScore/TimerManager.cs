@@ -69,9 +69,12 @@ public class TimerManager : MonoBehaviour
         }
     }
 
-    private void HandleTaskAssigned(LevelData level)
+    private void HandleTaskAssigned(TaskData task)
     {
-        StartTimer(level.timeLimit);
+        if (!IsRunning && TaskManager.Instance.CurrentLevelData != null)
+        {
+            StartTimer(TaskManager.Instance.CurrentLevelData.timeLimit);
+        }
     }
 
     public void StartTimer(float duration)

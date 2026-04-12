@@ -23,18 +23,10 @@ public class ScoreManager : MonoBehaviour
 
     private void Start()
     {
-        if (TaskManager.Instance != null)
-        {
-            TaskManager.Instance.OnTaskCompleted += CalculateResult;
-        }
     }
 
     private void OnDestroy()
     {
-        if (TaskManager.Instance != null)
-        {
-            TaskManager.Instance.OnTaskCompleted -= CalculateResult;
-        }
     }
 
     /// <summary>
