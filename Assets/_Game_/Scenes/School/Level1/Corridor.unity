@@ -6742,7 +6742,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectableItem
   itemType: 0
-  elementData: {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
+  elementData: {fileID: 11400000, guid: c71cac8512eb84c419ff33faf59dd646, type: 2}
   timeBonusOverride: 0
 --- !u!58 &661675085
 CircleCollider2D:
@@ -7150,8 +7150,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b5a5d11462591e41932a7caf9bde31d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectableItem
-  itemType: 0
-  elementData: {fileID: 11400000, guid: 91684a1cdc1d03142968154f63d09289, type: 2}
+  itemType: 1
+  elementData: {fileID: 0}
   timeBonusOverride: 0
 --- !u!58 &781073932
 CircleCollider2D:
@@ -11114,7 +11114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectableItem
   itemType: 0
-  elementData: {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
+  elementData: {fileID: 11400000, guid: c71cac8512eb84c419ff33faf59dd646, type: 2}
   timeBonusOverride: 0
 --- !u!58 &2023686410
 CircleCollider2D:

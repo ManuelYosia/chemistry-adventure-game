@@ -1,65 +1,88 @@
 # Chemistry Adventure Game (Unity Client)
 
-Welcome to the interactive Unity client repository for the **Chemistry Adventure Game**. This project is an engaging 2D educational game designed to teach chemistry concepts through exploration, puzzle-solving, and elemental combinations.
+![Chemistry Adventure](https://img.shields.io/badge/Unity-2022.3%20LTS-black?logo=unity&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Web-blue)
+![Education](https://img.shields.io/badge/Education-Chemistry-green)
 
-## 🏗️ Project Architecture
-
-The game follows a **Client-Server model** to ensure progress persistence and competitive features.
-
-*   **Unity Client (This Repo):** Built with Unity 2D, Universal Render Pipeline (URP), and the new Input System. It handles gameplay, UI, and local interactions.
-*   **PHP Backend:** A custom REST API that manages user accounts, tracks high scores, and persists map/level progression.
+The **Chemistry Adventure Game** is a 2D educational experience designed to help high school students master chemical bonding concepts. By blending platformer exploration with interactive puzzle mechanics, the game transforms complex molecular science into an engaging, gamified journey.
 
 ---
 
-## 🛠️ Detailed Walkthrough & Script Analysis
+## 🌟 Project Overview
 
-The project is organized into modular systems. Below is a breakdown of every script currently implemented.
+The player takes on the role of a student exploring various environments (School, Forest, City). To progress, they must interact with characters like the Professor, navigate obstacles, and solve chemical bonding challenges. The game is backed by a robust PHP/MySQL infrastructure to track learning progress, scores, and global leaderboards.
 
-### 1. Core & API Infrastructure
-*   **`Main.cs`**: A persistent Singleton that serves as the service locator for `ApiManager` and `GameManager`. It ensures global systems are accessible from any scene.
-*   **`ApiManager.cs`**: The heart of backend communication.
-    *   **Methods:** `Login<T>`, `Register<T>`, `GetUser<T>`, `GetPlayerProgress<T>`, and `GetPlayerMapData<T>`.
-    *   **Features:** Uses generic coroutines to deserialize JSON responses and handles Bearer Token authentication via `PlayerPrefs`.
-
-### 2. Authentication & Account
-*   **`Login.cs` & `Register.cs`**: Handle UI-to-API mapping for user sessions. They manage form inputs, trigger API calls, and store authentication tokens locally.
-*   **`Account.cs`**: Fetches and displays the player's profile (username and current level progress) on the home screen.
-
-### 3. Scene & Progression Management
-*   **`SceneManager.cs`**: Controls transitions between scenes (Home, Map Selection, and individual Levels).
-*   **`MapManager.cs`**: Powers the world map. It fetches player progress to dynamically unlock regions (Forest, School, City) and updates "Star Counters" based on backend data.
-*   **`LevelManager.cs`**: Manages level cards within a map, unlocking buttons as the player completes previous levels.
-*   **`UIManager.cs`**: A utility script that toggles between "Sign In" and "Profile" views on the main menu based on the user's login state.
-
-### 4. Gameplay Mechanics (Drag & Drop)
-*   **`DraggableItem.cs`**: Implements Unity's `IDragHandler` interface to allow elements to be moved.
-*   **`DropableSlot.cs`**: A simple container that "claims" a dragged item.
-*   **`DropableArea.cs`**: A validated drop zone that uses `RectTransformUtility` to check if an item was dropped within its geometric bounds before accepting it.
-
-### 5. Movement & Interaction
-*   **`PlayerMovement.cs`**: 2D physics-based movement using the new Input System. Reads WASD/Arrow input and applies velocity to a `Rigidbody2D`.
-*   **`Interactable.cs`**: An abstract base class for world objects (NPCs, Puzzles) that players can trigger.
-
-### 6. Data Models (ScriptableObjects)
-The game uses `ScriptableObjects` to make content creation code-free:
-*   **`ElementData`**: Atomic data (ID, name, symbol, valence electrons).
-*   **`CompoundData`**: Defines chemical formulas and their component elements.
-*   **`QuestionData`**: Stores puzzle prompts, hints, and correct answers.
-*   **`LevelData` / `MapData`**: Organizational containers for grouping levels and maps.
+### Key Features
+- **Integrated Learning Loop**: Exploration → Dialogue → Item Collection → Chemical Assembly → Validation.
+- **Dynamic Chemistry Workspace**: A node-based drag-and-drop system for building compounds with single, double, and triple bonds.
+- **Progression System**: Unlockable maps and levels based on performance (stars/scores).
+- **Time-Pressured Puzzles**: Challenges featuring bonuses for speed and penalties for scientific errors.
+- **Global Leaderboards**: Performance tracking across all maps and individual levels.
 
 ---
 
-## 🔌 API Integration Flow
+## 🛠️ Technology Stack
 
-1.  **Auth:** `POST /login` → Store Token.
-2.  **Sync:** `GET /progress` → Get `highest_unlocked_map` & `highest_unlocked_level`.
-3.  **UI:** `GET /level-result/map-stars` → Populate star counters in the Map UI.
-4.  **Action:** Players drag elements (`DraggableItem`) into slots (`DropableSlot`) to solve puzzles defined in `QuestionData`.
+*   **Engine**: Unity 2022.3 LTS+ (Universal Render Pipeline)
+*   **Language**: C#
+*   **Input System**: Unity Input System Package (WASD/Arrows/Mouse)
+*   **Backend**: PHP REST API (Custom)
+*   **Database**: MySQL
+*   **Data Management**: Unity ScriptableObjects for content-heavy data (Elements, Compounds, Questions).
 
 ---
 
-## ⚙️ Setup & Requirements
-*   **Unity Version**: Compatible with latest 2022.3 LTS+.
-*   **Render Pipeline**: Universal Render Pipeline (URP).
-*   **Input System**: Unity Input System Package.
-*   **Backend Requirement**: Ensure the [PHP Backend Server](https://github.com/ManuelYosia/chemistry-adventure-game-server) is running and the `baseUrl` in `ApiManager.cs` is correctly configured.
+## 🏗️ System Architecture
+
+The project is strictly modularized into 12 distinct systems to ensure scalability and ease of updates.
+
+### 1. Core Systems
+- **Core (`Main.cs`, `GameManager.cs`)**: Global state, singleton management, and scene flow.
+- **API Infrastructure (`ApiManager.cs`)**: Token-based JSON communication with the PHP backend.
+- **Authentication (`Login.cs`, `Register.cs`)**: Secure user session management.
+
+### 2. Gameplay & Progression
+- **Progression (`MapManager.cs`, `LevelManager.cs`)**: Logic for unlocking maps/levels and fetching star data.
+- **World Exploration**: Localized player movement (`PlayerMovement.cs`) and environment triggers (`Interactable.cs`).
+- **Dialogue & Tasks**: Guided story objectives and chemistry prompts (`DialogueManager.cs`, `TaskManager.cs`).
+
+### 3. Chemistry Workspace
+- **Combiner Logic**: Drag-and-drop atom assembly (`DraggableItem.cs`, `WorkspaceManager.cs`).
+- **Bond System**: Visual and logical connection of atoms with multiple bond types (`BondConnector.cs`).
+- **Validator (`CompoundValidator.cs`)**: Rule-based engine that checks atom count, element types, and bond stability against `QuestionData`.
+
+### 4. Performance & Results
+- **Timer & Score (`TimerManager.cs`, `ScoreManager.cs`)**: Performance-based reward system with real-time UI updates.
+- **Result Integration**: End-of-level flow (`ResultUI.cs`) and persistent saving to the backend (`/level-result/save`).
+- **Leaderboards (`LeaderboardUI.cs`)**: Global and level-specific rankings.
+
+---
+
+## 🔌 API Integration
+
+The game communicates with the backend via a RESTful API:
+1.  **Auth**: `POST /login` → Stores Bearer Token for all subsequent requests.
+2.  **Sync**: `GET /progress` → Fetches the player's last completed stage.
+3.  **Perform**: `POST /level-result/save` → Submits stars, score, and completion time.
+4.  **Compete**: `GET /leaderboard` → Retrieves ranking data.
+
+---
+
+## ⚙️ Setup & Installation
+
+1.  **Clone the Repository**: `git clone [repository-url]`
+2.  **Open in Unity**: Use Unity Hub to open the project with **Unity 2022.3 LTS+**.
+3.  **Backend Configuration**: 
+    - Ensure the [Backend API](https://github.com/ManuelYosia/chemistry-adventure-game-server) is running.
+    - Update `baseUrl` in `ApiManager.cs` to match your server endpoint (e.g., `http://localhost/api`).
+4.  **Play**: Open the `Home` scene and click Play.
+
+---
+
+## 📜 Development Guidelines
+- **ScriptableObjects First**: All chemistry rules and level data must be defined as assets, not hardcoded.
+- **Single Responsibility**: Keep systems isolated within their specific modules.
+- **API via Coroutines**: All network calls must go through `ApiManager.cs`.
+
+---
+*Built as a Final Project for Educational Technology development.*

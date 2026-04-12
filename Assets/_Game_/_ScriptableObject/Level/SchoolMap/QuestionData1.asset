@@ -16,4 +16,4 @@ MonoBehaviour:
   questionText: Kombinasikan unsur untuk mendapatkan gas hidrogen.
   hintText: 
   correctAnswer: 
-  targetCompound: {fileID: 11400000, guid: 19a6e20fb11987746a0a714a4196dec5, type: 2}
+  targetCompound: {fileID: 11400000, guid: 9da8cab7435cff845aa233f11ec358be, type: 2}
