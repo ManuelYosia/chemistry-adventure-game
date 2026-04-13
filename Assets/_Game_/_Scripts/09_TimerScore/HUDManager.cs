@@ -117,6 +117,17 @@ public class HUDManager : MonoBehaviour
         if (time > 120) timerText.color = normalColor;
         else if (time > 60) timerText.color = warningColor;
         else timerText.color = criticalColor;
+
+        // Pulse animation when under 60 seconds
+        if (time <= 60 && time > 0)
+        {
+            float pulse = 1f + Mathf.PingPong(Time.time * 2f, 0.15f);
+            timerText.transform.localScale = new Vector3(pulse, pulse, 1f);
+        }
+        else
+        {
+            timerText.transform.localScale = Vector3.one;
+        }
     }
 
     private void UpdateBonusDisplay()

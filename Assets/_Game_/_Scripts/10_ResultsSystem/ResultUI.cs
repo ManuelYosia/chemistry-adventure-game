@@ -19,6 +19,7 @@ public class ResultUI : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] private Button nextLevelButton;
     [SerializeField] private Button retryButton;
+    [SerializeField] private Button exitButton;
 
     private void Awake()
     {
@@ -59,8 +60,7 @@ public class ResultUI : MonoBehaviour
         if (ScoreManager.Instance != null)
         {
             scoreText.text = "Score: " + ScoreManager.Instance.FinalScore;
-            int stars = CalculateStars();
-            starsText.text = "Stars: " + stars;
+            starsText.text = "Stars: " + ScoreManager.Instance.Stars;
         }
 
         if (TimerManager.Instance != null)
@@ -82,17 +82,11 @@ public class ResultUI : MonoBehaviour
         if (player != null) player.SetFrozen(true);
     }
 
-    private int CalculateStars()
-    {
-        // Placeholder logic for star calculation
-        float time = TimerManager.Instance.RemainingTime;
-        if (time > 120) return 3;
-        if (time > 60) return 2;
-        return 1;
-    }
-
     public void RetryLevel()
     {
+        // Unlock time just in case (though scene reload fixes it)
+        Time.timeScale = 1f;
+        
         // Reload current scene
         string currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         UnityEngine.SceneManagement.SceneManager.LoadScene(currentScene);
@@ -100,9 +94,19 @@ public class ResultUI : MonoBehaviour
 
     public void GoToNextLevel()
     {
+        Time.timeScale = 1f;
+        
         // For now, return to the Map Selection or Map Hub
-        // In a more advanced version, we could determine the next scene name string.
         Debug.Log("ResultUI: Returning to Map Selection...");
-        UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap"); // Assuming this is the scene name from user's plan
+        UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap"); 
+    }
+
+    public void ExitLevel()
+    {
+        Time.timeScale = 1f;
+        
+        // Return to Map Selection
+        Debug.Log("ResultUI: Exiting Level...");
+        UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap");
     }
 }
