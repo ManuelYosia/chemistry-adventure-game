@@ -178,4 +178,26 @@ public class ApiManager : MonoBehaviour
             }
         }
     }
+
+    public IEnumerator GetGlobalLeaderboard<TResponse>(int limit, Action<TResponse> onSuccess)
+    {
+        string url = $"{baseUrl}leaderboard/global?limit={limit}";
+        using (UnityWebRequest www = UnityWebRequest.Get(url))
+        {
+            // Optional: Leaderboard might be public, but adding auth header just in case based on pattern
+            www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
+
+            yield return www.SendWebRequest();
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                string json = www.downloadHandler.text;
+                TResponse response = JsonUtility.FromJson<TResponse>(json);
+                onSuccess?.Invoke(response);
+            }
+            else
+            {
+                Debug.Log(www.error);
+            }
+        }
+    }
 }
