@@ -11,6 +11,10 @@ public class ResultUI : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
 
+    public bool IsAnyPanelActive => (winPanel != null && winPanel.activeSelf) || (losePanel != null && losePanel.activeSelf);
+    public bool IsWinPanelActive => winPanel != null && winPanel.activeSelf;
+    public bool IsLosePanelActive => losePanel != null && losePanel.activeSelf;
+
     [Header("Win Panel Details")]
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI starsText;
