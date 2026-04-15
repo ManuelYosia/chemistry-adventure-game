@@ -367,8 +367,8 @@ Camera:
   m_GameObject: {fileID: 71026087}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -3798,14 +3798,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: NPC
       objectReference: {fileID: 0}
-    - target: {fileID: 2522566044001691831, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
-      propertyPath: m_BodyType
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2522566044001691831, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
-      propertyPath: m_Constraints
-      value: 7
-      objectReference: {fileID: 0}
     - target: {fileID: 4851552946862375711, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1143.8031
@@ -3846,75 +3838,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8778121008240943464, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
-      propertyPath: m_IsTrigger
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 686302251855429323, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 454968808}
-    - targetCorrespondingSourceObject: {fileID: 686302251855429323, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 454968807}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
---- !u!1 &454968806 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 686302251855429323, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
-  m_PrefabInstance: {fileID: 454968805}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &454968807
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454968806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3bd43216c523ff4a84c8916b2bc4c1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCInteraction
-  levelData: {fileID: 11400000, guid: ed49b20284774134ab5d950e8288534b, type: 2}
---- !u!58 &454968808
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454968806}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 1
 --- !u!4 &454968809 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4851552946862375711, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
@@ -13220,10 +13148,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 383530949}
     m_Modifications:
-    - target: {fileID: 435776816164303152, guid: 3aeb1f7cf914b3643bf2164c7e70710e, type: 3}
-      propertyPath: interactableLayer.m_Bits
-      value: 256
-      objectReference: {fileID: 0}
     - target: {fileID: 3306770187276689619, guid: 3aeb1f7cf914b3643bf2164c7e70710e, type: 3}
       propertyPath: m_Name
       value: Player
@@ -13267,14 +13191,6 @@ PrefabInstance:
     - target: {fileID: 3525830296804075361, guid: 3aeb1f7cf914b3643bf2164c7e70710e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7365487954099183720, guid: 3aeb1f7cf914b3643bf2164c7e70710e, type: 3}
-      propertyPath: m_SortingLayer
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7365487954099183720, guid: 3aeb1f7cf914b3643bf2164c7e70710e, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1914120283
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
