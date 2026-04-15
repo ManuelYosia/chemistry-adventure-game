@@ -94,7 +94,7 @@ public class LevelManager : MonoBehaviour
                 }
             }
 
-            Debug.Log("Level " + i + " is unlocked: " + isUnlocked);
+            Debug.Log("Level " + (i+1) + " is unlocked: " + isUnlocked);
 
             levelCards[i].interactable = isUnlocked;
             Transform lockedImage = levelCards[i].transform.Find("Image")?.Find("LockedImage");

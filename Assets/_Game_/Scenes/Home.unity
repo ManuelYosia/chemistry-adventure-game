@@ -119,17 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!114 &78429859 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 986382304959032880, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+--- !u!224 &259289403 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8267134365218125051, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
   m_PrefabInstance: {fileID: 491005161}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1001 &270781536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -275,47 +269,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2896403849034782186, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2896403849034782186, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2896403849034782186, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2896403849034782186, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 1232772314216756096, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1555978858}
     - target: {fileID: 7212001838180383925, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
       propertyPath: m_Name
       value: Navbar
       objectReference: {fileID: 0}
-    - target: {fileID: 7559120290521898344, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7559120290521898344, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7559120290521898344, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7559120290521898344, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 9037563996063402058, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1555978858}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+--- !u!1 &491005163 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3429060011251568293, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+  m_PrefabInstance: {fileID: 491005161}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1109184427
 GameObject:
   m_ObjectHideFlags: 0
@@ -700,6 +675,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1555978858 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1340173721331416162, guid: 81d5a17b8f805f446909144977d70239, type: 3}
+  m_PrefabInstance: {fileID: 3974219484747850979}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b34d76865c7df9e42941c6984ae1acff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeaderboardUI
 --- !u!1 &1742409733 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1031125133591406851, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
@@ -912,10 +898,14 @@ PrefabInstance:
       propertyPath: profileContainer
       value: 
       objectReference: {fileID: 1742409733}
-    - target: {fileID: 842666843208415448, guid: 81d5a17b8f805f446909144977d70239, type: 3}
-      propertyPath: playerUsernameText
+    - target: {fileID: 1340173721331416162, guid: 81d5a17b8f805f446909144977d70239, type: 3}
+      propertyPath: entryContainer
       value: 
-      objectReference: {fileID: 78429859}
+      objectReference: {fileID: 259289403}
+    - target: {fileID: 1340173721331416162, guid: 81d5a17b8f805f446909144977d70239, type: 3}
+      propertyPath: leaderboardPanel
+      value: 
+      objectReference: {fileID: 491005163}
     - target: {fileID: 3139632016491370553, guid: 81d5a17b8f805f446909144977d70239, type: 3}
       propertyPath: m_Name
       value: UIManager

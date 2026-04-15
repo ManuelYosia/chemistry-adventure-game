@@ -21,10 +21,15 @@ public class ApiManager : MonoBehaviour
             if (www.result == UnityWebRequest.Result.Success)
             {
                 string json = www.downloadHandler.text;
-                TResponse response = JsonUtility.FromJson<TResponse>(json);
-
-
-                onSuccess?.Invoke(response);
+                try
+                {
+                    TResponse response = JsonUtility.FromJson<TResponse>(json);
+                    onSuccess?.Invoke(response);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"ApiManager: JSON Parse Error in Login - {e.Message}. Raw Response: {json}");
+                }
             }
             else
             {
@@ -47,10 +52,15 @@ public class ApiManager : MonoBehaviour
             if (www.result == UnityWebRequest.Result.Success)
             {
                 string json = www.downloadHandler.text;
-                TResponse response = JsonUtility.FromJson<TResponse>(json);
-
-
-                onSuccess?.Invoke(response);
+                try
+                {
+                    TResponse response = JsonUtility.FromJson<TResponse>(json);
+                    onSuccess?.Invoke(response);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"ApiManager: JSON Parse Error in Register - {e.Message}. Raw Response: {json}");
+                }
             }
             else
             {
@@ -71,9 +81,15 @@ public class ApiManager : MonoBehaviour
         if (www.result == UnityWebRequest.Result.Success)
         {
             string json = www.downloadHandler.text;
-            TResponse response = JsonUtility.FromJson<TResponse>(json);
-
-            onSuccess?.Invoke(response);
+            try
+            {
+                TResponse response = JsonUtility.FromJson<TResponse>(json);
+                onSuccess?.Invoke(response);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"ApiManager: JSON Parse Error in GetUser - {e.Message}. Raw Response: {json}");
+            }
         }
         else
         {
@@ -95,9 +111,15 @@ public class ApiManager : MonoBehaviour
             if (www.result == UnityWebRequest.Result.Success)
             {
                 string json = www.downloadHandler.text;
-                TResponse response = JsonUtility.FromJson<TResponse>(json);
-
-                onSuccess?.Invoke(response);
+                try
+                {
+                    TResponse response = JsonUtility.FromJson<TResponse>(json);
+                    onSuccess?.Invoke(response);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"ApiManager: JSON Parse Error in GetPlayerProgress - {e.Message}. Raw Response: {json}");
+                }
             }
             else
             {
@@ -119,9 +141,15 @@ public class ApiManager : MonoBehaviour
             if (www.result == UnityWebRequest.Result.Success)
             {
                 string json = www.downloadHandler.text;
-                TResponse response = JsonUtility.FromJson<TResponse>(json);
-
-                onSuccess?.Invoke(response);
+                try
+                {
+                    TResponse response = JsonUtility.FromJson<TResponse>(json);
+                    onSuccess?.Invoke(response);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"ApiManager: JSON Parse Error in GetPlayerMapData - {e.Message}. Raw Response: {json}");
+                }
             }
             else
             {
@@ -148,8 +176,15 @@ public class ApiManager : MonoBehaviour
             if (www.result == UnityWebRequest.Result.Success)
             {
                 string json = www.downloadHandler.text;
-                TResponse response = JsonUtility.FromJson<TResponse>(json);
-                onSuccess?.Invoke(response);
+                try
+                {
+                    TResponse response = JsonUtility.FromJson<TResponse>(json);
+                    onSuccess?.Invoke(response);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"ApiManager: JSON Parse Error in SaveLevelResult - {e.Message}. Raw Response: {json}");
+                }
             }
             else
             {
@@ -169,8 +204,15 @@ public class ApiManager : MonoBehaviour
             if (www.result == UnityWebRequest.Result.Success)
             {
                 string json = www.downloadHandler.text;
-                TResponse response = JsonUtility.FromJson<TResponse>(json);
-                onSuccess?.Invoke(response);
+                try
+                {
+                    TResponse response = JsonUtility.FromJson<TResponse>(json);
+                    onSuccess?.Invoke(response);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"ApiManager: JSON Parse Error in GetMapLevelResults - {e.Message}. Raw Response: {json}");
+                }
             }
             else
             {
@@ -191,8 +233,15 @@ public class ApiManager : MonoBehaviour
             if (www.result == UnityWebRequest.Result.Success)
             {
                 string json = www.downloadHandler.text;
-                TResponse response = JsonUtility.FromJson<TResponse>(json);
-                onSuccess?.Invoke(response);
+                try
+                {
+                    TResponse response = JsonUtility.FromJson<TResponse>(json);
+                    onSuccess?.Invoke(response);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"ApiManager: JSON Parse Error in GetGlobalLeaderboard - {e.Message}. Raw Response: {json}");
+                }
             }
             else
             {

@@ -17,13 +17,12 @@ public class ResultUI : MonoBehaviour
 
     [Header("Win Panel Details")]
     [SerializeField] private TextMeshProUGUI scoreText;
-    [SerializeField] private TextMeshProUGUI starsText;
     [SerializeField] private TextMeshProUGUI timeBonusText;
+    [SerializeField] private GameObject[] starIcons; // Array of 3 stars
 
     [Header("Buttons")]
     [SerializeField] private Button nextLevelButton;
     [SerializeField] private Button retryButton;
-    [SerializeField] private Button exitButton;
 
     private void Awake()
     {
@@ -63,8 +62,20 @@ public class ResultUI : MonoBehaviour
         // Populate scores
         if (ScoreManager.Instance != null)
         {
+            int earnedStars = ScoreManager.Instance.Stars;
             scoreText.text = "Score: " + ScoreManager.Instance.FinalScore;
-            starsText.text = "Stars: " + ScoreManager.Instance.Stars;
+
+            // Update star icons
+            if (starIcons != null && starIcons.Length > 0)
+            {
+                for (int i = 0; i < starIcons.Length; i++)
+                {
+                    if (starIcons[i] != null)
+                    {
+                        starIcons[i].SetActive(i < earnedStars);
+                    }
+                }
+            }
         }
 
         if (TimerManager.Instance != null)

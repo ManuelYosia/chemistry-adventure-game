@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3593775641216728771}
   - component: {fileID: 842666843208415448}
+  - component: {fileID: 1340173721331416162}
   m_Layer: 0
   m_Name: UIManager
   m_TagString: Untagged
@@ -46,3 +47,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   authButtons: {fileID: 0}
   profileContainer: {fileID: 0}
+--- !u!114 &1340173721331416162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3139632016491370553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b34d76865c7df9e42941c6984ae1acff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeaderboardUI
+  leaderboardPanel: {fileID: 0}
+  entryContainer: {fileID: 0}
+  entryPrefabRank1: {fileID: 3852164575325184767, guid: 4211320511ebfc141bf98ed95cb2951d, type: 3}
+  entryPrefabRank2: {fileID: 7258825095718361545, guid: e847a386bda44854b9b78e270c8c2557, type: 3}
+  entryPrefabRank3: {fileID: 2851961851721636448, guid: f8199e976f225ce41bac3ab978c23ef5, type: 3}
+  entryPrefabDefault: {fileID: 7561606145771338555, guid: be0eced4207d9de469afb5db7237a803, type: 3}
+  displayLimit: 10

@@ -21,6 +21,6 @@ MonoBehaviour:
   compoundTriggers:
   - compound: {fileID: 11400000, guid: d147e0a2dbd947d45ac38e13077487a8, type: 2}
     dialogue: {fileID: 11400000, guid: e36a51fcb8f7ade4f9bb3152b58ef783, type: 2}
-  timeLimit: 300
+  timeLimit: 30
   penaltyAmount: 20
   bonusAmount: 60

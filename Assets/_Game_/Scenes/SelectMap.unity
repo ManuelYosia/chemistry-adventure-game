@@ -704,6 +704,14 @@ PrefabInstance:
       propertyPath: profileContainer
       value: 
       objectReference: {fileID: 1683474698}
+    - target: {fileID: 1340173721331416162, guid: 81d5a17b8f805f446909144977d70239, type: 3}
+      propertyPath: entryContainer
+      value: 
+      objectReference: {fileID: 1683474700}
+    - target: {fileID: 1340173721331416162, guid: 81d5a17b8f805f446909144977d70239, type: 3}
+      propertyPath: leaderboardPanel
+      value: 
+      objectReference: {fileID: 1683474701}
     - target: {fileID: 3139632016491370553, guid: 81d5a17b8f805f446909144977d70239, type: 3}
       propertyPath: m_Name
       value: UIManager
@@ -753,6 +761,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 81d5a17b8f805f446909144977d70239, type: 3}
+--- !u!114 &1676455487 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1340173721331416162, guid: 81d5a17b8f805f446909144977d70239, type: 3}
+  m_PrefabInstance: {fileID: 1676455486}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b34d76865c7df9e42941c6984ae1acff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeaderboardUI
 --- !u!1001 &1683474696
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -864,6 +883,14 @@ PrefabInstance:
     - target: {fileID: 1031125133591406851, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1232772314216756096, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1676455487}
+    - target: {fileID: 1232772314216756096, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseLeaderboard
       objectReference: {fileID: 0}
     - target: {fileID: 1261628170891347358, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1198,6 +1225,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9037563996063402058, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1676455487}
+    - target: {fileID: 9037563996063402058, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenLeaderboard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9037563996063402058, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
       value: 1
       objectReference: {fileID: 0}
@@ -1219,6 +1254,16 @@ GameObject:
 --- !u!1 &1683474699 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2649090673129796823, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+  m_PrefabInstance: {fileID: 1683474696}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1683474700 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8267134365218125051, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+  m_PrefabInstance: {fileID: 1683474696}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1683474701 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3429060011251568293, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
   m_PrefabInstance: {fileID: 1683474696}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1693471709

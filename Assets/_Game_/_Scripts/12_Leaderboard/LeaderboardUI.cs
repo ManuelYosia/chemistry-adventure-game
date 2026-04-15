@@ -5,9 +5,14 @@ using UnityEngine;
 [Serializable]
 public class LeaderboardEntry
 {
-    public int rank;
     public string username;
     public int total_score;
+    public int total_stars;
+    public int highest_unlocked_map_id;
+    public int highest_unlocked_level_id;
+
+    // Assigned client-side after sorting
+    [NonSerialized] public int rank;
 }
 
 [Serializable]
@@ -23,20 +28,21 @@ public class LeaderboardUI : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private GameObject leaderboardPanel;
     [SerializeField] private Transform entryContainer;
-    [SerializeField] private GameObject entryPrefab;
+
+    [Header("Entry Prefabs (by Rank)")]
+    [SerializeField] private GameObject entryPrefabRank1;
+    [SerializeField] private GameObject entryPrefabRank2;
+    [SerializeField] private GameObject entryPrefabRank3;
+    [SerializeField] private GameObject entryPrefabDefault;
 
     [Header("Settings")]
     [SerializeField] private int displayLimit = 10;
 
     private void Start()
     {
-        if (leaderboardPanel != null)
+        if (leaderboardPanel != null && leaderboardPanel.activeSelf)
         {
-            // If the panel starts active, fetch data immediately
-            if (leaderboardPanel.activeSelf)
-            {
-                FetchGlobalLeaderboard();
-            }
+            FetchGlobalLeaderboard();
         }
     }
 
@@ -61,7 +67,6 @@ public class LeaderboardUI : MonoBehaviour
     {
         if (Main.ApiManager == null) return;
 
-        // Clear existing entries
         foreach (Transform child in entryContainer)
         {
             Destroy(child.gameObject);
@@ -82,16 +87,39 @@ public class LeaderboardUI : MonoBehaviour
 
     private void PopulateLeaderboard(List<LeaderboardEntry> entries)
     {
-        if (entryContainer == null || entryPrefab == null) return;
+        if (entryContainer == null) return;
+
+        // Sort highest to lowest score
+        entries.Sort((a, b) => b.total_score.CompareTo(a.total_score));
+
+        // Assign rank based on sorted position
+        for (int i = 0; i < entries.Count; i++)
+        {
+            entries[i].rank = i + 1;
+        }
 
         foreach (var entry in entries)
         {
-            GameObject newEntry = Instantiate(entryPrefab, entryContainer);
+            GameObject prefab = GetPrefabForRank(entry.rank);
+            if (prefab == null) continue;
+
+            GameObject newEntry = Instantiate(prefab, entryContainer);
             LeaderboardEntryUI entryUI = newEntry.GetComponent<LeaderboardEntryUI>();
             if (entryUI != null)
             {
-                entryUI.Setup(entry.rank, entry.username, entry.total_score);
+                entryUI.Setup(entry.rank, entry.username, entry.highest_unlocked_map_id, entry.highest_unlocked_level_id, entry.total_score);
             }
         }
+    }
+
+    private GameObject GetPrefabForRank(int rank)
+    {
+        return rank switch
+        {
+            1 => entryPrefabRank1 != null ? entryPrefabRank1 : entryPrefabDefault,
+            2 => entryPrefabRank2 != null ? entryPrefabRank2 : entryPrefabDefault,
+            3 => entryPrefabRank3 != null ? entryPrefabRank3 : entryPrefabDefault,
+            _ => entryPrefabDefault
+        };
     }
 }

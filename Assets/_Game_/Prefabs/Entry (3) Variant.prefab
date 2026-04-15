@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1489148616497070742, guid: 4211320511ebfc141bf98ed95cb2951d, type: 3}
+      propertyPath: rankText
+      value: 
+      objectReference: {fileID: 3912393806252194242}
     - target: {fileID: 3852164575325184767, guid: 4211320511ebfc141bf98ed95cb2951d, type: 3}
       propertyPath: m_Name
       value: Entry (3) Variant
