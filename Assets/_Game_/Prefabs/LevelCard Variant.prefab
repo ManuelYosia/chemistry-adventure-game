@@ -40,6 +40,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 3364531290436269360, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -7338299114928310112, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+    - target: {fileID: 5026582495080845383, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
+      propertyPath: m_Text
+      value: 'Untuk Membuka
+
+
+        Selesaikan Level Sebelumnya'
+      objectReference: {fileID: 0}
     - target: {fileID: 7739184647565701749, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

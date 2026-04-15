@@ -1467,14 +1467,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCard
       objectReference: {fileID: 0}
-    - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -7338299114928310112, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
-    - target: {fileID: 6428680943745624363, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
-      propertyPath: m_Name
-      value: LockedImage
-      objectReference: {fileID: 0}
     - target: {fileID: 8937411076145348456, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

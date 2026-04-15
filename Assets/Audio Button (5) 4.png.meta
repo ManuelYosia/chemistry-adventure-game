@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 0ee3a049687df71428213e474b531e05
+guid: c13741be4544e0f4098d3d68a045e540
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4748302735513197039
-    second: Play Button (1) 1_0
-  - first:
-      213: 912692752267268351
-    second: Play Button (1) 1_1
-  - first:
-      213: 8998405705732374111
-    second: Play Button (1) 1_2
-  - first:
-      213: 1056039276164798324
-    second: Play Button (1) 1_3
+      213: 800185838749858729
+    second: Audio Button (5) 4_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -122,35 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Play Button (1) 1_0
+      name: Audio Button (5) 4_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 4
-        width: 33
-        height: 61
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fe9974c2e2c55e140800000000000000
-      internalID: 4748302735513197039
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Play Button (1) 1_1
-      rect:
-        serializedVersion: 2
-        x: 46
         y: 0
-        width: 48
-        height: 62
+        width: 276
+        height: 81
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,52 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ff0d6f7f8398aac00800000000000000
-      internalID: 912692752267268351
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Play Button (1) 1_2
-      rect:
-        serializedVersion: 2
-        x: 103
-        y: 0
-        width: 17
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f5eb6035052c0ec70800000000000000
-      internalID: 8998405705732374111
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Play Button (1) 1_3
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 0
-        width: 88
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 477d9a4602ec7ae00800000000000000
-      internalID: 1056039276164798324
+      spriteID: 9abbbf0e7c4da1b00800000000000000
+      internalID: 800185838749858729
       vertices: []
       indices: 
       edges: []
@@ -223,10 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Play Button (1) 1_0: 4748302735513197039
-      Play Button (1) 1_1: 912692752267268351
-      Play Button (1) 1_2: 8998405705732374111
-      Play Button (1) 1_3: 1056039276164798324
+      Audio Button (5) 4_0: 800185838749858729
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

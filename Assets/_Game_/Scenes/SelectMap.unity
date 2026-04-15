@@ -1749,10 +1749,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Card
       objectReference: {fileID: 0}
-    - target: {fileID: 5645341479581803574, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7739184647565701749, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1837,10 +1833,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1381202471}
-    - target: {fileID: 8308343718841072300, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: SchoolMap
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
