@@ -15,7 +15,11 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Senyawa H2O berhasil dibuat!. Segera temui saya!
-  taskToAssign: {fileID: 11400000, guid: 54f4d325013297d49a3117779c702be4, type: 2}
-  quizToTrigger: {fileID: 0}
+    dialogueText: "Nah kamu udah buktiin sendiri \u2014 unsur yang berbeda pun bisa
+      berikatan kok, asal caranya bener."
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Nah! Sekarang aku ada pertanyaan buat kamu.
+  taskToAssign: {fileID: 0}
+  quizToTrigger: {fileID: 11400000, guid: 177db5cdf2db26e419f631b257dae6d6, type: 2}
   completesLevelOnEnd: 0

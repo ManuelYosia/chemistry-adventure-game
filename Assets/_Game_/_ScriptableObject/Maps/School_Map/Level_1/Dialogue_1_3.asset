@@ -15,7 +15,8 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Senyawa H2 berhasil dibuat!. Segera temui saya!
+    dialogueText: "H\u2082 berhasil terbentuk! Lihat? Dua atom yang tadinya sendirian,
+      sekarang stabil bareng. Kayak teman yang saling support."
   taskToAssign: {fileID: 11400000, guid: 40ebf76a9296f0340a0c82ef14998aa7, type: 2}
   quizToTrigger: {fileID: 0}
   completesLevelOnEnd: 0

@@ -15,7 +15,8 @@ MonoBehaviour:
   taskId: 3
   type: 0
   showTaskOnHUD: 1
-  hudDescription: Temui professor john dan berikan senyawa yang telah dibuat!
+  hudDescription: Temui professor john dan berikan senyawa H2 yang telah dibuat!
   targetCompound: {fileID: 11400000, guid: d147e0a2dbd947d45ac38e13077487a8, type: 2}
+  workspaceHint: 
   successDialogue: {fileID: 11400000, guid: 7c208bf06b0a3754ea5ec604ba6bff72, type: 2}
   question: {fileID: 0}

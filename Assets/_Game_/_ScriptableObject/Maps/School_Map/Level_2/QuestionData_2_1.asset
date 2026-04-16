@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d148da86866c84e91575d0efad8250, type: 3}
   m_Name: QuestionData_2_1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
-  questionText: Ikatan apa yang dihasilkan dari senyawa H2O?
-  hintText: Kovalen Tunggal
+  questionText: Jenis ikatan yang terbentuk pada HCl adalah?
+  hintText: Ikatan yang terbentuk cukup satu saja karena kedua atom sudah memenuhi
+    kebutuhan elektronnya dengan satu pasangan elektron bersama.
   completesLevelOnRightAnswer: 1
   options:
   - Kovalen Tunggal

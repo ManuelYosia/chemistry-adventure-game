@@ -16,10 +16,8 @@ MonoBehaviour:
   unlockedByDefault: 1
   dialogueData: {fileID: 11400000, guid: 380ec3b0b944dc343ba8eec23e2292d6, type: 2}
   elementTriggers:
-  - element: {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
+  - element: {fileID: 11400000, guid: 69c8d1cc7e168ff4c8e1a828e3354aa4, type: 2}
     dialogue: {fileID: 11400000, guid: 58475523edbfdfc45869e28370043971, type: 2}
-  - element: {fileID: 11400000, guid: 91684a1cdc1d03142968154f63d09289, type: 2}
-    dialogue: {fileID: 11400000, guid: 5be08cac0759c674c8cb372643161a1a, type: 2}
   compoundTriggers:
   - compound: {fileID: 11400000, guid: 19a6e20fb11987746a0a714a4196dec5, type: 2}
     dialogue: {fileID: 11400000, guid: 082f0da1adbb2e5489ad882e85c0fb21, type: 2}

@@ -18,7 +18,7 @@ MonoBehaviour:
     dialogueText: 'Terimakasih! '
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Sekarang aku ada pertanyaan buat kamu.
+    dialogueText: Nah! Sekarang aku ada pertanyaan buat kamu.
   taskToAssign: {fileID: 0}
   quizToTrigger: {fileID: 11400000, guid: d15157f61acd58245a74903a32eba28d, type: 2}
   completesLevelOnEnd: 0

@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c97d72f3883608479ae4f4f9067511e, type: 3}
   m_Name: Task_2_3
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskId: 3
-  type: 2
+  taskId: 4
+  type: 0
   showTaskOnHUD: 1
-  hudDescription: Buat senyawa H2O
+  hudDescription: Temui professor john segera!
   targetCompound: {fileID: 11400000, guid: 19a6e20fb11987746a0a714a4196dec5, type: 2}
-  workspaceHint: Elektron valensi dari H adalah 1 dan O adalah 6
-  successDialogue: {fileID: 0}
+  successDialogue: {fileID: 11400000, guid: f3ff2eaf5010c494ba4b11d2305ad636, type: 2}
   question: {fileID: 0}

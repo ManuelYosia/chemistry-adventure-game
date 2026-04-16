@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1120baad925650488d1edd0fb2d26f0, type: 3}
+  m_Name: Dialogue_4_4
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  dialogueEntries:
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Terimakasih!
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: 'Nah menurutmu berapa jumlah ikatan kovalen yang dibentuk atom
+      C? '
+  taskToAssign: {fileID: 0}
+  quizToTrigger: {fileID: 11400000, guid: edd7ad42c60b6a74d8ddade1a44d4fca, type: 2}
+  completesLevelOnEnd: 0

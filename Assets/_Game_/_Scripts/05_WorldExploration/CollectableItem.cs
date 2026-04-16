@@ -4,10 +4,20 @@ public class CollectableItem : MonoBehaviour
 {
     public enum ItemType { Element, PaperPiece }
     public ItemType itemType;
+    public SpriteRenderer spriteRenderer;
 
     [Header("Data")]
     public ElementData elementData; // Used if type is Element
     public int timeBonusOverride = 0; // If 0, uses bonusAmount from LevelData
+
+    private void Start()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        if (itemType == ItemType.Element)
+        {
+            spriteRenderer.sprite = elementData.icon;
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -48,8 +58,9 @@ public class CollectableItem : MonoBehaviour
         if (TimerManager.Instance == null) return;
 
         int bonus = timeBonusOverride;
-        
+
         // If no override, try to get from LevelData via TaskManager
+
         if (bonus <= 0 && TaskManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
         {
             bonus = TaskManager.Instance.CurrentLevelData.bonusAmount;

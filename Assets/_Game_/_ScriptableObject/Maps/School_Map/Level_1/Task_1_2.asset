@@ -17,4 +17,8 @@ MonoBehaviour:
   showTaskOnHUD: 1
   hudDescription: Buat senyawa H2 menggunakan combiner!
   targetCompound: {fileID: 11400000, guid: d147e0a2dbd947d45ac38e13077487a8, type: 2}
+  workspaceHint: Kedua atom berasal dari unsur yang sama dan masing-masing hanya
+    membutuhkan satu elektron tambahan untuk mencapai kestabilan, jadi mereka cenderung
+    berbagi satu pasangan elektron.
+  successDialogue: {fileID: 0}
   question: {fileID: 0}
