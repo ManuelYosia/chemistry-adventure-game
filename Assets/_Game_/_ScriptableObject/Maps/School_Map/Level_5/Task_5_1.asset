@@ -15,8 +15,8 @@ MonoBehaviour:
   taskId: 0
   type: 1
   showTaskOnHUD: 1
-  hudDescription: Jawab pertanyaan professor.
+  hudDescription: Temui professor.
   targetCompound: {fileID: 0}
   workspaceHint: 
   successDialogue: {fileID: 0}
-  question: {fileID: 0}
+  question: {fileID: 11400000, guid: 6e1b947a283e38d4fb535ed26c05c64c, type: 2}

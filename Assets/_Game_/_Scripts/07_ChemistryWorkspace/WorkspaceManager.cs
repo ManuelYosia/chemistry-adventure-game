@@ -10,6 +10,9 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     [SerializeField] private Transform bondContainer;
     [SerializeField] private GameObject workspaceUI;
 
+    [Header("Global Database")]
+    public List<CompoundData> allCompoundsDatabase;
+
     [Header("Hint Settings")]
     [SerializeField] private GameObject hintPanel;
     [SerializeField] private GameObject hintButton;
@@ -34,7 +37,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         if (workspaceUI != null) workspaceUI.SetActive(false);
         if (hintPanel != null) hintPanel.SetActive(false);
-        
+
         if (hintButton != null)
         {
             UnityEngine.UI.Button btn = hintButton.GetComponent<UnityEngine.UI.Button>();
@@ -59,7 +62,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         lastPenaltyTime = -penaltyCooldown; // Allow immediate first penalty if needed
         if (hintButton != null) hintButton.SetActive(false);
         if (hintPanel != null) hintPanel.SetActive(false);
-        
+
         PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
         if (player != null) player.SetFrozen(true);
     }
@@ -67,7 +70,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     public void CloseWorkspace()
     {
         if (workspaceUI != null) workspaceUI.SetActive(false);
-        
+
         PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
         if (player != null) player.SetFrozen(false);
 
@@ -132,7 +135,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     public void OnNodeLeftClick(CombinerNode node)
     {
         if (activeBond == null || !activeBond.IsDrawing) return;
-        
+
         if (node == startNode) return;
 
         // Check if a bond already exists between these two
@@ -156,7 +159,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         foreach (BondConnector bond in bonds)
         {
-            if ((bond.StartNode == a && bond.EndNode == b) || 
+            if ((bond.StartNode == a && bond.EndNode == b) ||
                 (bond.StartNode == b && bond.EndNode == a))
             {
                 return bond;
@@ -179,7 +182,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
                 // A better way: Wait a frame or use a capture flag.
                 // For now, let's keep it simple: if it's the same frame as a node click, we ignore.
             }
-            
+
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 CancelActiveBond();
@@ -217,95 +220,91 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
     public void CheckValidation()
     {
-        if (TaskManager.Instance == null || TaskManager.Instance.CurrentTask == null) return;
-        
-        CompoundData target = TaskManager.Instance.CurrentTask.targetCompound;
-        if (target == null) return;
+        CompoundData crafted = CraftCompound();
 
-        ValidationResult result = CompoundValidator.Instance.Validate(nodes, bonds, target);
-        
-        // Real-time feedback: Update node highlights
-        foreach (var node in nodes)
+        if (crafted != null)
         {
-            node.SetStabilityHighlight(!result.UnstableNodes.Contains(node));
-        }
-
-        Debug.Log("Validation: " + result.Message);
-
-        if (result.IsCorrect)
-        {
-            HandleSuccess(target);
-        }
-        else if (nodes.Count > 1 && bonds.Count > 0)
-        {
-            // Only count as a "real mistake" if the player has actually started bonding elements
-            wrongValidationCount++;
-            Debug.Log($"Workspace: Mistake {wrongValidationCount}/3 recorded.");
-
-            if (wrongValidationCount >= 3 && hintButton != null)
-            {
-                hintButton.SetActive(true);
-            }
-
-            // Apply time penalty immediately without cooldown
-            if (TimerManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
-            {
-                TimerManager.Instance.DeductTime(TaskManager.Instance.CurrentLevelData.penaltyAmount);
-            }
+            ValidateWithTask(crafted);
         }
     }
 
-    private void HandleSuccess(CompoundData target)
+    private CompoundData CraftCompound()
     {
-        Debug.Log("Handling Success for " + target.compoundName);
-        
-        // 1. Add to inventory
-        if (InventoryManager.Instance != null)
+        if (allCompoundsDatabase == null || allCompoundsDatabase.Count == 0) return null;
+
+        CompoundData crafted = null;
+
+        foreach (var candidate in allCompoundsDatabase)
         {
-            InventoryManager.Instance.AddItem(target);
+            ValidationResult candidateRes = CompoundValidator.Instance.Validate(nodes, bonds, candidate);
+            if (candidateRes.IsCorrect)
+            {
+                crafted = candidate;
+                break;
+            }
         }
 
-        // 2. Notify HUD to bring item to professor
-        if (HUDManager.Instance != null)
+        // --- Visual Feedback & Penalties ---
+        CompoundData targetTask = null;
+        if (TaskManager.Instance != null && TaskManager.Instance.CurrentTask is CraftingTaskData ctd) targetTask = ctd.targetCompound;
+
+        if (crafted != null)
         {
-            if (TaskManager.Instance != null && TaskManager.Instance.CurrentTask != null && !string.IsNullOrEmpty(TaskManager.Instance.CurrentTask.hudDescription))
+            foreach (var node in nodes) node.SetStabilityHighlight(true);
+            Debug.Log("Workspace: Successfully crafted " + crafted.compoundName);
+        }
+        else
+        {
+            if (targetTask != null)
             {
-                HUDManager.Instance.SetActionHint(TaskManager.Instance.CurrentTask.hudDescription);
+                ValidationResult targetRes = CompoundValidator.Instance.Validate(nodes, bonds, targetTask);
+                foreach (var node in nodes) node.SetStabilityHighlight(!targetRes.UnstableNodes.Contains(node));
             }
             else
             {
-                HUDManager.Instance.SetActionHint("You created " + target.compoundName + "! Bring it to the Professor.");
+                // Free-play defaults
+                foreach (var node in nodes) node.SetStabilityHighlight(true);
             }
-        }
 
-        // 3. Trigger Dialogue if there is any
-        CheckCompoundTrigger(target);
-
-        // 4. Clear Workspace
-        ClearWorkspace();
-        CloseWorkspace();
-    }
-
-    private void CheckCompoundTrigger(CompoundData target)
-    {
-        if (TaskManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
-        {
-            var triggers = TaskManager.Instance.CurrentLevelData.compoundTriggers;
-            if (triggers != null)
+            // Penalties ONLY if they're actively on a Crafting Task
+            if (nodes.Count > 1 && bonds.Count > 0 && targetTask != null)
             {
-                foreach (var trigger in triggers)
+                wrongValidationCount++;
+                Debug.Log($"Workspace: Mistake {wrongValidationCount}/3 recorded.");
+
+                if (wrongValidationCount >= 3 && hintButton != null) hintButton.SetActive(true);
+
+                if (TimerManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
                 {
-                    if (trigger.compound == target && trigger.dialogue != null)
-                    {
-                        if (DialogueManager.Instance != null)
-                        {
-                            DialogueManager.Instance.StartDialogue(trigger.dialogue);
-                            return;
-                        }
-                    }
+                    TimerManager.Instance.DeductTime(TaskManager.Instance.CurrentLevelData.penaltyAmount);
                 }
             }
         }
+
+        return crafted;
+    }
+
+    private void ValidateWithTask(CompoundData crafted)
+    {
+        // 1. Unconditionally add successful crafted items to inventory
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager.Instance.AddItem(crafted);
+        }
+
+        // 2. Check if this satisfies an active Crafting Task
+        if (TaskManager.Instance != null && TaskManager.Instance.CurrentTask is CraftingTaskData craftingTask)
+        {
+            if (crafted == craftingTask.targetCompound)
+            {
+                Debug.Log("Workspace: Active task requirement met! " + crafted.compoundName);
+                TaskManager.Instance.CompleteTask();
+            }
+        }
+
+        // 3. Close Workspace
+        ClearWorkspace();
+        CloseWorkspace();
     }
 
     public void ToggleValenceHint()
@@ -318,55 +317,38 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     private void UpdateHintContent()
     {
         if (hintText == null || TaskManager.Instance == null) return;
-        
+
         string content = "";
+        HashSet<ElementData> elements = new HashSet<ElementData>();
 
         // 1. Show Current Objective Hint
-        if (TaskManager.Instance.CurrentTask != null && TaskManager.Instance.CurrentTask.targetCompound != null)
+        if (TaskManager.Instance.CurrentTask is CraftingTaskData crafting)
         {
-            CompoundData target = TaskManager.Instance.CurrentTask.targetCompound;
-            content += $"<b>Tujuan Target:</b>\n";
-            content += $"Buat Senyawa <b>{target.compoundName}</b>\n";
-            content += $"Rumus Kimia: <color=yellow>{target.formula}</color>\n\n";
-
-            if (!string.IsNullOrEmpty(TaskManager.Instance.CurrentTask.workspaceHint))
+            CompoundData target = crafting.targetCompound;
+            if (target != null)
             {
-                content += $"<b>Petunjuk:</b> {TaskManager.Instance.CurrentTask.workspaceHint}\n\n";
+                content += $"<b>Tujuan Target:</b>\n";
+                content += $"Buat Senyawa <b>{target.compoundName}</b>\n";
+                content += $"Rumus Kimia: <color=yellow>{target.formula}</color>\n\n";
+
+                if (!string.IsNullOrEmpty(crafting.workspaceHint))
+                {
+                    content += $"<b>Petunjuk:</b> {crafting.workspaceHint}\n\n";
+                }
+
+                // Add elements to hint
+                foreach (var el in target.elements)
+                {
+                    if (el != null) elements.Add(el);
+                }
             }
         }
 
         content += "<b>Referensi Elektron Valensi:</b>\n\n";
-        HashSet<ElementData> elements = new HashSet<ElementData>();
-        
-        // Find all elements required by triggers in this level
-        if (TaskManager.Instance.CurrentLevelData != null)
-        {
-            if (TaskManager.Instance.CurrentLevelData.elementTriggers != null)
-            {
-                foreach (var trigger in TaskManager.Instance.CurrentLevelData.elementTriggers)
-                {
-                    if (trigger.element != null) elements.Add(trigger.element);
-                }
-            }
-
-            if (TaskManager.Instance.CurrentLevelData.compoundTriggers != null)
-            {
-                foreach (var trigger in TaskManager.Instance.CurrentLevelData.compoundTriggers)
-                {
-                    if (trigger.compound != null && trigger.compound.elements != null)
-                    {
-                        foreach (var el in trigger.compound.elements)
-                        {
-                            if (el != null) elements.Add(el);
-                        }
-                    }
-                }
-            }
-        }
 
         if (elements.Count == 0)
         {
-            content += "Tidak ada data valensi untuk level saat ini.";
+            content += "Tidak ada data valensi aktif saat ini.";
         }
         else
         {
@@ -375,7 +357,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
                 content += string.Format("• {0} ({1}): <b>{2}</b>\n", el.elementName, el.symbol, el.valenceElectrons);
             }
         }
-        
+
         hintText.text = content;
     }
 
@@ -383,10 +365,10 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         foreach (var node in nodes) Destroy(node.gameObject);
         foreach (var bond in bonds) Destroy(bond.gameObject);
-        
+
         nodes.Clear();
         bonds.Clear();
-        
+
         CancelActiveBond();
     }
 }

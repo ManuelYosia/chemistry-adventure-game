@@ -12,11 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d148da86866c84e91575d0efad8250, type: 3}
   m_Name: QuestionData_1_1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
-  questionText: "Berapa jumlah ikatan kovalen yang terbentuk pada H\u2082?"
+  questionText: Berapa jumlah ikatan kovalen yang terbentuk pada H2?
   hintText: Karena masing-masing hanya butuh satu ikatan, cukup hubungkan kedua atom
     secara langsung tanpa menambahkan ikatan lain.
   completesLevelOnRightAnswer: 1
   options:
-  - Kovalen Tunggal
-  - Kovalen Rangkap Dua
+  - 1 Ikatan
+  - 2 Ikatan
   correctOptionIndex: 0
+  onSuccessDialogue: {fileID: 0}
+  onFailureDialogue: {fileID: 0}

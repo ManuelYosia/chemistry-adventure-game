@@ -9,14 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c97d72f3883608479ae4f4f9067511e, type: 3}
-  m_Name: Task_1_3
-  m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskId: 3
+  m_Script: {fileID: 11500000, guid: 350bddfd45e2afa478d6a72deb70c5a6, type: 3}
+  m_Name: TaskData_1_6
+  m_EditorClassIdentifier: Assembly-CSharp::SubmissionTaskData
   type: 0
   showTaskOnHUD: 1
-  hudDescription: Temui professor john dan berikan senyawa H2 yang telah dibuat!
+  hudDescription: Berikan hasil temuanmu!
+  onSuccessDialogue: {fileID: 11400000, guid: ff924b80d3d190344b196bb662767f75, type: 2}
+  completesLevel: 0
   targetCompound: {fileID: 11400000, guid: d147e0a2dbd947d45ac38e13077487a8, type: 2}
-  workspaceHint: 
-  successDialogue: {fileID: 11400000, guid: 7c208bf06b0a3754ea5ec604ba6bff72, type: 2}
-  question: {fileID: 0}

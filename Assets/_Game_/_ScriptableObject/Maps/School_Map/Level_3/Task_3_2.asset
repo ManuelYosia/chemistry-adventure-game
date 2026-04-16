@@ -17,6 +17,7 @@ MonoBehaviour:
   showTaskOnHUD: 1
   hudDescription: Menuju ke Combiner sekarang dan buat senyawa H2O.
   targetCompound: {fileID: 0}
-  workspaceHint: 
+  workspaceHint: Oksigen memiliki kemampuan membentuk lebih dari satu ikatan dan
+    biasanya menjadi pusat dalam molekul ini.
   successDialogue: {fileID: 0}
   question: {fileID: 0}

@@ -5,34 +5,32 @@ public class NPCInteraction : Interactable
     [Header("Level Configuration")]
     public LevelData levelData;
 
+    [Header("NPC Settings")]
+    public string interactableID = "Professor";
+    public DialogueData defaultDialogue;
+
     public override bool RequiresActiveTask => false;
-
-    private bool hasInteracted = false;
-
-    private void Start()
-    {
-        // No longer need to subscribe because DialogueManager handles task assignments automatically.
-    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
+
             // Don't auto-trigger if dialogue is already running
+
             if (DialogueManager.Instance != null && DialogueManager.Instance.dialoguePanel.activeSelf) return;
 
-            // 1. Initial interaction (starts level)
-            if (!hasInteracted && TaskManager.Instance.CurrentState == TaskState.None)
-            {
-                Interact();
-            }
-            // 2. Returning with completed item (automatic submission)
-            else if (TaskManager.Instance.CurrentState == TaskState.Active)
+            // Handle automatic submission when entering the trigger zone
+            if (TaskManager.Instance.CurrentState == TaskState.Active)
             {
                 TaskData current = TaskManager.Instance.CurrentTask;
-                if (current != null && current.type == TaskType.Submission && InventoryManager.Instance != null && InventoryManager.Instance.HasItem(current.targetCompound))
+                if (current != null && current.type == TaskData.TaskType.Submission)
                 {
-                    Interact();
+                    SubmissionTaskData submission = current as SubmissionTaskData;
+                    if (submission != null && InventoryManager.Instance != null && InventoryManager.Instance.HasItem(submission.targetCompound))
+                    {
+                        Interact();
+                    }
                 }
             }
         }
@@ -40,50 +38,125 @@ public class NPCInteraction : Interactable
 
     public override void Interact()
     {
-        if (levelData == null) return;
-
-        if (TaskManager.Instance.CurrentState == TaskState.None)
+        if (levelData == null)
         {
-            if (!hasInteracted && levelData.dialogueData != null)
-            {
-                Debug.Log("NPCInteraction: Starting initial interaction for level " + levelData.levelId);
-                TaskManager.Instance.InitializeLevel(levelData);
-                DialogueManager.Instance.StartDialogue(levelData.dialogueData);
-                hasInteracted = true;
-            }
+            Debug.LogWarning("NPCInteraction: LevelData is missing on this NPC!");
             return;
         }
 
-        TaskData current = TaskManager.Instance.CurrentTask;
-        if (current == null) return;
-
-        if (current.type == TaskType.AnsweringQuestion && current.question != null)
+        // 1. Initial State: Start the level if no data exists
+        if (TaskManager.Instance.CurrentLevelData == null)
         {
-            if (QuizUI.Instance != null)
+            TaskManager.Instance.InitializeLevel(levelData);
+
+            if (TaskManager.Instance.CurrentTask == null)
             {
-                QuizUI.Instance.ShowQuiz(current.question);
+                Debug.LogWarning("NPCInteraction: Level started but 'initialTask' is null in LevelData SO!");
             }
         }
-        else if (current.type == TaskType.Submission)
+
+        // REVEAL: Officially start the HUD/Timer loop
+        TaskManager.Instance.StartGameLoop();
+
+        // 2. Current Task Logic
+        TaskData current = TaskManager.Instance.CurrentTask;
+        if (current == null)
         {
-            if (InventoryManager.Instance.HasItem(current.targetCompound))
-            {
-                Debug.Log("NPCInteraction: Correct Compound submitted!");
-                InventoryManager.Instance.RemoveItem(current.targetCompound);
-                
-                if (current.successDialogue != null && DialogueManager.Instance != null)
-                {
-                    DialogueManager.Instance.StartDialogue(current.successDialogue);
-                }
-                
-                TaskManager.Instance.CompleteTask();
-            }
-            else
-            {
-                string msg = "Please bring me " + (current.targetCompound != null ? current.targetCompound.compoundName : "the compound") + "!";
-                if (HUDManager.Instance != null) HUDManager.Instance.SetActionHint(msg);
-                Debug.Log("NPCInteraction: Missing target compound.");
-            }
+            ShowDefaultDialogue();
+            return;
+        }
+
+        // 3. Handle specific Task Types
+        switch (current.type)
+        {
+            case TaskData.TaskType.AnsweringQuestion:
+                HandleQuestionTask(current as QuestionTaskData);
+                break;
+
+            case TaskData.TaskType.Submission:
+                HandleSubmissionTask(current as SubmissionTaskData);
+                break;
+
+            case TaskData.TaskType.Exploration:
+                HandleExplorationTask(current as ExplorationTaskData);
+                break;
+
+            default:
+                ShowDefaultDialogue();
+                break;
+        }
+    }
+
+    private void HandleExplorationTask(ExplorationTaskData exploration)
+    {
+        if (exploration != null && (string.IsNullOrEmpty(exploration.targetInteractableID) || exploration.targetInteractableID == interactableID))
+        {
+            TaskManager.Instance.CompleteTask();
+        }
+        else
+        {
+            ShowDefaultDialogue();
+        }
+    }
+
+    private void ShowDefaultDialogue()
+    {
+        if (defaultDialogue != null && DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.StartDialogue(defaultDialogue);
+        }
+        else
+        {
+            ShowWaitingDialogue();
+        }
+    }
+
+    private void HandleQuestionTask(QuestionTaskData questionTask)
+    {
+        if (questionTask == null || questionTask.question == null)
+        {
+            Debug.LogError("NPCInteraction: Current task is set to 'AnsweringQuestion' but Question asset is missing!");
+            return;
+        }
+
+        if (QuizUI.Instance != null)
+        {
+            QuizUI.Instance.ShowQuiz(questionTask.question);
+        }
+        else
+        {
+            Debug.LogError("NPCInteraction: QuizUI instance is missing in the scene!");
+        }
+    }
+
+    private void HandleSubmissionTask(SubmissionTaskData submission)
+    {
+        if (submission == null || submission.targetCompound == null)
+        {
+            Debug.LogError("NPCInteraction: Current task is set to 'Submission' but TargetCompound is missing!");
+            return;
+        }
+
+        if (InventoryManager.Instance.HasItem(submission.targetCompound))
+        {
+            InventoryManager.Instance.RemoveItem(submission.targetCompound);
+            TaskManager.Instance.CompleteTask();
+        }
+        else
+        {
+            ShowDefaultDialogue();
+
+            string msg = "Please bring me " + submission.targetCompound.compoundName + "!";
+            if (HUDManager.Instance != null) HUDManager.Instance.SetActionHint(msg);
+        }
+    }
+
+    private void ShowWaitingDialogue()
+    {
+        if (HUDManager.Instance != null && TaskManager.Instance.CurrentTask != null)
+        {
+            string hint = "You are currently working on: " + TaskManager.Instance.CurrentTask.hudDescription;
+            HUDManager.Instance.SetActionHint(hint);
         }
     }
 }

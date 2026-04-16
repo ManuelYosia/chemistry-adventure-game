@@ -9,14 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1120baad925650488d1edd0fb2d26f0, type: 3}
+  m_Script: {fileID: 11500000, guid: 4c97af162cb4dc44d8d755ca8e6c9c74, type: 3}
   m_Name: Dialogue_1_3
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "H\u2082 berhasil terbentuk! Lihat? Dua atom yang tadinya sendirian,
-      sekarang stabil bareng. Kayak teman yang saling support."
-  taskToAssign: {fileID: 11400000, guid: 40ebf76a9296f0340a0c82ef14998aa7, type: 2}
-  quizToTrigger: {fileID: 0}
-  completesLevelOnEnd: 0
+    dialogueText: "Oke, dua atom H udah siap. Sekarang hubungkan mereka. Ingat \u2014
+      mereka butuh berbagi elektron biar stabil. Itulah yang namanya ikatan kovalen!"
+  nextDialogue: {fileID: 0}
+  taskToAssign: {fileID: 11400000, guid: 69b445e81c638b44ba380e36cf40e900, type: 2}
+  waitingDialogue: {fileID: 11400000, guid: 95ad46f1185a9994d9bc744adaf91ac2, type: 2}

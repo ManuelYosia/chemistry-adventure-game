@@ -12,13 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d148da86866c84e91575d0efad8250, type: 3}
   m_Name: QuestionData_5_1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
-  questionText: Berapa jumlah ikatan kovalen yang dibentuk atom C pada CH4?
-  hintText: Semua atom hidrogen harus terhubung langsung ke karbon sebagai pusat,
-    bukan ke atom hidrogen lainnya.
-  completesLevelOnRightAnswer: 1
+  questionText: Mengapa atom-atom membentuk ikatan kovalen?
+  hintText: Atom-atom berikatan karena mereka ingin mencapai konfigurasi elektron
+    yang stabil seperti gas mulia.
+  completesLevelOnRightAnswer: 0
   options:
-  - Ikatan kovalen rangkap dua
-  - Ikatan kovalen tunggal
-  - 4 Ikatan
-  - 1 Ikatan
-  correctOptionIndex: 2
+  - Untuk mencapai kestabilan elektron
+  - Untuk mencapai keharmonisan.
+  correctOptionIndex: 0

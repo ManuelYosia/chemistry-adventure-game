@@ -108,26 +108,22 @@ public class DialogueManager : MonoBehaviour
         
         if (currentDialogueData != null)
         {
-            if (currentDialogueData.taskToAssign != null)
+            // Handle Instruction Dialogue (Assigns a Task)
+            if (currentDialogueData is InstructionDialogueData instruction)
             {
-                TaskManager.Instance.AssignTask(currentDialogueData.taskToAssign);
-            }
-
-            if (currentDialogueData.quizToTrigger != null)
-            {
-                if (QuizUI.Instance != null)
+                if (instruction.taskToAssign != null)
                 {
-                    QuizUI.Instance.ShowQuiz(currentDialogueData.quizToTrigger);
-                }
-                else
-                {
-                    Debug.LogWarning("DialogueManager: QuizUI instance is missing, cannot trigger quiz.");
+                    TaskManager.Instance.AssignTask(instruction.taskToAssign);
                 }
             }
 
-            if (currentDialogueData.completesLevelOnEnd)
+            // Handle Normal Dialogue (Chains to another dialogue)
+            if (currentDialogueData is NormalDialogueData normal)
             {
-                TaskManager.Instance.CompleteLevel();
+                if (normal.nextDialogue != null)
+                {
+                    StartDialogue(normal.nextDialogue);
+                }
             }
         }
         

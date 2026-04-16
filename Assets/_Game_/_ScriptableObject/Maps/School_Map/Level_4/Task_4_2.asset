@@ -16,8 +16,8 @@ MonoBehaviour:
   type: 2
   showTaskOnHUD: 1
   hudDescription: Menuju ke Combiner sekarang dan buat senyawa CH4.
-  targetCompound: {fileID: 0}
+  targetCompound: {fileID: 11400000, guid: 564d81242ff7c1942a24bdf29b97d199, type: 2}
   workspaceHint: Karbon memiliki 4 elektron valensi dan membutuhkan 4 ikatan untuk
     mencapai kestabilan penuh.
-  successDialogue: {fileID: 0}
+  successDialogue: {fileID: 11400000, guid: 1fa8c6c6613887c478d765df555ec301, type: 2}
   question: {fileID: 0}

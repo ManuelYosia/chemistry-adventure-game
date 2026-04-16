@@ -263,7 +263,6 @@ RectTransform:
   m_Children:
   - {fileID: 3241341476051222208}
   - {fileID: 828899621564452615}
-  - {fileID: 3273105097667279462}
   m_Father: {fileID: 8371098223133431449}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -296,12 +295,12 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 815039134270285278}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4948333231538369637}
+  m_Father: {fileID: 8371098223133431449}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3733,6 +3732,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3273105097667279462}
   - {fileID: 4948333231538369637}
   - {fileID: 1594228602663100141}
   - {fileID: 364470553074373721}
@@ -3838,7 +3838,6 @@ MonoBehaviour:
   winPanel: {fileID: 4277296054253092247}
   losePanel: {fileID: 5593033949810172862}
   scoreText: {fileID: 5870709415254859605}
-  starsText: {fileID: 0}
   timeBonusText: {fileID: 4750208941475905065}
   starIcons:
   - {fileID: 4392004374070823866}

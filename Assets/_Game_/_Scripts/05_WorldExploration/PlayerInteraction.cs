@@ -1,6 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -19,6 +19,7 @@ public class PlayerInteraction : MonoBehaviour
         {
             if (nearestInteractable != null)
             {
+                Debug.Log("PlayerInteraction: Nearest interactable: " + nearestInteractable.name);
                 // Check if interaction requires a task and if the task is active
                 if (!nearestInteractable.RequiresActiveTask || (TaskManager.Instance != null && TaskManager.Instance.CurrentState != TaskState.None))
                 {
@@ -35,7 +36,8 @@ public class PlayerInteraction : MonoBehaviour
     private void FindNearestInteractable()
     {
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, interactionRange, interactableLayer);
-        
+
+
         float closestDistance = Mathf.Infinity;
         Interactable closest = null;
 
@@ -54,6 +56,7 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         nearestInteractable = closest;
+
     }
 
     private void OnDrawGizmosSelected()

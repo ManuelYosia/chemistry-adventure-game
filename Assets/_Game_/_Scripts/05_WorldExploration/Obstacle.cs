@@ -36,6 +36,9 @@ public class Obstacle : MonoBehaviour
 
     private void TryApplyPenalty()
     {
+        // Only apply penalty if the game loop has officially started
+        if (TaskManager.Instance != null && !TaskManager.Instance.IsGameLoopStarted) return;
+
         if (Time.time >= lastPenaltyTime + penaltyCooldown)
         {
             ApplyPenalty();
@@ -48,12 +51,6 @@ public class Obstacle : MonoBehaviour
         {
             TimerManager.Instance.DeductTime(penaltyTime);
             lastPenaltyTime = Time.time;
-            
-            Debug.Log($"<color=red>Obstacle:</color> Player collided! Deducted {penaltyTime}s. Cooldown active for {penaltyCooldown}s.");
-        }
-        else
-        {
-            Debug.LogWarning("Obstacle: TimerManager Instance not found. Cannot deduct time.");
         }
     }
 }

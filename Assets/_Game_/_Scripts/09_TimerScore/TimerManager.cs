@@ -26,6 +26,7 @@ public class TimerManager : MonoBehaviour
         if (TaskManager.Instance != null)
         {
             TaskManager.Instance.OnTaskAssigned += HandleTaskAssigned;
+            TaskManager.Instance.OnGameLoopStarted += HandleGameLoopStarted;
         }
 
         // Subscribe to DialogueManager
@@ -42,6 +43,7 @@ public class TimerManager : MonoBehaviour
         if (TaskManager.Instance != null)
         {
             TaskManager.Instance.OnTaskAssigned -= HandleTaskAssigned;
+            TaskManager.Instance.OnGameLoopStarted -= HandleGameLoopStarted;
         }
 
         if (DialogueManager.Instance != null)
@@ -71,6 +73,16 @@ public class TimerManager : MonoBehaviour
 
     private void HandleTaskAssigned(TaskData task)
     {
+        // Only start timer automatically if the game loop has already started
+        if (TaskManager.Instance.IsGameLoopStarted && !IsRunning && TaskManager.Instance.CurrentLevelData != null)
+        {
+            StartTimer(TaskManager.Instance.CurrentLevelData.timeLimit);
+        }
+    }
+
+    private void HandleGameLoopStarted()
+    {
+        // Start timer when the loop officially starts (e.g. after first NPC talk)
         if (!IsRunning && TaskManager.Instance.CurrentLevelData != null)
         {
             StartTimer(TaskManager.Instance.CurrentLevelData.timeLimit);

@@ -32,12 +32,15 @@ public class HUDManager : MonoBehaviour
         {
             TaskManager.Instance.OnTaskAssigned += HandleTaskAssigned;
             TaskManager.Instance.OnTaskCompleted += HandleTaskCompleted;
+            TaskManager.Instance.OnGameLoopStarted += SyncCurrentTask;
 
-            // Check if there's already an active task (e.g., if HUD was initialized after the task started)
-            if (TaskManager.Instance.CurrentState == TaskState.Active && TaskManager.Instance.CurrentTask != null)
-            {
-                HandleTaskAssigned(TaskManager.Instance.CurrentTask);
-            }
+            // Initial sync
+            SyncCurrentTask();
+        }
+
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.OnDialogueEnd += SyncCurrentTask;
         }
     }
 
@@ -47,6 +50,12 @@ public class HUDManager : MonoBehaviour
         {
             TaskManager.Instance.OnTaskAssigned -= HandleTaskAssigned;
             TaskManager.Instance.OnTaskCompleted -= HandleTaskCompleted;
+            TaskManager.Instance.OnGameLoopStarted -= SyncCurrentTask;
+        }
+
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.OnDialogueEnd -= SyncCurrentTask;
         }
     }
 
@@ -67,7 +76,6 @@ public class HUDManager : MonoBehaviour
         else
         {
             SetActionHint("");
-            Debug.Log("HUDManager: No task assigned or task does not show on HUD");
         }
     }
 
@@ -76,14 +84,22 @@ public class HUDManager : MonoBehaviour
         SetActionHint("");
     }
 
+    private void SyncCurrentTask()
+    {
+        if (TaskManager.Instance != null && TaskManager.Instance.CurrentTask != null)
+        {
+            HandleTaskAssigned(TaskManager.Instance.CurrentTask);
+        }
+    }
+
     private void Update()
     {
         if (TaskManager.Instance == null || TimerManager.Instance == null) return;
 
-        // Only show HUD when a task is active OR during a quiz
+        // Only show HUD when a task is active OR during a quiz, AND the game loop has officially started
         TaskState currentState = TaskManager.Instance.CurrentState;
         bool isQuizActive = QuizUI.Instance != null && QuizUI.Instance.IsQuizActive;
-        bool shouldShow = currentState == TaskState.Active || isQuizActive;
+        bool shouldShow = (currentState == TaskState.Active || isQuizActive) && TaskManager.Instance.IsGameLoopStarted;
         
         if (hudPanel != null && hudPanel.activeSelf != shouldShow)
         {

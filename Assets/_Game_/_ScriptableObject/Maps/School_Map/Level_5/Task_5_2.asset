@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Task_5_2
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   taskId: 0
-  type: 2
+  type: 1
   showTaskOnHUD: 1
-  hudDescription: Menuju ke Combiner sekarang dan buat senyawa CH4.
+  hudDescription: Jawab pertanyaan professor
   targetCompound: {fileID: 0}
   workspaceHint: 
-  successDialogue: {fileID: 0}
+  successDialogue: {fileID: 11400000, guid: 189d6243957716e44aae09db7824588f, type: 2}
   question: {fileID: 0}

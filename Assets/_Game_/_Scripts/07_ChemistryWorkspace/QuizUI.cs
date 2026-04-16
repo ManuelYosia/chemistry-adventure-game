@@ -103,14 +103,8 @@ public class QuizUI : MonoBehaviour
             Debug.Log($"<color=green>QuizUI: Correct Answer!</color> For Question: {current.questionText}");
             CloseQuiz();
 
-            if (current.completesLevelOnRightAnswer)
-            {
-                TaskManager.Instance.CompleteLevel();
-            }
-            else
-            {
-                TaskManager.Instance.CompleteTask();
-            }
+            // The task system handles the flow (dialogues and level completion)
+            TaskManager.Instance.CompleteTask();
         }
         else
         {

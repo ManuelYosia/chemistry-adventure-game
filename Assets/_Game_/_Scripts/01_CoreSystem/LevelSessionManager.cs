@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class LevelSessionManager : MonoBehaviour
 {
@@ -8,6 +8,7 @@ public class LevelSessionManager : MonoBehaviour
     [Header("Level Context")]
     public int currentMapId = 1;
     public int currentLevelId = 1;
+    public LevelData levelData;
 
     [System.Serializable]
     public class SaveResponse
@@ -27,6 +28,13 @@ public class LevelSessionManager : MonoBehaviour
         if (TaskManager.Instance != null)
         {
             TaskManager.Instance.OnLevelCompleted += HandleLevelCompleted;
+
+            // AUTOMATED LEVEL START
+
+            if (levelData != null)
+            {
+                TaskManager.Instance.InitializeLevel(levelData);
+            }
         }
 
         // Try to get map/level from TaskManager or Scene
@@ -64,8 +72,9 @@ public class LevelSessionManager : MonoBehaviour
         {
             int score = ScoreManager.Instance != null ? ScoreManager.Instance.FinalScore : 0;
             int stars = ScoreManager.Instance != null ? ScoreManager.Instance.Stars : 1;
-            
+
             // We'll use values from TaskManager's LevelData if available
+
             int mapId = currentMapId;
             int levelId = currentLevelId;
 
@@ -76,15 +85,18 @@ public class LevelSessionManager : MonoBehaviour
             }
 
             Debug.Log($"LevelSessionManager: Saving Result - Map:{mapId}, Level:{levelId}, Score:{score}, Stars:{stars}");
-            
+
+
             yield return StartCoroutine(Main.ApiManager.SaveLevelResult<SaveResponse>(
-                mapId, 
-                levelId, 
-                score, 
-                stars, 
+                mapId,
+                levelId,
+                score,
+                stars,
+
                 true, // isCompleted
                 false, // isFinalLevel (logic for this can be added later)
-                (response) => {
+                (response) =>
+                {
                     Debug.Log("LevelSessionManager: Result saved successfully! " + response.message);
                     if (ProgressManager.Instance != null)
                     {
