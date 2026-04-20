@@ -9,14 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c97d72f3883608479ae4f4f9067511e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6808b55ea50181b4d972fa228e65dc59, type: 3}
   m_Name: Task_5_1
-  m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskId: 0
-  type: 1
+  m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
+  type: 2
   showTaskOnHUD: 1
-  hudDescription: Temui professor.
-  targetCompound: {fileID: 0}
-  workspaceHint: 
-  successDialogue: {fileID: 0}
-  question: {fileID: 11400000, guid: 6e1b947a283e38d4fb535ed26c05c64c, type: 2}
+  hudDescription: Temui Profesor di ruang evaluasi!
+  onSuccessDialogue: {fileID: 11400000, guid: 9f6d89a9478ae1c48846b80a8aa157d0, type: 2}
+  completesLevel: 0
+  targetInteractableID: Professor
+  explorationHint: 

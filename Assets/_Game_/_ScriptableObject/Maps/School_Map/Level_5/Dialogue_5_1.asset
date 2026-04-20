@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1120baad925650488d1edd0fb2d26f0, type: 3}
+  m_Script: {fileID: 11500000, guid: 4c97af162cb4dc44d8d755ca8e6c9c74, type: 3}
   m_Name: Dialogue_5_1
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
@@ -19,17 +19,12 @@ MonoBehaviour:
       Ikatan Dasar!"
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Jadi begini \u2014 selama kamu di lab ini, kita udah benerin H\u2082,
-      HCl, H\u2082O, sama CH\u2084. Semua itu punya satu kesamaan \u2014 ikatan kovalen."
+    dialogueText: "Selama kamu di lab ini, kita udah benerin H\u2082, HCl, H\u2082O,
+      sama CH\u2084. Semua punya satu kesamaan \u2014 ikatan kovalen."
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Nah, sekarang aku butuh kamu buktiin bahwa kamu beneran ngerti
-      konsepnya, bukan cuma hafal. Ada satu pertanyaan besar yang menentukan apakah
-      Zona Ikatan Dasar ini benar-benar stabil.
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Santai aja \u2014 kalau kamu udah ngikutin dari level 1, ini harusnya
-      gampang!"
-  taskToAssign: {fileID: 11400000, guid: a9d2c3120a2a1354ead7f65721338a17, type: 2}
-  quizToTrigger: {fileID: 0}
-  completesLevelOnEnd: 0
+    dialogueText: Sekarang aku butuh kamu buktiin bahwa kamu beneran ngerti konsepnya,
+      bukan cuma hafal.
+  nextDialogue: {fileID: 0}
+  taskToAssign: {fileID: 11400000, guid: ab6d879356c9fdf40a687c7de7feebc9, type: 2}
+  waitingDialogue: {fileID: 0}

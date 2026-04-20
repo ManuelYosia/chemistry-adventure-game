@@ -9,14 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1120baad925650488d1edd0fb2d26f0, type: 3}
+  m_Script: {fileID: 11500000, guid: 4c97af162cb4dc44d8d755ca8e6c9c74, type: 3}
   m_Name: Dialogue_5_2
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Oke, semua H udah terkumpul! Sekarang tinggal satu langkah lagi
-      \u2014 Combiner!"
-  taskToAssign: {fileID: 11400000, guid: c77ac08636876ae4c948824f17b367ea, type: 2}
-  quizToTrigger: {fileID: 0}
-  completesLevelOnEnd: 0
+    dialogueText: Bagus! Sekarang ke pertanyaan selanjutnya.
+  nextDialogue: {fileID: 0}
+  taskToAssign: {fileID: 11400000, guid: 2fa50b035b91ab3438c4785a73d0c4d5, type: 2}
+  waitingDialogue: {fileID: 0}

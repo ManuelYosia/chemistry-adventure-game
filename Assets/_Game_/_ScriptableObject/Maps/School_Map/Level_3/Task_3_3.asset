@@ -9,14 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c97d72f3883608479ae4f4f9067511e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6808b55ea50181b4d972fa228e65dc59, type: 3}
   m_Name: Task_3_3
-  m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskId: 0
-  type: 0
+  m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
+  type: 2
   showTaskOnHUD: 1
-  hudDescription: Berikan senyawa H2O kepada professor.
-  targetCompound: {fileID: 11400000, guid: 19a6e20fb11987746a0a714a4196dec5, type: 2}
-  workspaceHint: 
-  successDialogue: {fileID: 11400000, guid: f825c7664f64b50449e79e6a2e6a389c, type: 2}
-  question: {fileID: 0}
+  hudDescription: Cari combiner segera!
+  onSuccessDialogue: {fileID: 11400000, guid: 4d4d75bac1b60a44783c9c97129e1f4d, type: 2}
+  completesLevel: 0
+  targetInteractableID: Combiner
+  explorationHint: 

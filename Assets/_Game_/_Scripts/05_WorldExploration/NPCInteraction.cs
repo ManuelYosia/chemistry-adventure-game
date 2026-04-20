@@ -155,7 +155,7 @@ public class NPCInteraction : Interactable
     {
         if (HUDManager.Instance != null && TaskManager.Instance.CurrentTask != null)
         {
-            string hint = "You are currently working on: " + TaskManager.Instance.CurrentTask.hudDescription;
+            string hint = TaskManager.Instance.CurrentTask.hudDescription;
             HUDManager.Instance.SetActionHint(hint);
         }
     }

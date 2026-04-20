@@ -9,14 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c97d72f3883608479ae4f4f9067511e, type: 3}
+  m_Script: {fileID: 11500000, guid: ed574c217cf4dfa4b811ea7998eb8ed2, type: 3}
   m_Name: Task_5_2
-  m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskId: 0
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionTaskData
   type: 1
   showTaskOnHUD: 1
   hudDescription: Jawab pertanyaan professor
-  targetCompound: {fileID: 0}
-  workspaceHint: 
-  successDialogue: {fileID: 11400000, guid: 189d6243957716e44aae09db7824588f, type: 2}
-  question: {fileID: 0}
+  onSuccessDialogue: {fileID: 11400000, guid: fc9c97c787cc5274e94c533e71ecdb6c, type: 2}
+  completesLevel: 0
+  question: {fileID: 11400000, guid: 73d40016c4967b242b5215ad570f289e, type: 2}

@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 73d148da86866c84e91575d0efad8250, type: 3}
-  m_Name: QuestionData_5_1
+  m_Name: Question_2_1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
-  questionText: Mengapa atom-atom membentuk ikatan kovalen?
-  hintText: Atom-atom berikatan karena mereka ingin mencapai konfigurasi elektron
-    yang stabil seperti gas mulia.
-  completesLevelOnRightAnswer: 0
+  questionText: Jenis ikatan yang terbentuk pada HCl adalah?
+  hintText: Ikatan yang terbentuk cukup satu saja karena kedua atom sudah memenuhi
+    kebutuhan elektronnya dengan satu pasangan elektron bersama.
   options:
-  - Untuk mencapai kestabilan elektron
-  - Untuk mencapai keharmonisan.
-  correctOptionIndex: 0
+  - Ikatan kovalen rangkap dua
+  - Ikatan kovalen rangkap tiga
+  - Ikatan kovalen tunggal
+  correctOptionIndex: 2

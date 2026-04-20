@@ -9,6 +9,18 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public ElementData elementData;
     public CompoundData compoundData;
 
+    private void OnEnable()
+    {
+        if (elementData != null)
+        {
+            Setup(elementData);
+        }
+        else if (compoundData != null)
+        {
+            Setup(compoundData);
+        }
+    }
+
     public void Setup(ElementData data)
     {
         elementData = data;
@@ -26,7 +38,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public void OnBeginDrag(PointerEventData eventData)
     {
         // Only allow Left or Right click drags
-        if (eventData.button != PointerEventData.InputButton.Left && 
+        if (eventData.button != PointerEventData.InputButton.Left &&
             eventData.button != PointerEventData.InputButton.Right) return;
 
         Debug.Log("Begin Drag with " + eventData.button);
@@ -38,7 +50,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (eventData.button != PointerEventData.InputButton.Left && 
+        if (eventData.button != PointerEventData.InputButton.Left &&
             eventData.button != PointerEventData.InputButton.Right) return;
 
         Vector3 newPos = Input.mousePosition;
@@ -54,7 +66,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
                 {
                     Vector3[] corners = new Vector3[4];
                     workspaceRect.GetWorldCorners(corners);
-                    
+
                     // corners[0] is bottom-left, corners[2] is top-right
                     newPos.x = Mathf.Clamp(newPos.x, corners[0].x, corners[2].x);
                     newPos.y = Mathf.Clamp(newPos.y, corners[0].y, corners[2].y);
@@ -67,7 +79,7 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (eventData.button != PointerEventData.InputButton.Left && 
+        if (eventData.button != PointerEventData.InputButton.Left &&
             eventData.button != PointerEventData.InputButton.Right) return;
 
         Debug.Log("End Drag");

@@ -9,14 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c97d72f3883608479ae4f4f9067511e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6808b55ea50181b4d972fa228e65dc59, type: 3}
   m_Name: Task_4_1
-  m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskId: 0
+  m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Kumpulkan 4 unsur H yang hilang.
-  targetCompound: {fileID: 0}
-  workspaceHint: 
-  successDialogue: {fileID: 0}
-  question: {fileID: 0}
+  hudDescription: Temui professor
+  onSuccessDialogue: {fileID: 11400000, guid: b4002047f15c23349b008f97cf222a7b, type: 2}
+  completesLevel: 0
+  targetInteractableID: Professor
+  explorationHint: 

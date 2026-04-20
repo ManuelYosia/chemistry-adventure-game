@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 350bddfd45e2afa478d6a72deb70c5a6, type: 3}
+  m_Name: Task_3_5
+  m_EditorClassIdentifier: Assembly-CSharp::SubmissionTaskData
+  type: 0
+  showTaskOnHUD: 1
+  hudDescription: Berikan senyawa H2O ke Profesor!
+  onSuccessDialogue: {fileID: 11400000, guid: 50d8c95aaffb6b54cbca642a07016bd6, type: 2}
+  completesLevel: 0
+  targetCompound: {fileID: 11400000, guid: 19a6e20fb11987746a0a714a4196dec5, type: 2}

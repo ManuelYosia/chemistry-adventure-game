@@ -14,9 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: 0
   unlockedByDefault: 0
-  dialogueData: {fileID: 11400000, guid: 9a9f9900ff355044ab1dcb10b5ecbf18, type: 2}
-  elementTriggers: []
-  compoundTriggers: []
+  initialTask: {fileID: 11400000, guid: 93b141d5302b6d64a8c19ca3d56ae892, type: 2}
   timeLimit: 300
   penaltyAmount: 20
   bonusAmount: 60

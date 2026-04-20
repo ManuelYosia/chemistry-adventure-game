@@ -111,6 +111,18 @@ public class HUDManager : MonoBehaviour
             UpdateTimerDisplay();
             UpdateBonusDisplay();
         }
+
+        // Hide action hint when other panels are active
+        bool isAnyPanelOpen = (DialogueManager.Instance != null && DialogueManager.Instance.dialoguePanel.activeSelf) ||
+                               (WorkspaceManager.Instance != null && WorkspaceManager.Instance.IsWorkspaceActive) ||
+                               (QuizUI.Instance != null && QuizUI.Instance.IsQuizActive) ||
+                               (ResultUI.Instance != null && ResultUI.Instance.IsAnyPanelActive) ||
+                               (PauseMenu.Instance != null && PauseMenu.Instance.IsPaused);
+
+        if (actionHintText != null)
+        {
+            actionHintText.gameObject.SetActive(!isAnyPanelOpen);
+        }
     }
 
     private void UpdateTimerDisplay()

@@ -20,6 +20,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
     private List<CombinerNode> nodes = new List<CombinerNode>();
     private List<BondConnector> bonds = new List<BondConnector>();
+    public bool IsWorkspaceActive => workspaceUI != null && workspaceUI.activeSelf;
 
     private BondConnector activeBond;
     private CombinerNode startNode;

@@ -31,7 +31,7 @@ public class Account : MonoBehaviour
 
     private void OnEnable()
     {
-        if(PlayerPrefs.HasKey("token"))
+        if (PlayerPrefs.HasKey("token"))
         {
             StartCoroutine(Main.ApiManager.GetUser<GetUserResponse>(OnGetUserSuccess));
         }
@@ -41,5 +41,16 @@ public class Account : MonoBehaviour
     {
         usernameObject.text = response.data.username;
         levelObject.text = "Level " + response.data.highest_unlocked_map + "-" + response.data.highest_unlocked_level;
+    }
+    public void Logout()
+    {
+        PlayerPrefs.DeleteKey("token");
+        PlayerPrefs.DeleteKey("username");
+        PlayerPrefs.DeleteKey("email");
+        PlayerPrefs.Save();
+
+        // Load the initial scene (assuming Intro or Login scene)
+        // Since we are using UnityEngine.SceneManagement.SceneManager, we specify it clearly
+        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
 }

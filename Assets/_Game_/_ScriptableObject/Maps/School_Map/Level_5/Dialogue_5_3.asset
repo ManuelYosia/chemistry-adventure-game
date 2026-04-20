@@ -9,17 +9,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1120baad925650488d1edd0fb2d26f0, type: 3}
+  m_Script: {fileID: 11500000, guid: f755134ed3d621d48b6a5a01b08ffd30, type: 3}
   m_Name: Dialogue_5_3
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  m_EditorClassIdentifier: Assembly-CSharp::NormalDialogueData
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "CH\u2084 \u2014 Metana! Berhasil terbentuk!"
+    dialogueText: "Kamu udah buktiin bahwa ikatan kovalen bukan cuma soal menghubungin
+      unsur \u2014 tapi soal ngerti kenapa mereka harus berikatan."
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Karbon bisa pegang 4 atom H sekaligus dan tetap stabil. Makanya
-      Karbon jadi dasar dari hampir semua senyawa organik di dunia.
-  taskToAssign: {fileID: 11400000, guid: 32e1567ae42636f47920f2912e58d24b, type: 2}
-  quizToTrigger: {fileID: 0}
-  completesLevelOnEnd: 0
+    dialogueText: Aku bangga sama kamu. Tapi... perjalanan belum selesai.
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Di luar sana, ada Zona Ikatan Ganda yang jauh lebih kompleks. Siap
+      buat lanjut ke Kota?
+  nextDialogue: {fileID: 0}

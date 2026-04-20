@@ -9,15 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c97d72f3883608479ae4f4f9067511e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6808b55ea50181b4d972fa228e65dc59, type: 3}
   m_Name: Task_4_2
-  m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  taskId: 0
+  m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Menuju ke Combiner sekarang dan buat senyawa CH4.
-  targetCompound: {fileID: 11400000, guid: 564d81242ff7c1942a24bdf29b97d199, type: 2}
-  workspaceHint: Karbon memiliki 4 elektron valensi dan membutuhkan 4 ikatan untuk
-    mencapai kestabilan penuh.
-  successDialogue: {fileID: 11400000, guid: 1fa8c6c6613887c478d765df555ec301, type: 2}
-  question: {fileID: 0}
+  hudDescription: Temukan atom C
+  onSuccessDialogue: {fileID: 11400000, guid: ab56e7a7e90351b4ab28221e107fb545, type: 2}
+  completesLevel: 0
+  targetInteractableID: Element_C
+  explorationHint: 
