@@ -88,6 +88,10 @@ public class DialogueManager : MonoBehaviour
         foreach (char letter in sentence.ToCharArray())
         {
             dialogueText.text += letter;
+            
+            if (AudioManager.Instance != null && !char.IsWhiteSpace(letter))
+                AudioManager.Instance.PlaySFX("DialogueBlip");
+
             yield return new WaitForSeconds(typingSpeed);
         }
 

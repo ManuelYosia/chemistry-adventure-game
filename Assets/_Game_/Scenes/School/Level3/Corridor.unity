@@ -119,6 +119,84 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &3177524
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 709785457}
+    m_Modifications:
+    - target: {fileID: 6410355957324809899, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: hudPanel
+      value: 
+      objectReference: {fileID: 412327304}
+    - target: {fileID: 6410355957324809899, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: timerText
+      value: 
+      objectReference: {fileID: 412327303}
+    - target: {fileID: 6410355957324809899, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: actionHintText
+      value: 
+      objectReference: {fileID: 412327280}
+    - target: {fileID: 6410355957324809899, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: actionHintObject
+      value: 
+      objectReference: {fileID: 1668677894}
+    - target: {fileID: 7679139066175521990, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_Name
+      value: HUDManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 35.46808
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -99.72455
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+--- !u!4 &3177525 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8298137467719089284, guid: 2dd3efc8e6a3e7a4cadb40778834c19e, type: 3}
+  m_PrefabInstance: {fileID: 3177524}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &162148268
 GameObject:
   m_ObjectHideFlags: 0
@@ -11246,12 +11324,12 @@ Transform:
   - {fileID: 162148269}
   - {fileID: 595141634}
   - {fileID: 1426687118}
-  - {fileID: 1759866387}
   - {fileID: 1825097253}
   - {fileID: 1202070530}
   - {fileID: 421830326}
   - {fileID: 2042253295}
   - {fileID: 1681345910}
+  - {fileID: 3177525}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &775293493
@@ -16579,6 +16657,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1668677894 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 872973386965831146, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+  m_PrefabInstance: {fileID: 412327278}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1681345909
 GameObject:
   m_ObjectHideFlags: 0
@@ -16782,57 +16865,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4588fe7e80fe3f48ba83dd9594d01ad, type: 3}
---- !u!1 &1759866386
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1759866387}
-  - component: {fileID: 1759866388}
-  m_Layer: 0
-  m_Name: HUDManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
---- !u!4 &1759866387
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1759866386}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -889.5279, y: -714.5587, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 709785457}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1759866388
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1759866386}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88ccb344fb04ea24b998161563bbe043, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HUDManager
-  hudPanel: {fileID: 412327304}
-  timerText: {fileID: 412327303}
-  bonusText: {fileID: 0}
-  actionHintText: {fileID: 412327280}
-  normalColor: {r: 0, g: 1, b: 0, a: 1}
-  warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  criticalColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &1825097252
 GameObject:
   m_ObjectHideFlags: 0

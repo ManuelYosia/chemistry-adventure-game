@@ -4,6 +4,9 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
 
+    [Header("Audio Library")]
+    [SerializeField] private AudioLibrary audioLibrary;
+
     [Header("Audio Sources")]
     [SerializeField] private AudioSource bgmSource;
     [SerializeField] private AudioSource sfxSource;
@@ -47,10 +50,44 @@ public class AudioManager : MonoBehaviour
 
     public bool IsMuted() => isMuted;
 
+    /// <summary>
+    /// Plays Background Music by ID from the Library.
+    /// </summary>
+    public void PlayBGM(string musicID)
+    {
+        if (audioLibrary == null) return;
+        
+        AudioData data = audioLibrary.GetAudio(musicID);
+        if (data == null || data.clip == null) return;
+
+        if (bgmSource.clip == data.clip && bgmSource.isPlaying) return;
+
+        bgmSource.clip = data.clip;
+        bgmSource.volume = data.volume;
+        bgmSource.pitch = data.pitch;
+        bgmSource.loop = true; // BGM usually loops
+        bgmSource.mute = isMuted;
+        bgmSource.Play();
+    }
+
+    /// <summary>
+    /// Plays a Sound Effect by ID from the Library.
+    /// </summary>
+    public void PlaySFX(string soundID)
+    {
+        if (audioLibrary == null) return;
+
+        AudioData data = audioLibrary.GetAudio(soundID);
+        if (data == null || data.clip == null) return;
+
+        // Note: sfxSource.mute is already updated via UpdateAudioSources()
+        sfxSource.PlayOneShot(data.clip, data.volume);
+    }
+
+    // Deprecated methods for backward compatibility if needed
     public void PlayBGM(AudioClip clip)
     {
         if (bgmSource == null || clip == null) return;
-        
         if (bgmSource.clip == clip && bgmSource.isPlaying) return;
 
         bgmSource.clip = clip;

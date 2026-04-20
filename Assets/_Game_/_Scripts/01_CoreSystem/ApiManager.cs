@@ -69,6 +69,34 @@ public class ApiManager : MonoBehaviour
         }
     }
 
+    public IEnumerator Logout<TResponse>(Action<TResponse> onSuccess)
+    {
+        using (UnityWebRequest www = UnityWebRequest.Post(baseUrl + "logout", new WWWForm()))
+        {
+            www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
+
+            yield return www.SendWebRequest();
+            if (www.result == UnityWebRequest.Result.Success)
+            {
+                string json = www.downloadHandler.text;
+                try
+                {
+                    TResponse response = JsonUtility.FromJson<TResponse>(json);
+                    onSuccess?.Invoke(response);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"ApiManager: JSON Parse Error in Logout - {e.Message}. Raw Response: {json}");
+                }
+            }
+            else
+            {
+                Debug.Log("Logout error: " + www.error);
+                onSuccess?.Invoke(default);
+            }
+        }
+    }
+
     public IEnumerator GetUser<TResponse>(Action<TResponse> onSuccess)
     {
 

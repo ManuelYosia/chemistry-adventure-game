@@ -1,6 +1,6 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class HUDManager : MonoBehaviour
 {
@@ -11,6 +11,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private TextMeshProUGUI bonusText;
     [SerializeField] private TextMeshProUGUI actionHintText;
+    [SerializeField] private GameObject actionHintObject;
 
     [Header("Timer Settings")]
     [SerializeField] private Color normalColor = Color.green;
@@ -26,7 +27,6 @@ public class HUDManager : MonoBehaviour
     private void Start()
     {
         if (hudPanel != null) hudPanel.SetActive(false);
-        if (actionHintText != null) actionHintText.text = "";
 
         if (TaskManager.Instance != null)
         {
@@ -100,7 +100,8 @@ public class HUDManager : MonoBehaviour
         TaskState currentState = TaskManager.Instance.CurrentState;
         bool isQuizActive = QuizUI.Instance != null && QuizUI.Instance.IsQuizActive;
         bool shouldShow = (currentState == TaskState.Active || isQuizActive) && TaskManager.Instance.IsGameLoopStarted;
-        
+
+
         if (hudPanel != null && hudPanel.activeSelf != shouldShow)
         {
             hudPanel.SetActive(shouldShow);
@@ -119,16 +120,17 @@ public class HUDManager : MonoBehaviour
                                (ResultUI.Instance != null && ResultUI.Instance.IsAnyPanelActive) ||
                                (PauseMenu.Instance != null && PauseMenu.Instance.IsPaused);
 
-        if (actionHintText != null)
+        if (actionHintObject != null)
         {
-            actionHintText.gameObject.SetActive(!isAnyPanelOpen);
+            actionHintObject.SetActive(!isAnyPanelOpen);
         }
     }
 
     private void UpdateTimerDisplay()
     {
         if (TimerManager.Instance == null) return;
-        
+
+
         if (timerText == null)
         {
             return;

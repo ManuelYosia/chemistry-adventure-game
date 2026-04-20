@@ -29,6 +29,13 @@ public class Account : MonoBehaviour
         public User data;
     }
 
+    [Serializable]
+    public class LogoutResponse
+    {
+        public string status;
+        public string message;
+    }
+
     private void OnEnable()
     {
         if (PlayerPrefs.HasKey("token"))
@@ -43,6 +50,11 @@ public class Account : MonoBehaviour
         levelObject.text = "Level " + response.data.highest_unlocked_map + "-" + response.data.highest_unlocked_level;
     }
     public void Logout()
+    {
+        StartCoroutine(Main.ApiManager.Logout<LogoutResponse>(OnLogoutResponse));
+    }
+
+    private void OnLogoutResponse(LogoutResponse response)
     {
         PlayerPrefs.DeleteKey("token");
         PlayerPrefs.DeleteKey("username");
