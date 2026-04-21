@@ -15295,6 +15295,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 35.266903
       objectReference: {fileID: 0}
+    - target: {fileID: 872973386965831146, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1165516731483471250, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
