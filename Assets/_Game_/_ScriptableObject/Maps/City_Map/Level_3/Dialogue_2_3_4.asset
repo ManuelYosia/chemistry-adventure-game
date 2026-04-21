@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c97af162cb4dc44d8d755ca8e6c9c74, type: 3}
+  m_Name: Dialogue_2_3_4
+  m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
+  dialogueEntries:
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: CO2 berhasil! Simetris, stabil, sempurna! Karbon seneng banget
+      nih, 4 ikatannya akhirnya terpenuhi.
+  nextDialogue: {fileID: 0}
+  taskToAssign: {fileID: 11400000, guid: 20f55c47cf7f8564f8f869daa3087938, type: 2}
+  waitingDialogue: {fileID: 0}
