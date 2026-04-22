@@ -47,11 +47,14 @@ TagManager:
   - name: Floor
     uniqueID: 3626489379
     locked: 0
-  - name: Walls
-    uniqueID: 1696322071
-    locked: 0
   - name: Door
     uniqueID: 3902442047
+    locked: 0
+  - name: Obstacle
+    uniqueID: 1167344211
+    locked: 0
+  - name: Walls
+    uniqueID: 1696322071
     locked: 0
   - name: Interactable
     uniqueID: 2723097459

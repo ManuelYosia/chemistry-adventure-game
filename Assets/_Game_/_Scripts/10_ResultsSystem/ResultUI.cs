@@ -1,7 +1,7 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using System.Collections;
 
 public class ResultUI : MonoBehaviour
 {
@@ -50,14 +50,21 @@ public class ResultUI : MonoBehaviour
     public void ShowWinPanel()
     {
         if (winPanel == null) return;
-        
+
+
         Debug.Log("ResultUI: Level Completed - Showing Win Panel");
         winPanel.SetActive(true);
         losePanel.SetActive(false);
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX("CompletedSFX");
+        }
+
         // Freeze player
         PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
         if (player != null) player.SetFrozen(true);
+
 
         // Populate scores
         if (ScoreManager.Instance != null)
@@ -89,10 +96,31 @@ public class ResultUI : MonoBehaviour
         if (losePanel == null) return;
 
         Debug.Log("ResultUI: Out of time - Showing Lose Panel");
+
+        // Explicitly close other UI panels to ensure Lose Panel is visible and not blocked
+
+        if (QuizUI.Instance != null && QuizUI.Instance.IsQuizActive)
+        {
+            QuizUI.Instance.CloseQuiz();
+        }
+        if (WorkspaceManager.Instance != null && WorkspaceManager.Instance.IsWorkspaceActive)
+        {
+            WorkspaceManager.Instance.CloseWorkspace();
+        }
+        if (DialogueManager.Instance != null && DialogueManager.Instance.dialoguePanel != null && DialogueManager.Instance.dialoguePanel.activeSelf)
+        {
+            DialogueManager.Instance.dialoguePanel.SetActive(false);
+        }
+
         losePanel.SetActive(true);
         winPanel.SetActive(false);
 
-        // Freeze player
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX("FailedSFX");
+        }
+
+        // Freeze player (do this after closing other panels since their close methods might unfreeze)
         PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
         if (player != null) player.SetFrozen(true);
     }
@@ -101,8 +129,9 @@ public class ResultUI : MonoBehaviour
     {
         // Unlock time just in case (though scene reload fixes it)
         Time.timeScale = 1f;
-        
+
         // Reload current scene
+
         string currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         UnityEngine.SceneManagement.SceneManager.LoadScene(currentScene);
     }
@@ -110,17 +139,20 @@ public class ResultUI : MonoBehaviour
     public void GoToNextLevel()
     {
         Time.timeScale = 1f;
-        
+
         // For now, return to the Map Selection or Map Hub
+
         Debug.Log("ResultUI: Returning to Map Selection...");
-        UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap"); 
+        UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap");
+
     }
 
     public void ExitLevel()
     {
         Time.timeScale = 1f;
-        
+
         // Return to Map Selection
+
         Debug.Log("ResultUI: Exiting Level...");
         UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap");
     }

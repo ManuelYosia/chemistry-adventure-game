@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d148da86866c84e91575d0efad8250, type: 3}
   m_Name: Question_2_4_1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
-  questionText: Berapa jumlah ikatan rangkap dua dalam molekul CO2?
+  questionText: Atom manakah yang menjadi atom pusat pada CO2?
   hintText: Struktur molekul ditentukan oleh posisi atom pusat dan distribusi ikatan
     di sekitarnya.
   options:

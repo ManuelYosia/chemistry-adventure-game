@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0b492777faf7df47b8fd725dad0ec6a, type: 3}
+  m_Name: Task_3_3_4
+  m_EditorClassIdentifier: Assembly-CSharp::CraftingTaskData
+  type: 3
+  showTaskOnHUD: 1
+  hudDescription: Buat senyawa CO
+  onSuccessDialogue: {fileID: 11400000, guid: e10cffb138060cf4cb74a807267650e8, type: 2}
+  completesLevel: 0
+  targetCompound: {fileID: 11400000, guid: 79a13384a8a14ae45ad215695df772db, type: 2}
+  workspaceHint: 

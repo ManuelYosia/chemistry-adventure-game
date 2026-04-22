@@ -35,6 +35,33 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game_/Scenes/School/Level5/Corridor.unity
     guid: 156fc5da167f4d84a83a5d8a625a2397
+  - enabled: 1
+    path: Assets/_Game_/Scenes/City/Level1/Corridor.unity
+    guid: c6f56819cb53a6c46a8beed8abfcec78
+  - enabled: 1
+    path: Assets/_Game_/Scenes/City/Level2/Corridor.unity
+    guid: ba296a4e39cafe64e953276c6992484b
+  - enabled: 1
+    path: Assets/_Game_/Scenes/City/Level3/Corridor.unity
+    guid: fbf47de059296f44f971ee517bb61f24
+  - enabled: 1
+    path: Assets/_Game_/Scenes/City/Level4/Corridor.unity
+    guid: f8b1195079d289c478c20bc99747ee40
+  - enabled: 1
+    path: Assets/_Game_/Scenes/City/Level5/Corridor.unity
+    guid: 179e94745f2760d4ca61375ea58993e3
+  - enabled: 1
+    path: Assets/_Game_/Scenes/Forest/Level1/Corridor.unity
+    guid: 348cfecf3aebc0748ace3621c2b3dbe0
+  - enabled: 1
+    path: Assets/_Game_/Scenes/Forest/Level2/Corridor.unity
+    guid: d9007b7639e523f4f8106ff4957c4592
+  - enabled: 1
+    path: Assets/_Game_/Scenes/Forest/Level3/Corridor.unity
+    guid: a2ccae7d514d45640a12de030d97d200
+  - enabled: 1
+    path: Assets/_Game_/Scenes/Forest/Level4/Corridor.unity
+    guid: 968ef471287b407469cb69f374f3a907
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

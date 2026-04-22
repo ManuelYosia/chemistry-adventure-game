@@ -15,3 +15,15 @@ MonoBehaviour:
   audioMappings:
   - id: BGM
     audioData: {fileID: 11400000, guid: c3b9d741090bfae4dbe882e2ca1b8147, type: 2}
+  - id: Click
+    audioData: {fileID: 11400000, guid: 3660b83dfaa84524ca326a4338607f18, type: 2}
+  - id: CompletedSFX
+    audioData: {fileID: 11400000, guid: 5b1f52ec354b06941a6a7ae02f02d078, type: 2}
+  - id: FailedSFX
+    audioData: {fileID: 11400000, guid: 5822295a1211bf741b936bf77605ba40, type: 2}
+  - id: Success
+    audioData: {fileID: 11400000, guid: 40fd37c445b8af949b4a31ba18634473, type: 2}
+  - id: DialogueBlip
+    audioData: {fileID: 11400000, guid: 43cb6d25a2dc7874ca9dda8e0a4ee133, type: 2}
+  - id: Error
+    audioData: {fileID: 11400000, guid: a440d4d360c1fa648b36425e2c05c8a6, type: 2}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c97af162cb4dc44d8d755ca8e6c9c74, type: 3}
+  m_Name: Dialogue_3_2_1
+  m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
+  dialogueEntries:
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Nah, sekarang kita bahas lebih dalam soal N\u2082 yang tadi."
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Kamu udah tau ikatan tunggal dari sekolah, ikatan rangkap dua dari
+      kota, dan sekarang ikatan rangkap tiga. Tapi tau nggak, mana yang paling kuat?
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Semakin banyak pasangan elektron yang dipakai buat berikatan,
+      semakin kuat ikatannya. Dan ikatan rangkap tiga pada N\u2082 adalah yang paling
+      kuat!"
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Yuk kita buktiin langsung di Combiner!
+  nextDialogue: {fileID: 0}
+  taskToAssign: {fileID: 11400000, guid: 6f19ceb9550853b47b3217164456f920, type: 2}
+  waitingDialogue: {fileID: 0}

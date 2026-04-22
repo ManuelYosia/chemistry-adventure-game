@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c97af162cb4dc44d8d755ca8e6c9c74, type: 3}
+  m_Name: Dialogue_3_1_1
+  m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
+  dialogueEntries:
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Kamu udah sampai! Syukurlah.
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Selamat datang di lab terakhir. Kali ini kita ada di tengah hutan
+      \u2014 jauh dari keramaian, tapi masalahnya justru lebih besar dari sebelumnya."
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Di sini kita bakal ketemu ikatan yang paling kuat \u2014 ikatan
+      rangkap tiga!"
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Kasus pertama \u2014 ada dua atom Nitrogen yang butuh berikatan.
+      Beda sama Oksigen yang cukup pakai rangkap dua, Nitrogen ini butuh tiga ikatan
+      sekaligus biar stabil!"
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Cariin dulu atom N-nya ya, kayaknya nyasar di sekitar ruang masuk
+      ini.
+  nextDialogue: {fileID: 0}
+  taskToAssign: {fileID: 11400000, guid: 87a11c00615928146bbeba57112649a5, type: 2}
+  waitingDialogue: {fileID: 0}

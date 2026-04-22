@@ -1,13 +1,17 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Login : MonoBehaviour
 {
-    [SerializeField]   
+    [SerializeField]
     InputField emailField;
 
     [SerializeField]
     InputField passwordField;
+
+    [SerializeField]
+    TextMeshProUGUI errorText;
 
     [SerializeField]
     GameObject authContainer;
@@ -25,7 +29,7 @@ public class Login : MonoBehaviour
         public string username;
         public string email;
     }
-    
+
     [System.Serializable]
     public class LoginData
     {
@@ -40,13 +44,33 @@ public class Login : MonoBehaviour
         public LoginData data;
     }
 
-    public void OnSubmit()
+    private void Start()
     {
-        StartCoroutine(Main.ApiManager.Login<LoginResponse>(emailField.text, passwordField.text, OnLoginSuccess));
+        if (errorText != null) errorText.text = "";
     }
 
-    void OnLoginSuccess(LoginResponse response)
+    public void OnSubmit()
     {
+        // Client-side validation
+        if (string.IsNullOrEmpty(emailField.text) || string.IsNullOrEmpty(passwordField.text))
+        {
+            if (errorText != null) errorText.text = "Tolong isi semua data!";
+            return;
+        }
+
+        if (errorText != null) errorText.text = "Logging in...";
+        StartCoroutine(Main.ApiManager.Login<LoginResponse>(emailField.text, passwordField.text, OnLoginResponse));
+    }
+
+    void OnLoginResponse(LoginResponse response)
+    {
+        if (response == null || response.status == "error")
+        {
+            if (errorText != null) errorText.text = response != null ? response.message : "Network Error";
+            return;
+        }
+
+        errorText.text = "";
         emailField.text = "";
         passwordField.text = "";
 
@@ -63,5 +87,4 @@ public class Login : MonoBehaviour
         authContainer.SetActive(false);
         profileContainer.SetActive(true);
     }
-    
 }

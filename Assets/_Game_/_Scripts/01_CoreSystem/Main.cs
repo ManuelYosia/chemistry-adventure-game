@@ -18,7 +18,7 @@ public class Main : MonoBehaviour
         ApiManager = GetComponent<ApiManager>();
     }
 
-    void Start()
+    void Update()
     {
         if (AudioManager.Instance != null)
         {

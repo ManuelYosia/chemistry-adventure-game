@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9b73e92233d41644a12272f30d173e6, type: 3}
+  m_Name: CO
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  compoundName: Karbonmonoksida
+  formula: CO
+  bondType: 2
+  elements:
+  - {fileID: 11400000, guid: 23dbaad7942fbf5459fad643d2a95591, type: 2}
+  - {fileID: 11400000, guid: 5eb54053d66966649b1518234d630cf6, type: 2}
+  icon: {fileID: -5894387650398043154, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+  centralElements:
+  - {fileID: 11400000, guid: 23dbaad7942fbf5459fad643d2a95591, type: 2}
+  peripheralElements:
+  - {fileID: 11400000, guid: 5eb54053d66966649b1518234d630cf6, type: 2}

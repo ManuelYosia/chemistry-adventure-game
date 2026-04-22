@@ -1,5 +1,5 @@
-using UnityEngine;
 using System;
+using UnityEngine;
 
 public class TimerManager : MonoBehaviour
 {
@@ -60,14 +60,14 @@ public class TimerManager : MonoBehaviour
         if (RemainingTime > 0)
         {
             RemainingTime -= Time.deltaTime;
+        }
 
-            if (RemainingTime <= 0)
-            {
-                RemainingTime = 0;
-                IsRunning = false;
-                OnTimeUp?.Invoke();
-                Debug.Log("TimerManager: Time is up!");
-            }
+        if (RemainingTime <= 0)
+        {
+            RemainingTime = 0;
+            IsRunning = false;
+            OnTimeUp?.Invoke();
+            Debug.Log("TimerManager: Time is up!");
         }
     }
 

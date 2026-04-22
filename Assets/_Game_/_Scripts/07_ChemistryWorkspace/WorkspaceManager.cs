@@ -253,7 +253,8 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         {
             foreach (var node in nodes) node.SetStabilityHighlight(true);
             Debug.Log("Workspace: Successfully crafted " + crafted.compoundName);
-            
+
+
             if (AudioManager.Instance != null)
                 AudioManager.Instance.PlaySFX("Success"); // Play success sound
         }
@@ -281,7 +282,8 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
                 if (TimerManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
                 {
                     TimerManager.Instance.DeductTime(TaskManager.Instance.CurrentLevelData.penaltyAmount);
-                    
+
+
                     if (AudioManager.Instance != null)
                         AudioManager.Instance.PlaySFX("Error"); // Play penalty sound
                 }
@@ -305,6 +307,13 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
             if (crafted == craftingTask.targetCompound)
             {
                 Debug.Log("Workspace: Active task requirement met! " + crafted.compoundName);
+
+
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySFX("Success");
+                }
+
                 TaskManager.Instance.CompleteTask();
             }
         }

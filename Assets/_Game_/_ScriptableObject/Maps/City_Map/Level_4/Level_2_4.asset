@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: 9
   unlockedByDefault: 0
-  initialTask: {fileID: 0}
+  initialTask: {fileID: 11400000, guid: 5a1ea8df9360bb344a794df376206165, type: 2}
   timeLimit: 300
   penaltyAmount: 20
   bonusAmount: 60

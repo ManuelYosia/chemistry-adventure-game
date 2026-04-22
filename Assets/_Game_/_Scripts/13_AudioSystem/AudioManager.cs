@@ -1,4 +1,7 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
 
 public class AudioManager : MonoBehaviour
 {
@@ -28,6 +31,51 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+
+    private void OnDisable()
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        SetupButtonSounds();
+    }
+
+    private void Start()
+    {
+        // Initial setup for the first scene
+        SetupButtonSounds();
+    }
+
+
+    /// <summary>
+    /// Finds all buttons in the scene and adds a click sound listener.
+    /// </summary>
+    public void SetupButtonSounds()
+    {
+        Button[] buttons = Resources.FindObjectsOfTypeAll<Button>();
+        foreach (Button button in buttons)
+        {
+            // Only handle buttons in the active scene (skip prefabs)
+            if (button.gameObject.hideFlags == HideFlags.None && button.gameObject.scene.name != null)
+            {
+                // Skip if it already has a specific sound script to avoid duplicates
+                if (button.GetComponent<PlaySoundOnClick>() != null) continue;
+
+                // Add the global click sound
+                button.onClick.AddListener(() => PlaySFX("Click"));
+            }
+        }
+    }
+
+
     private void LoadMuteState()
     {
         isMuted = PlayerPrefs.GetInt(MUTE_KEY, 0) == 1;
@@ -56,7 +104,8 @@ public class AudioManager : MonoBehaviour
     public void PlayBGM(string musicID)
     {
         if (audioLibrary == null) return;
-        
+
+
         AudioData data = audioLibrary.GetAudio(musicID);
         if (data == null || data.clip == null) return;
 

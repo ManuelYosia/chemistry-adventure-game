@@ -33,7 +33,22 @@ public class ApiManager : MonoBehaviour
             }
             else
             {
-                Debug.Log(www.error);
+                // Try to parse error message from server even on 4xx/5xx errors
+                string errorJson = www.downloadHandler.text;
+                if (!string.IsNullOrEmpty(errorJson))
+                {
+                    try {
+                        TResponse errorRes = JsonUtility.FromJson<TResponse>(errorJson);
+                        onSuccess?.Invoke(errorRes);
+                    } catch {
+                        Debug.LogError($"ApiManager: Failed to parse error JSON in Login. Raw: {errorJson}");
+                        onSuccess?.Invoke(default);
+                    }
+                }
+                else {
+                    Debug.Log("Login error: " + www.error);
+                    onSuccess?.Invoke(default);
+                }
             }
         }
     }
@@ -64,7 +79,22 @@ public class ApiManager : MonoBehaviour
             }
             else
             {
-                Debug.Log(www.error);
+                // Try to parse error message from server even on 4xx/5xx errors
+                string errorJson = www.downloadHandler.text;
+                if (!string.IsNullOrEmpty(errorJson))
+                {
+                    try {
+                        TResponse errorRes = JsonUtility.FromJson<TResponse>(errorJson);
+                        onSuccess?.Invoke(errorRes);
+                    } catch {
+                        Debug.LogError($"ApiManager: Failed to parse error JSON in Register. Raw: {errorJson}");
+                        onSuccess?.Invoke(default);
+                    }
+                }
+                else {
+                    Debug.Log("Register error: " + www.error);
+                    onSuccess?.Invoke(default);
+                }
             }
         }
     }

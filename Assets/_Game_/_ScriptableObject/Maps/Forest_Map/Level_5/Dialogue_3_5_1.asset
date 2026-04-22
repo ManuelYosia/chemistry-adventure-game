@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c97af162cb4dc44d8d755ca8e6c9c74, type: 3}
+  m_Name: Dialogue_3_5_1
+  m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
+  dialogueEntries:
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Ini dia \u2014 ruang evaluasi terakhir. Kamu udah jauh banget
+      lho."
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Dari lab sekolah, lab kota, sampai lab hutan ini. Kamu udah ketemu
+      ikatan kovalen tunggal, rangkap dua, dan rangkap tiga. Semua ikatan di dunia
+      kimia kovalen udah kamu pelajari!
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Sekarang satu hal terakhir \u2014 buktiin bahwa kamu beneran ngerti
+      semuanya. Bukan cuma hafal rumusnya, tapi ngerti kenapa ikatan-ikatan itu terbentuk."
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Kalau kamu bisa jawab pertanyaan terakhir ini, semua laboratorium
+      akan kembali stabil \u2014 sekolah, kota, dan hutan ini."
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Aku percaya sama kamu. Lakukan yang terbaik!
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: "Sebelum aku resmi meluluskan kamu \u2014 dua pertanyaan terakhir!"
+  nextDialogue: {fileID: 0}
+  taskToAssign: {fileID: 11400000, guid: 2e32b2e33c5fb3a43a9d57f467d94f32, type: 2}
+  waitingDialogue: {fileID: 0}
