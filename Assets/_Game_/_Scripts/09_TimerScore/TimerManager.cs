@@ -10,9 +10,14 @@ public class TimerManager : MonoBehaviour
     public bool IsRunning { get; private set; }
     public bool IsPaused { get; private set; }
 
+    [Header("UI Feedback")]
+    [SerializeField] private GameObject floatingTextPrefab;
+    [SerializeField] private Transform floatingTextSpawnPoint;
+
     public event Action OnTimerStart;
     public event Action OnTimerStop;
     public event Action OnTimeUp;
+    public event Action<float> OnTimeDeducted;
 
     private void Awake()
     {
@@ -123,5 +128,13 @@ public class TimerManager : MonoBehaviour
     public void DeductTime(float seconds)
     {
         RemainingTime = Mathf.Max(0, RemainingTime - seconds);
+        OnTimeDeducted?.Invoke(seconds);
+
+        if (floatingTextPrefab != null)
+        {
+            GameObject go = Instantiate(floatingTextPrefab, floatingTextSpawnPoint != null ? floatingTextSpawnPoint.position : transform.position, Quaternion.identity);
+            TMPro.TextMeshProUGUI text = go.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+            if (text != null) text.text = $"-{seconds}s";
+        }
     }
 }

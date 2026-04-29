@@ -25,9 +25,9 @@ public class CompoundValidator : MonoBehaviour
     /// </summary>
     public ValidationResult Validate(List<CombinerNode> nodes, List<BondConnector> bonds, CompoundData target)
     {
-        if (target == null) return new ValidationResult { IsCorrect = false, Message = "No target compound assigned.", UnstableNodes = new List<CombinerNode>() };
+        if (target == null) return new ValidationResult { IsCorrect = false, Message = "No target compound assigned.", UnstableNodes = GetUnstableNodes(nodes, bonds) };
 
-        var unstableNodes = new List<CombinerNode>();
+        var unstableNodes = GetUnstableNodes(nodes, bonds);
 
         // 1. Basic Count Check
         if (nodes.Count != target.elements.Count)
@@ -43,32 +43,18 @@ public class CompoundValidator : MonoBehaviour
         {
             if (!targetElements.Contains(element))
             {
-                return new ValidationResult { IsCorrect = false, Message = $"Unexpected element: {element.elementName}" };
+                return new ValidationResult { IsCorrect = false, Message = $"Unexpected element: {element.elementName}", UnstableNodes = unstableNodes };
             }
             targetElements.Remove(element);
         }
 
         if (targetElements.Count > 0)
         {
-            return new ValidationResult { IsCorrect = false, Message = "Missing required elements." };
+            return new ValidationResult { IsCorrect = false, Message = "Missing required elements.", UnstableNodes = unstableNodes };
         }
 
-        // 2. Stability Check (Octet/Valence)
-        bool allStable = true;
-        foreach (var node in nodes)
-        {
-            int sharedElectrons = GetSharedElectrons(node, bonds);
-            int totalElectrons = node.elementData.valenceElectrons + sharedElectrons;
-            
-            // Octet rule: 8, Duet rule (Hydrogen): 2
-            int targetValence = (node.elementData.symbol == "H") ? 2 : 8;
-            
-            if (totalElectrons != targetValence)
-            {
-                allStable = false;
-                unstableNodes.Add(node);
-            }
-        }
+        // 2. Stability Check
+        bool allStable = unstableNodes.Count == 0;
 
         // 3. Centrality Check (Topology)
         bool centralityCorrect = CheckCentrality(nodes, bonds, target);
@@ -85,6 +71,28 @@ public class CompoundValidator : MonoBehaviour
         {
             return new ValidationResult { IsCorrect = false, IsStable = true, Message = "Stable but incorrect structure (Topology mismatch).", UnstableNodes = unstableNodes };
         }
+    }
+
+    /// <summary>
+    /// Returns a list of nodes that do not satisfy the octet/duet rule.
+    /// </summary>
+    public List<CombinerNode> GetUnstableNodes(List<CombinerNode> nodes, List<BondConnector> bonds)
+    {
+        var unstableNodes = new List<CombinerNode>();
+        foreach (var node in nodes)
+        {
+            int sharedElectrons = GetSharedElectrons(node, bonds);
+            int totalElectrons = node.elementData.valenceElectrons + sharedElectrons;
+
+            // Octet rule: 8, Duet rule (Hydrogen): 2
+            int targetValence = (node.elementData.symbol == "H") ? 2 : 8;
+
+            if (totalElectrons != targetValence)
+            {
+                unstableNodes.Add(node);
+            }
+        }
+        return unstableNodes;
     }
 
     private int GetSharedElectrons(CombinerNode node, List<BondConnector> bonds)

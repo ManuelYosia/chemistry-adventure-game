@@ -16,6 +16,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     [Header("Hint Settings")]
     [SerializeField] private GameObject hintPanel;
     [SerializeField] private GameObject hintButton;
+    [SerializeField] private UnityEngine.UI.Button combineButton;
     [SerializeField] private TMPro.TextMeshProUGUI hintText;
 
     private List<CombinerNode> nodes = new List<CombinerNode>();
@@ -38,6 +39,12 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         if (workspaceUI != null) workspaceUI.SetActive(false);
         if (hintPanel != null) hintPanel.SetActive(false);
+
+        if (combineButton != null)
+        {
+            combineButton.onClick.RemoveListener(OnCombineButtonClicked);
+            combineButton.onClick.AddListener(OnCombineButtonClicked);
+        }
 
         if (hintButton != null)
         {
@@ -115,7 +122,6 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
         // Parent the UI element to the UI Canvas, not the Manager GameObject
         draggableItem.parentAfterDrag = workspaceUI != null ? workspaceUI.transform : transform;
-        CheckValidation();
     }
 
     public void OnNodeRightClick(CombinerNode node)
@@ -145,7 +151,6 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         {
             existingBond.IncrementBondLevel();
             CancelActiveBond(); // No need for the newly instantiated one
-            CheckValidation();
             return;
         }
 
@@ -153,7 +158,6 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         bonds.Add(activeBond);
         activeBond = null;
         startNode = null;
-        CheckValidation();
     }
 
     private BondConnector GetBondBetween(CombinerNode a, CombinerNode b)
@@ -216,6 +220,10 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         if (bonds.Contains(bond)) bonds.Remove(bond);
         Destroy(bond.gameObject);
+    }
+
+    public void OnCombineButtonClicked()
+    {
         CheckValidation();
     }
 
@@ -227,6 +235,52 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         {
             ValidateWithTask(crafted);
         }
+        else
+        {
+            // Shake animation on error
+            StartCoroutine(ShakeWorkspace());
+
+            // Global stability highlighting (Red for unstable)
+            List<CombinerNode> unstableNodes = CompoundValidator.Instance.GetUnstableNodes(nodes, bonds);
+            foreach (var node in nodes)
+            {
+                node.SetStabilityHighlight(!unstableNodes.Contains(node));
+            }
+
+            // Penalties
+            if (nodes.Count > 1 && bonds.Count > 0)
+            {
+                wrongValidationCount++;
+                if (wrongValidationCount >= 3 && hintButton != null) hintButton.SetActive(true);
+
+                if (TimerManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
+                {
+                    TimerManager.Instance.DeductTime(TaskManager.Instance.CurrentLevelData.penaltyAmount);
+                    if (AudioManager.Instance != null)
+                        AudioManager.Instance.PlaySFX("Error");
+                }
+            }
+        }
+    }
+
+    private System.Collections.IEnumerator ShakeWorkspace()
+    {
+        Vector3 originalPos = workspaceUI.transform.localPosition;
+        float elapsed = 0f;
+        float duration = 0.5f;
+        float magnitude = 10f;
+
+        while (elapsed < duration)
+        {
+            float x = Random.Range(-1f, 1f) * magnitude;
+            float y = Random.Range(-1f, 1f) * magnitude;
+
+            workspaceUI.transform.localPosition = new Vector3(originalPos.x + x, originalPos.y + y, originalPos.z);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        workspaceUI.transform.localPosition = originalPos;
     }
 
     private CompoundData CraftCompound()
@@ -245,49 +299,12 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
             }
         }
 
-        // --- Visual Feedback & Penalties ---
-        CompoundData targetTask = null;
-        if (TaskManager.Instance != null && TaskManager.Instance.CurrentTask is CraftingTaskData ctd) targetTask = ctd.targetCompound;
-
         if (crafted != null)
         {
             foreach (var node in nodes) node.SetStabilityHighlight(true);
 
-            // TODO: Add feedback. It can be some animation or text.
-
-
             if (AudioManager.Instance != null)
-                AudioManager.Instance.PlaySFX("Success"); // Play success sound
-        }
-        else
-        {
-            if (targetTask != null)
-            {
-                ValidationResult targetRes = CompoundValidator.Instance.Validate(nodes, bonds, targetTask);
-                foreach (var node in nodes) node.SetStabilityHighlight(!targetRes.UnstableNodes.Contains(node));
-            }
-            else
-            {
-                // Free-play defaults
-                foreach (var node in nodes) node.SetStabilityHighlight(true);
-            }
-
-            // Penalties ONLY if they're actively on a Crafting Task
-            if (nodes.Count > 1 && bonds.Count > 0 && targetTask != null)
-            {
-                wrongValidationCount++;
-
-                if (wrongValidationCount >= 3 && hintButton != null) hintButton.SetActive(true);
-
-                if (TimerManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
-                {
-                    TimerManager.Instance.DeductTime(TaskManager.Instance.CurrentLevelData.penaltyAmount);
-
-
-                    if (AudioManager.Instance != null)
-                        AudioManager.Instance.PlaySFX("Error"); // Play penalty sound
-                }
-            }
+                AudioManager.Instance.PlaySFX("Success");
         }
 
         return crafted;
@@ -306,8 +323,6 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         {
             if (crafted == craftingTask.targetCompound)
             {
-
-
                 if (AudioManager.Instance != null)
                 {
                     AudioManager.Instance.PlaySFX("Success");
