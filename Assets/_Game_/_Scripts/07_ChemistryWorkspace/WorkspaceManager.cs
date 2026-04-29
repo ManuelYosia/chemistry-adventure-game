@@ -58,6 +58,32 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
                 btn.onClick.AddListener(ToggleValenceHint);
             }
         }
+
+        // Subscribe to dialogue events
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.OnDialogueStart += HandleDialogueStart;
+            DialogueManager.Instance.OnDialogueEnd += HandleDialogueEnd;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.OnDialogueStart -= HandleDialogueStart;
+            DialogueManager.Instance.OnDialogueEnd -= HandleDialogueEnd;
+        }
+    }
+
+    private void HandleDialogueStart()
+    {
+        if (combineButton != null) combineButton.gameObject.SetActive(false);
+    }
+
+    private void HandleDialogueEnd()
+    {
+        if (combineButton != null) combineButton.gameObject.SetActive(true);
     }
 
     public void OpenWorkspace()
@@ -249,7 +275,6 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
         if (crafted != null)
         {
-            ShowFeedback("Berhasil!", Color.green);
             ValidateWithTask(crafted);
         }
         else
@@ -351,20 +376,42 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         }
 
         // 2. Check if this satisfies an active Crafting Task
+        bool isTarget = false;
         if (TaskManager.Instance != null && TaskManager.Instance.CurrentTask is CraftingTaskData craftingTask)
         {
             if (crafted == craftingTask.targetCompound)
             {
-                if (AudioManager.Instance != null)
-                {
-                    AudioManager.Instance.PlaySFX("Success");
-                }
-
-                TaskManager.Instance.CompleteTask();
+                isTarget = true;
             }
         }
 
-        // 3. Close Workspace
+        if (isTarget)
+        {
+            ShowFeedback("Target Tercapai!", Color.green);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX("Success");
+
+            // Wait before completing task (which might close UI and trigger dialogue)
+
+            StartCoroutine(DelayedCompleteTask());
+        }
+        else
+        {
+            ShowFeedback("Senyawa Berhasil!", Color.green);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX("Success");
+        }
+    }
+
+    private System.Collections.IEnumerator DelayedCompleteTask()
+    {
+        yield return new WaitForSeconds(1.5f);
+
+
+        if (TaskManager.Instance != null)
+        {
+            TaskManager.Instance.CompleteTask();
+        }
+
+        // Optional: Close workspace on target completion
         ClearWorkspace();
         CloseWorkspace();
     }
