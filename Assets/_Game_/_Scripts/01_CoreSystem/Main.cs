@@ -18,12 +18,4 @@ public class Main : MonoBehaviour
         ApiManager = GetComponent<ApiManager>();
     }
 
-    void Update()
-    {
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlayBGM("BGM");
-        }
-    }
-
 }

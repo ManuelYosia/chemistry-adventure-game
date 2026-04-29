@@ -41,7 +41,6 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         if (eventData.button != PointerEventData.InputButton.Left &&
             eventData.button != PointerEventData.InputButton.Right) return;
 
-        Debug.Log("Begin Drag with " + eventData.button);
         parentAfterDrag = transform.parent;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
@@ -82,7 +81,6 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         if (eventData.button != PointerEventData.InputButton.Left &&
             eventData.button != PointerEventData.InputButton.Right) return;
 
-        Debug.Log("End Drag");
         transform.SetParent(parentAfterDrag);
         image.raycastTarget = true;
     }

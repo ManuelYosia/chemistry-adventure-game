@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a710f32d3103d9a42b8a08afe292ec75, type: 3}
   m_Name: Level_2_1
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  levelId: 6
+  levelId: 1
   unlockedByDefault: 0
   initialTask: {fileID: 11400000, guid: ba8b157b65255da44b0bddce3ea06e2c, type: 2}
   timeLimit: 300

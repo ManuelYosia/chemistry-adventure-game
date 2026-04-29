@@ -1033,6 +1033,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3716847509280862999, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_TagString
+      value: AudioButton
+      objectReference: {fileID: 0}
     - target: {fileID: 5049243427183289432, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1109,6 +1113,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8367614671521268697, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367614671521268697, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367614671521268697, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1330523932}
+    - target: {fileID: 8367614671521268697, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367614671521268697, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ToggleMute
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367614671521268697, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367614671521268697, guid: feeca883ac44da74a93dcc2ea2ca7587, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1164,7 +1196,6 @@ MonoBehaviour:
   - {fileID: 1460145668}
   - {fileID: 728378307}
   - {fileID: 471264991}
-  levels: []
 --- !u!4 &845299353
 Transform:
   m_ObjectHideFlags: 0

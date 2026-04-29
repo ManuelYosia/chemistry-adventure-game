@@ -1,7 +1,7 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -22,17 +22,15 @@ public class PauseMenu : MonoBehaviour
     private void Start()
     {
         if (pausePanel != null) pausePanel.SetActive(false);
+        ResumeGame();
     }
 
-    private void Update()
-    {
-        
-    }
 
     public void TogglePause()
     {
         isPaused = !isPaused;
-        
+
+
         if (isPaused)
         {
             PauseGame();

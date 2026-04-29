@@ -19,7 +19,6 @@ public class PlayerInteraction : MonoBehaviour
         {
             if (nearestInteractable != null)
             {
-                Debug.Log("PlayerInteraction: Nearest interactable: " + nearestInteractable.name);
                 // Check if interaction requires a task and if the task is active
                 if (!nearestInteractable.RequiresActiveTask || (TaskManager.Instance != null && TaskManager.Instance.CurrentState != TaskState.None))
                 {
@@ -27,7 +26,6 @@ public class PlayerInteraction : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("PlayerInteraction: Talk to the professor to start your task first!");
                 }
             }
         }

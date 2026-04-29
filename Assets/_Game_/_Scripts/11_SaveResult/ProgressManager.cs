@@ -51,7 +51,6 @@ public class ProgressManager : MonoBehaviour
         {
             HighestUnlockedMapId = response.data.highest_unlocked_map_id;
             HighestUnlockedLevelId = response.data.highest_unlocked_level_id;
-            Debug.Log($"ProgressManager: Progress updated - Map:{HighestUnlockedMapId}, Level:{HighestUnlockedLevelId}");
         }
     }
 

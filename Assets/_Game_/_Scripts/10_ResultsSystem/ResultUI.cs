@@ -51,8 +51,6 @@ public class ResultUI : MonoBehaviour
     {
         if (winPanel == null) return;
 
-
-        Debug.Log("ResultUI: Level Completed - Showing Win Panel");
         winPanel.SetActive(true);
         losePanel.SetActive(false);
 
@@ -94,8 +92,6 @@ public class ResultUI : MonoBehaviour
     public void ShowLosePanel()
     {
         if (losePanel == null) return;
-
-        Debug.Log("ResultUI: Out of time - Showing Lose Panel");
 
         // Explicitly close other UI panels to ensure Lose Panel is visible and not blocked
 
@@ -141,10 +137,7 @@ public class ResultUI : MonoBehaviour
         Time.timeScale = 1f;
 
         // For now, return to the Map Selection or Map Hub
-
-        Debug.Log("ResultUI: Returning to Map Selection...");
         UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap");
-
     }
 
     public void ExitLevel()
@@ -152,8 +145,6 @@ public class ResultUI : MonoBehaviour
         Time.timeScale = 1f;
 
         // Return to Map Selection
-
-        Debug.Log("ResultUI: Exiting Level...");
         UnityEngine.SceneManagement.SceneManager.LoadScene("SelectMap");
     }
 }

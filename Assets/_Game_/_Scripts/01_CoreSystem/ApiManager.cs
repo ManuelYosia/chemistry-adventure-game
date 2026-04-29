@@ -37,15 +37,19 @@ public class ApiManager : MonoBehaviour
                 string errorJson = www.downloadHandler.text;
                 if (!string.IsNullOrEmpty(errorJson))
                 {
-                    try {
+                    try
+                    {
                         TResponse errorRes = JsonUtility.FromJson<TResponse>(errorJson);
                         onSuccess?.Invoke(errorRes);
-                    } catch {
+                    }
+                    catch
+                    {
                         Debug.LogError($"ApiManager: Failed to parse error JSON in Login. Raw: {errorJson}");
                         onSuccess?.Invoke(default);
                     }
                 }
-                else {
+                else
+                {
                     Debug.Log("Login error: " + www.error);
                     onSuccess?.Invoke(default);
                 }
@@ -83,15 +87,19 @@ public class ApiManager : MonoBehaviour
                 string errorJson = www.downloadHandler.text;
                 if (!string.IsNullOrEmpty(errorJson))
                 {
-                    try {
+                    try
+                    {
                         TResponse errorRes = JsonUtility.FromJson<TResponse>(errorJson);
                         onSuccess?.Invoke(errorRes);
-                    } catch {
+                    }
+                    catch
+                    {
                         Debug.LogError($"ApiManager: Failed to parse error JSON in Register. Raw: {errorJson}");
                         onSuccess?.Invoke(default);
                     }
                 }
-                else {
+                else
+                {
                     Debug.Log("Register error: " + www.error);
                     onSuccess?.Invoke(default);
                 }
@@ -131,7 +139,7 @@ public class ApiManager : MonoBehaviour
     {
 
         UnityWebRequest www = UnityWebRequest.Get(baseUrl + "user");
-        
+
         www.SetRequestHeader("Authorization", "Bearer " + PlayerPrefs.GetString("token"));
         www.SetRequestHeader("content-type", "application/json");
 
@@ -153,7 +161,7 @@ public class ApiManager : MonoBehaviour
         {
             Debug.Log(www.error);
         }
-        
+
 
     }
 

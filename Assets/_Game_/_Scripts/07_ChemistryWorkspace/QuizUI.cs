@@ -100,7 +100,6 @@ public class QuizUI : MonoBehaviour
 
         if (index == current.correctOptionIndex)
         {
-            Debug.Log($"<color=green>QuizUI: Correct Answer!</color> For Question: {current.questionText}");
             CloseQuiz();
 
             // The task system handles the flow (dialogues and level completion)
@@ -109,7 +108,6 @@ public class QuizUI : MonoBehaviour
         else
         {
             wrongAnswerCount++;
-            Debug.Log($"<color=red>QuizUI: Wrong Answer!</color> Attempt: {wrongAnswerCount}. Chosen: {index}, Correct: {current.correctOptionIndex}");
             
             if (wrongAnswerCount >= 3 && hintButton != null)
             {

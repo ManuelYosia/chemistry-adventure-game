@@ -1,0 +1,479 @@
+
+
+classDiagram
+    class Main {
+        +Main Instance$
+        +ApiManager ApiManager$
+        -Awake()
+        -Update()
+    }
+    class ApiManager {
+        -string baseUrl
+        +Login~T~(email, password, onSuccess) IEnumerator
+        +Register~T~(username, email, password, onSuccess) IEnumerator
+        +Logout~T~(onSuccess) IEnumerator
+        +GetUser~T~(onSuccess) IEnumerator
+        +GetPlayerProgress~T~(onSuccess) IEnumerator
+        +GetPlayerMapData~T~(onSuccess) IEnumerator
+        +SaveLevelResult~T~(mapId, levelId, score, stars, isCompleted, isFinalLevel, onSuccess) IEnumerator
+        +GetMapLevelResults~T~(mapId, onSuccess) IEnumerator
+        +GetGlobalLeaderboard~T~(limit, onSuccess) IEnumerator
+    }
+    class LevelSessionManager {
+        +LevelSessionManager Instance$
+        +int currentMapId
+        +int currentLevelId
+        +LevelData levelData
+        -HandleLevelCompleted()
+        -ProcessLevelCompletion() IEnumerator
+    }
+    class SceneManager {
+        +Play()
+        +NextScene(sceneName)
+    }
+    class UIManager {
+        -GameObject authButtons
+        -GameObject profileContainer
+        -Update()
+    }
+    class PauseMenu {
+        +PauseMenu Instance$
+        -GameObject pausePanel
+        -bool isPaused
+        +bool IsPaused
+        +TogglePause()
+        -PauseGame()
+        +ResumeGame()
+        +RestartLevel()
+        +ExitLevel()
+    }
+
+    Main *-- ApiManager : composition
+    LevelSessionManager o-- LevelData : aggregation
+
+    class Login {
+        -InputField emailField
+        -InputField passwordField
+        -TextMeshProUGUI errorText
+        -GameObject panel
+        +OnSubmit()
+        -OnLoginResponse(response)
+    }
+    class Register {
+        -InputField emailField
+        -InputField usernameField
+        -InputField passwordField
+        -TextMeshProUGUI errorText
+        +OnSubmit()
+        -OnRegisterResponse(response)
+        -ClosePanel()
+    }
+    class Account {
+        -Text usernameObject
+        -Text levelObject
+        -OnEnable()
+        -OnGetUserSuccess(response)
+        +Logout()
+        -OnLogoutResponse(response)
+    }
+
+
+    class MapManager {
+        -List~MapData~ maps
+        -List~Button~ mapCards
+        -int highestUnlockedMap
+        -OnMapCardClicked(index)
+        -OnGetProgressSuccess(response)
+        -OnGetPlayerMapSuccess(response)
+    }
+    class LevelManager {
+        -List~Button~ levelCards
+        -List~LevelData~ levels
+        -OnGetProgressSuccess(response)
+        -OnGetLevelResultsSuccess(response)
+    }
+
+    MapManager o-- MapData : aggregation
+    LevelManager o-- LevelData : aggregation
+
+
+    class ElementData {
+        +string elementName
+        +string symbol
+        +int valenceElectrons
+        +Sprite icon
+    }
+    class CompoundData {
+        +string compoundName
+        +string formula
+        +BondType bondType
+        +List~ElementData~ elements
+        +Sprite icon
+        +List~ElementData~ centralElements
+        +List~ElementData~ peripheralElements
+    }
+    class QuestionData {
+        +string questionText
+        +string hintText
+        +List~string~ options
+        +int correctOptionIndex
+    }
+    class MapData {
+        +int mapId
+        +string mapName
+        +Sprite thumbnail
+        +List~LevelData~ levels
+        +string sceneName
+    }
+    class LevelData {
+        +int levelId
+        +bool unlockedByDefault
+        +TaskData initialTask
+        +int timeLimit
+        +int penaltyAmount
+        +int bonusAmount
+    }
+    class TaskData {
+        +TaskType type
+        +bool showTaskOnHUD
+        +string hudDescription
+        +DialogueData onSuccessDialogue
+        +bool completesLevel
+    }
+    class ExplorationTaskData {
+        +string targetInteractableID
+        +string explorationHint
+    }
+    class CraftingTaskData {
+        +CompoundData targetCompound
+        +string workspaceHint
+    }
+    class QuestionTaskData {
+        +QuestionData question
+    }
+    class SubmissionTaskData {
+        +CompoundData targetCompound
+    }
+    class DialogueData {
+        +List~DialogueEntry~ dialogueEntries
+    }
+    class InstructionDialogueData {
+        +DialogueData nextDialogue
+        +TaskData taskToAssign
+        +DialogueData waitingDialogue
+    }
+    class NormalDialogueData {
+        +DialogueData nextDialogue
+    }
+    class AudioData {
+        +AudioClip clip
+        +float volume
+        +float pitch
+        +bool loop
+    }
+    class AudioLibrary {
+        -List~AudioMapping~ audioMappings
+        -Dictionary~string_AudioData~ libraryDict
+        +GetAudio(id) AudioData
+    }
+
+    TaskData <|-- ExplorationTaskData : inheritance
+    TaskData <|-- CraftingTaskData : inheritance
+    TaskData <|-- QuestionTaskData : inheritance
+    TaskData <|-- SubmissionTaskData : inheritance
+    DialogueData <|-- InstructionDialogueData : inheritance
+    DialogueData <|-- NormalDialogueData : inheritance
+    
+    CompoundData o-- ElementData : aggregation
+    MapData o-- LevelData : aggregation
+    LevelData o-- TaskData : aggregation
+    CraftingTaskData o-- CompoundData : aggregation
+    SubmissionTaskData o-- CompoundData : aggregation
+    QuestionTaskData o-- QuestionData : aggregation
+    InstructionDialogueData o-- TaskData : aggregation
+    AudioLibrary o-- AudioData : aggregation
+
+
+    class Interactable {
+        <<abstract>>
+        +bool RequiresActiveTask
+        +Interact()*
+    }
+    class NPCInteraction {
+        +LevelData levelData
+        +string interactableID
+        +DialogueData defaultDialogue
+        +Interact()
+        -HandleQuestionTask(task)
+        -HandleSubmissionTask(task)
+        -HandleExplorationTask(task)
+    }
+    class TaskInteractable {
+        +string interactableID
+        +Interact()
+    }
+    class CombinerInteraction {
+        +string interactableID
+        +Interact()
+    }
+    class PlayerMovement {
+        +Rigidbody2D rb
+        +int speed
+        +InputAction playerControls
+        +Animator animator
+        -bool isFrozen
+        +bool CanMove
+        +SetFrozen(frozen)
+        -UpdateAnimations()
+    }
+    class PlayerInteraction {
+        +float interactionRange
+        +LayerMask interactableLayer
+        -FindNearestInteractable()
+    }
+    class CollectableItem {
+        +ItemType itemType
+        +ElementData elementData
+        +string collectableID
+        -Collect()
+        -CheckExplorationTask()
+        -ApplyTimeBonus()
+    }
+    class Obstacle {
+        +float penaltyTime
+        +float penaltyCooldown
+        +bool useTrigger
+        -TryApplyPenalty()
+        -ApplyPenalty()
+    }
+
+    Interactable <|-- NPCInteraction : inheritance
+    Interactable <|-- TaskInteractable : inheritance
+    Interactable <|-- CombinerInteraction : inheritance
+    PlayerInteraction ..> Interactable : dependency
+    NPCInteraction o-- LevelData : aggregation
+
+    class TaskManager {
+        +TaskManager Instance$
+        +TaskState CurrentState
+        +LevelData CurrentLevelData
+        +TaskData CurrentTask
+        +bool IsGameLoopStarted
+        +InitializeLevel(level)
+        +AssignTask(task)
+        +StartGameLoop()
+        +CompleteTask()
+        +CompleteLevel()
+        +ResetTask()
+    }
+    class DialogueManager {
+        +DialogueManager Instance$
+        +GameObject dialoguePanel
+        +float typingSpeed
+        +StartDialogue(dialogue)
+        +DisplayNextSentence()
+        -TypeSentence(sentence)
+        -EndDialogue()
+    }
+    class WorkspaceManager {
+        +WorkspaceManager Instance$
+        +List~CompoundData~ allCompoundsDatabase
+        -List~CombinerNode~ nodes
+        -List~BondConnector~ bonds
+        +bool IsWorkspaceActive
+        +OpenWorkspace()
+        +CloseWorkspace()
+        +OnDrop(eventData)
+        +OnNodeRightClick(node)
+        +OnNodeLeftClick(node)
+        +CheckValidation()
+        -CraftCompound() CompoundData
+        -ValidateWithTask(crafted)
+        +ToggleValenceHint()
+        +ClearWorkspace()
+    }
+    class InventoryManager {
+        +InventoryManager Instance$
+        +List~InventorySlot~ slots
+        +AddItem(ElementData) bool
+        +AddItem(CompoundData) bool
+        +HasItem(CompoundData) bool
+        +RemoveItem(CompoundData)
+    }
+    class DraggableItem {
+        +Image image
+        +ElementData elementData
+        +CompoundData compoundData
+        +Setup(ElementData)
+        +Setup(CompoundData)
+    }
+    class CombinerNode {
+        +ElementData elementData
+        +Setup(data)
+        +OnPointerDown(eventData)
+        +SetStabilityHighlight(isStable)
+    }
+    class BondConnector {
+        +bool IsDrawing
+        +int BondLevel
+        +CombinerNode StartNode
+        +CombinerNode EndNode
+        +StartDrawing(node)
+        +FinishDrawing(node)
+        +IncrementBondLevel()
+    }
+    class QuizUI {
+        +QuizUI Instance$
+        +bool IsQuizActive
+        +ShowQuiz(question)
+        -SubmitAnswer(index)
+        -ToggleHint()
+    }
+
+    WorkspaceManager *-- CombinerNode : composition
+    WorkspaceManager *-- BondConnector : composition
+    WorkspaceManager o-- CompoundData : aggregation
+    InventoryManager ..> DraggableItem : dependency
+    TaskManager o-- LevelData : aggregation
+    TaskManager o-- TaskData : aggregation
+
+    class CompoundValidator {
+        +CompoundValidator Instance$
+        +Validate(nodes, bonds, target) ValidationResult
+        -GetSharedElectrons(node, bonds) int
+        -CheckCentrality(nodes, bonds, target) bool
+    }
+    class ValidationResult {
+        <<struct>>
+        +bool IsCorrect
+        +bool IsStable
+        +string Message
+        +List~CombinerNode~ UnstableNodes
+    }
+    class TimerManager {
+        +TimerManager Instance$
+        +float RemainingTime
+        +float MaxTime
+        +bool IsRunning
+        +bool IsPaused
+        +StartTimer(duration)
+        +PauseTimer()
+        +ResumeTimer()
+        +StopTimer()
+        +AddTime(seconds)
+        +DeductTime(seconds)
+    }
+    class ScoreManager {
+        +ScoreManager Instance$
+        +int BonusPoints
+        +int FinalScore
+        +int Stars
+        +int bonusMultiplier
+        +AddBonusPoint(points)
+        +CalculateResult()
+        +ResetScore()
+    }
+    class HUDManager {
+        +HUDManager Instance$
+        -GameObject hudPanel
+        -TextMeshProUGUI timerText
+        +SetActionHint(text)
+        -UpdateTimerDisplay()
+        -UpdateBonusDisplay()
+    }
+
+    CompoundValidator ..> ValidationResult : dependency
+    
+    class ResultUI {
+        +ResultUI Instance$
+        -GameObject winPanel
+        -GameObject losePanel
+        +bool IsAnyPanelActive
+        +ShowWinPanel()
+        +ShowLosePanel()
+        +RetryLevel()
+        +GoToNextLevel()
+        +ExitLevel()
+    }
+    class ProgressManager {
+        +ProgressManager Instance$
+        +int HighestUnlockedMapId
+        +int HighestUnlockedLevelId
+        +FetchProgress()
+        +UpdateLocalProgress(mapId, levelId)
+    }
+    class LeaderboardUI {
+        -Transform entryContainer
+        -int displayLimit
+        +OpenLeaderboard()
+        +CloseLeaderboard()
+        +FetchGlobalLeaderboard()
+        -PopulateLeaderboard(entries)
+    }
+    class LeaderboardEntryUI {
+        +Setup(rank, name, map, level, score)
+    }
+    class AudioManager {
+        +AudioManager Instance$
+        -AudioLibrary audioLibrary
+        -AudioSource bgmSource
+        -AudioSource sfxSource
+        -bool isMuted
+        +PlayBGM(musicID)
+        +PlaySFX(soundID)
+        +ToggleMute()
+        +SetupButtonSounds()
+        +IsMuted() bool
+    }
+    class PlaySoundOnClick {
+        -string soundID
+        -PlaySound()
+    }
+
+    LeaderboardUI ..> LeaderboardEntryUI : dependency
+    AudioManager *-- AudioLibrary : composition
+    PlaySoundOnClick ..> AudioManager : dependency
+
+
+
+classDiagram
+    %% MANAGER INTERACTION MAP
+    class ApiManager
+    class TaskManager
+    class DialogueManager
+    class WorkspaceManager
+    class TimerManager
+    class ScoreManager
+    class ProgressManager
+    class AudioManager
+    class LevelSessionManager
+    class ResultUI
+
+    LevelSessionManager ..> TaskManager : subscribes
+    LevelSessionManager ..> ScoreManager : uses
+    LevelSessionManager ..> ResultUI : triggers
+    
+    TaskManager <--> DialogueManager : orchestration
+    TaskManager ..> TimerManager : lifecycle
+    
+    NPCInteraction ..> TaskManager : assigns tasks
+    NPCInteraction ..> DialogueManager : plays dialogues
+    
+    WorkspaceManager ..> CompoundValidator : validates
+    WorkspaceManager ..> InventoryManager : returns crafted
+    WorkspaceManager ..> TaskManager : completes crafting tasks
+    
+    QuizUI ..> TaskManager : completes quiz tasks
+    
+    ResultUI ..> TimerManager : listen for timeout
+    ResultUI ..> ScoreManager : display stats
+    
+    ProgressManager ..> ApiManager : persistence
+    MapManager ..> ApiManager : persistence
+    Account ..> ApiManager : auth/profile
+    
+    AudioManager ..> AudioLibrary : assets
+    CollectableItem ..> AudioManager : sfx
+    Obstacle ..> AudioManager : sfx
+    Button ..> AudioManager : click feedback
+

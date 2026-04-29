@@ -46,7 +46,6 @@ public class TaskManager : MonoBehaviour
         CurrentState = TaskState.None;
         CurrentTask = null;
         IsGameLoopStarted = false; // Reset the loop start flag
-        Debug.Log("TaskManager: Level Initialized: " + level.levelId);
         
         if (level.initialTask != null)
         {
@@ -66,8 +65,6 @@ public class TaskManager : MonoBehaviour
         CurrentState = TaskState.Active;
         
         OnTaskAssigned?.Invoke(task);
-        
-        Debug.Log("TaskManager: Task assigned: " + task.name);
     }
     
     public void StartGameLoop()
@@ -76,7 +73,6 @@ public class TaskManager : MonoBehaviour
         
         IsGameLoopStarted = true;
         OnGameLoopStarted?.Invoke();
-        Debug.Log("TaskManager: Game Loop Started (HUD/Timer Revealed)");
     }
 
     public void CompleteTask()
@@ -92,7 +88,6 @@ public class TaskManager : MonoBehaviour
         CurrentTask = null;
         
         OnTaskCompleted?.Invoke();
-        Debug.Log("TaskManager: Task completed: " + (completedTask != null ? completedTask.name : "Unknown"));
 
         // AUTO-TRIGGER Success Dialogue
         if (completedTask != null && completedTask.onSuccessDialogue != null)
@@ -109,7 +104,6 @@ public class TaskManager : MonoBehaviour
 
     public void CompleteLevel()
     {
-        Debug.Log("TaskManager: Level Completed!");
         OnLevelCompleted?.Invoke();
     }
 

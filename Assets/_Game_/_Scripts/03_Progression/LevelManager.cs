@@ -7,9 +7,6 @@ public class LevelManager : MonoBehaviour
 
     [SerializeField]
     List<Button> levelCards;
-    [SerializeField]
-    List<LevelData> levels;
-
 
     [System.Serializable]
     public class LevelResult
@@ -50,7 +47,7 @@ public class LevelManager : MonoBehaviour
     private void Start()
     {
         int currentMapId = PlayerPrefs.GetInt("CurrentMap", 1);
-        
+
         // Initial state: Lock all levels
         for (int i = 0; i < levelCards.Count; i++)
         {
@@ -94,7 +91,7 @@ public class LevelManager : MonoBehaviour
                 }
             }
 
-            Debug.Log("Level " + (i+1) + " is unlocked: " + isUnlocked);
+            Debug.Log("Level " + (i + 1) + " is unlocked: " + isUnlocked);
 
             levelCards[i].interactable = isUnlocked;
             Transform lockedImage = levelCards[i].transform.Find("Image")?.Find("LockedImage");

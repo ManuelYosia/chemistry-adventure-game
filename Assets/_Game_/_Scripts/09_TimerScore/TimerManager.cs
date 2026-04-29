@@ -67,7 +67,6 @@ public class TimerManager : MonoBehaviour
             RemainingTime = 0;
             IsRunning = false;
             OnTimeUp?.Invoke();
-            Debug.Log("TimerManager: Time is up!");
         }
     }
 
@@ -96,39 +95,33 @@ public class TimerManager : MonoBehaviour
         IsRunning = true;
         IsPaused = false;
         OnTimerStart?.Invoke();
-        Debug.Log("TimerManager: Timer started with duration " + duration);
     }
 
     public void PauseTimer()
     {
         if (!IsRunning) return;
         IsPaused = true;
-        Debug.Log("TimerManager: Timer paused.");
     }
 
     public void ResumeTimer()
     {
         if (!IsRunning) return;
         IsPaused = false;
-        Debug.Log("TimerManager: Timer resumed.");
     }
 
     public void StopTimer()
     {
         IsRunning = false;
         OnTimerStop?.Invoke();
-        Debug.Log("TimerManager: Timer stopped.");
     }
 
     public void AddTime(float seconds)
     {
         RemainingTime += seconds;
-        Debug.Log("TimerManager: Added " + seconds + " seconds. New time: " + RemainingTime);
     }
 
     public void DeductTime(float seconds)
     {
         RemainingTime = Mathf.Max(0, RemainingTime - seconds);
-        Debug.Log("TimerManager: Deducted " + seconds + " seconds. New time: " + RemainingTime);
     }
 }

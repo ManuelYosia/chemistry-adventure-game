@@ -56,7 +56,6 @@ public class Register : MonoBehaviour
         emailField.text = "";
         passwordField.text = "";
         usernameField.text = "";
-        Debug.Log("Registration successful! Message: " + response.message);
 
         Invoke(nameof(ClosePanel), 1.5f);
     }

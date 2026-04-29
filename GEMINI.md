@@ -1,7 +1,5 @@
-# Gemini AI - Project Context
-
 ## Project Overview
-The **Chemistry Adventure Game** is a 2D educational game teaching chemical bonding. It uses a **Client-Server architecture** (Unity 2022.3 LTS+ URP Client -> PHP REST API -> MySQL Database).
+This project is a 2D educational game teaching chemical bonding. It uses a **Client-Server architecture** (Unity 2022.3 LTS+ URP Client -> PHP REST API -> MySQL Database).
 The game integrates world exploration, drag-and-drop chemistry puzzle mechanics, timer-based challenges, scoring, and leaderboards.
 
 ## Tech Stack

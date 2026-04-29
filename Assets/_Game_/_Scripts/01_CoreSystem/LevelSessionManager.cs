@@ -56,7 +56,6 @@ public class LevelSessionManager : MonoBehaviour
 
     private IEnumerator ProcessLevelCompletion()
     {
-        Debug.Log("LevelSessionManager: Starting completion process...");
 
         // 1. Stop timer and calculate final results
         if (ScoreManager.Instance != null)
@@ -78,26 +77,23 @@ public class LevelSessionManager : MonoBehaviour
             int mapId = currentMapId;
             int levelId = currentLevelId;
 
-            if (TaskManager.Instance.CurrentLevelData != null)
+            if (TaskManager.Instance != null && TaskManager.Instance.CurrentLevelData != null)
             {
                 levelId = TaskManager.Instance.CurrentLevelData.levelId;
-                // Maybe mapId is also part of LevelData? If not we use the currentMapId.
             }
 
-            Debug.Log($"LevelSessionManager: Saving Result - Map:{mapId}, Level:{levelId}, Score:{score}, Stars:{stars}");
-
+            // Detect if this is the final level (Level 5) to unlock the next map
+            bool isFinalLevel = levelId >= 5;
 
             yield return StartCoroutine(Main.ApiManager.SaveLevelResult<SaveResponse>(
                 mapId,
                 levelId,
                 score,
                 stars,
-
                 true, // isCompleted
-                false, // isFinalLevel (logic for this can be added later)
+                isFinalLevel,
                 (response) =>
                 {
-                    Debug.Log("LevelSessionManager: Result saved successfully! " + response.message);
                     if (ProgressManager.Instance != null)
                     {
                         ProgressManager.Instance.FetchProgress();

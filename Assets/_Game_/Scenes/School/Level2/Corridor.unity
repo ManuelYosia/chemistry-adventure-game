@@ -9040,6 +9040,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2674968402757688181, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+      propertyPath: m_TagString
+      value: AudioButton
+      objectReference: {fileID: 0}
     - target: {fileID: 3875641697265541872, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

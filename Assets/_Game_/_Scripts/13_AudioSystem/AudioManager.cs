@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -28,6 +29,14 @@ public class AudioManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    void Update()
+    {
+        if (AudioManager.Instance != null && !AudioManager.Instance.IsMuted())
+        {
+            AudioManager.Instance.PlayBGM("BGM");
         }
     }
 
@@ -66,11 +75,17 @@ public class AudioManager : MonoBehaviour
             // Only handle buttons in the active scene (skip prefabs)
             if (button.gameObject.hideFlags == HideFlags.None && button.gameObject.scene.name != null)
             {
-                // Skip if it already has a specific sound script to avoid duplicates
-                if (button.GetComponent<PlaySoundOnClick>() != null) continue;
+                // Add the global click sound if not already handled by a specific script
+                if (button.GetComponent<PlaySoundOnClick>() == null)
+                {
+                    button.onClick.AddListener(() => PlaySFX("Click"));
+                }
 
-                // Add the global click sound
-                button.onClick.AddListener(() => PlaySFX("Click"));
+                // Automatically hook up ToggleMute if the button is tagged as "AudioButton"
+                if (button.CompareTag("AudioButton"))
+                {
+                    button.onClick.AddListener(ToggleMute);
+                }
             }
         }
     }
@@ -87,6 +102,8 @@ public class AudioManager : MonoBehaviour
         if (bgmSource != null) bgmSource.mute = isMuted;
         if (sfxSource != null) sfxSource.mute = isMuted;
     }
+
+
 
     public void ToggleMute()
     {

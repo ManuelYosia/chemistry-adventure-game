@@ -21,13 +21,9 @@ public class ScoreManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    private void Start()
-    {
-    }
 
-    private void OnDestroy()
-    {
-    }
+
+
 
     /// <summary>
     /// Adds bonus points to the current session (e.g., from collecting items or solving side puzzles).
@@ -35,7 +31,6 @@ public class ScoreManager : MonoBehaviour
     public void AddBonusPoint(int points)
     {
         BonusPoints += points;
-        Debug.Log("ScoreManager: Added " + points + " bonus points. Total: " + BonusPoints);
     }
 
     /// <summary>
@@ -82,7 +77,6 @@ public class ScoreManager : MonoBehaviour
             Stars = 1;
         }
 
-        Debug.Log($"ScoreManager: Result -> Score: {FinalScore}, Stars: {Stars}, Bonus: {BonusPoints}, Ratio: {performanceRatio:P}");
         OnResultCalculated?.Invoke(Stars, FinalScore, BonusPoints);
     }
 

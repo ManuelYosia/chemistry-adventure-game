@@ -252,7 +252,8 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         if (crafted != null)
         {
             foreach (var node in nodes) node.SetStabilityHighlight(true);
-            Debug.Log("Workspace: Successfully crafted " + crafted.compoundName);
+
+            // TODO: Add feedback. It can be some animation or text.
 
 
             if (AudioManager.Instance != null)
@@ -275,7 +276,6 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
             if (nodes.Count > 1 && bonds.Count > 0 && targetTask != null)
             {
                 wrongValidationCount++;
-                Debug.Log($"Workspace: Mistake {wrongValidationCount}/3 recorded.");
 
                 if (wrongValidationCount >= 3 && hintButton != null) hintButton.SetActive(true);
 
@@ -306,7 +306,6 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         {
             if (crafted == craftingTask.targetCompound)
             {
-                Debug.Log("Workspace: Active task requirement met! " + crafted.compoundName);
 
 
                 if (AudioManager.Instance != null)
