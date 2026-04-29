@@ -18,6 +18,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     [SerializeField] private GameObject hintButton;
     [SerializeField] private UnityEngine.UI.Button combineButton;
     [SerializeField] private TMPro.TextMeshProUGUI hintText;
+    [SerializeField] private TMPro.TextMeshProUGUI feedbackText;
 
     private List<CombinerNode> nodes = new List<CombinerNode>();
     private List<BondConnector> bonds = new List<BondConnector>();
@@ -39,6 +40,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         if (workspaceUI != null) workspaceUI.SetActive(false);
         if (hintPanel != null) hintPanel.SetActive(false);
+        if (feedbackText != null) feedbackText.text = "";
 
         if (combineButton != null)
         {
@@ -64,6 +66,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         {
             workspaceUI.SetActive(true);
             if (bondContainer != null) bondContainer.SetAsFirstSibling();
+            if (feedbackText != null) feedbackText.text = "";
         }
 
         wrongValidationCount = 0;
@@ -246,10 +249,12 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
         if (crafted != null)
         {
+            ShowFeedback("Berhasil!", Color.green);
             ValidateWithTask(crafted);
         }
         else
         {
+            ShowFeedback("Salah!", Color.red);
             // Shake animation on error
             StartCoroutine(ShakeWorkspace());
 
@@ -270,6 +275,24 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
                 }
             }
         }
+    }
+
+    private void ShowFeedback(string message, Color color)
+    {
+        if (feedbackText == null) return;
+        feedbackText.text = message;
+        feedbackText.color = color;
+
+        // Stop any previous clear coroutine and start a new one
+
+        StopCoroutine("ClearFeedbackAfterDelay");
+        StartCoroutine(ClearFeedbackAfterDelay(2f));
+    }
+
+    private System.Collections.IEnumerator ClearFeedbackAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (feedbackText != null) feedbackText.text = "";
     }
 
     private System.Collections.IEnumerator ShakeWorkspace()
