@@ -123,18 +123,42 @@ public class TimerManager : MonoBehaviour
     public void AddTime(float seconds)
     {
         RemainingTime += seconds;
+        SpawnFloatingText($"+{seconds}s", false);
     }
 
     public void DeductTime(float seconds)
     {
         RemainingTime = Mathf.Max(0, RemainingTime - seconds);
         OnTimeDeducted?.Invoke(seconds);
+        SpawnFloatingText($"-{seconds}s", true);
+    }
 
-        if (floatingTextPrefab != null)
+    private void SpawnFloatingText(string content, bool isPenalty)
+    {
+        if (floatingTextPrefab == null) return;
+
+        Transform spawnParent = floatingTextSpawnPoint != null ? floatingTextSpawnPoint.parent : null;
+        Vector3 spawnPos = floatingTextSpawnPoint != null ? floatingTextSpawnPoint.position : transform.position;
+
+        GameObject go = Instantiate(floatingTextPrefab, spawnPos, Quaternion.identity, spawnParent);
+        
+        Color textColor = isPenalty ? Color.red : Color.green;
+
+        FloatingEffect effect = go.GetComponent<FloatingEffect>();
+        if (effect != null)
         {
-            GameObject go = Instantiate(floatingTextPrefab, floatingTextSpawnPoint != null ? floatingTextSpawnPoint.position : transform.position, Quaternion.identity);
+            effect.SetText(content, textColor);
+        }
+        else
+        {
             TMPro.TextMeshProUGUI text = go.GetComponentInChildren<TMPro.TextMeshProUGUI>();
-            if (text != null) text.text = $"-{seconds}s";
+            if (text != null)
+            {
+                text.text = content;
+                text.color = textColor;
+            }
+            // Fallback destruction
+            Destroy(go, 2f);
         }
     }
 }
