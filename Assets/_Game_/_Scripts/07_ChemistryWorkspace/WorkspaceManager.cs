@@ -122,6 +122,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
 
         // Parent the UI element to the UI Canvas, not the Manager GameObject
         draggableItem.parentAfterDrag = workspaceUI != null ? workspaceUI.transform : transform;
+        UpdateStabilityVisuals();
     }
 
     public void OnNodeRightClick(CombinerNode node)
@@ -151,6 +152,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         {
             existingBond.IncrementBondLevel();
             CancelActiveBond(); // No need for the newly instantiated one
+            UpdateStabilityVisuals();
             return;
         }
 
@@ -158,6 +160,7 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         bonds.Add(activeBond);
         activeBond = null;
         startNode = null;
+        UpdateStabilityVisuals();
     }
 
     private BondConnector GetBondBetween(CombinerNode a, CombinerNode b)
@@ -220,11 +223,21 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         if (bonds.Contains(bond)) bonds.Remove(bond);
         Destroy(bond.gameObject);
+        UpdateStabilityVisuals();
     }
 
     public void OnCombineButtonClicked()
     {
         CheckValidation();
+    }
+
+    private void UpdateStabilityVisuals()
+    {
+        List<CombinerNode> unstableNodes = CompoundValidator.Instance.GetUnstableNodes(nodes, bonds);
+        foreach (var node in nodes)
+        {
+            node.SetStabilityHighlight(!unstableNodes.Contains(node));
+        }
     }
 
     public void CheckValidation()
@@ -240,12 +253,8 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
             // Shake animation on error
             StartCoroutine(ShakeWorkspace());
 
-            // Global stability highlighting (Red for unstable)
-            List<CombinerNode> unstableNodes = CompoundValidator.Instance.GetUnstableNodes(nodes, bonds);
-            foreach (var node in nodes)
-            {
-                node.SetStabilityHighlight(!unstableNodes.Contains(node));
-            }
+            // Update visuals (just in case, though they should already be correct from real-time updates)
+            UpdateStabilityVisuals();
 
             // Penalties
             if (nodes.Count > 1 && bonds.Count > 0)
