@@ -22,11 +22,14 @@ public class PlayerInteraction : MonoBehaviour
                 // Check if interaction requires a task and if the task is active
                 if (!nearestInteractable.RequiresActiveTask || (TaskManager.Instance != null && TaskManager.Instance.CurrentState != TaskState.None))
                 {
-                    nearestInteractable.Interact();
+
+
                 }
                 else
                 {
+
                 }
+                nearestInteractable.Interact();
             }
         }
     }
