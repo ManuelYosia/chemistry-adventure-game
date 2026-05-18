@@ -12,14 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9b73e92233d41644a12272f30d173e6, type: 3}
   m_Name: HCl
   m_EditorClassIdentifier: Assembly-CSharp::CompoundData
-  compoundId: 4
   compoundName: Asam Klorida
   formula: HCl
   bondType: 0
   elements:
   - {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
   - {fileID: 11400000, guid: 69c8d1cc7e168ff4c8e1a828e3354aa4, type: 2}
-  icon: {fileID: -3338861281744521331, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+  icon: {fileID: -3338861281744521331, guid: 69067c15b202c734bbc8d93872167e59, type: 3}
   centralElements:
   - {fileID: 11400000, guid: 69c8d1cc7e168ff4c8e1a828e3354aa4, type: 2}
   peripheralElements:

@@ -1,0 +1,548 @@
+﻿
+FILE: ApiManager.cs
+private string baseUrl = "http://chemistry-adventure-game-server.test/";
+
+FILE: LevelSessionManager.cs
+public static LevelSessionManager Instance;
+public int currentMapId = 1;
+public int currentLevelId = 1;
+public LevelData levelData;
+public string status;
+public string message;
+private void Awake()
+private void Start()
+private void OnDestroy()
+private void HandleLevelCompleted()
+private IEnumerator ProcessLevelCompletion()
+
+FILE: Main.cs
+public static Main Instance;
+public static ApiManager ApiManager;
+
+FILE: PauseMenu.cs
+public static PauseMenu Instance;
+private bool isPaused = false;
+public bool IsPaused => isPaused;
+private void Awake()
+private void Start()
+private void Update()
+public void TogglePause()
+private void PauseGame()
+public void ResumeGame()
+public void RestartLevel()
+public void ExitLevel()
+
+FILE: SceneManager.cs
+public void Play()
+public void NextScene(string sceneName)
+
+FILE: UIManager.cs
+
+FILE: Account.cs
+public string username;
+public string email;
+public int highest_unlocked_map;
+public int highest_unlocked_level;
+public int total_score;
+public int total_stars;
+public string status;
+public string message;
+public User data;
+public string status;
+public string message;
+private void OnEnable()
+private void OnGetUserSuccess(GetUserResponse response)
+public void Logout()
+private void OnLogoutResponse(LogoutResponse response)
+
+FILE: Login.cs
+public int id;
+public string username;
+public string email;
+public string token;
+public User user;
+public string status;
+public string message;
+public LoginData data;
+private void Start()
+public void OnSubmit()
+
+FILE: Register.cs
+public string status;
+public string message;
+private void Start()
+public void OnSubmit()
+
+FILE: LevelManager.cs
+public int map_id;
+public int level_id;
+public int score;
+public int stars;
+public string status;
+public string message;
+public LevelResult[] data;
+public int progress_id;
+public int user_id;
+public int highest_unlocked_map_id;
+public int highest_unlocked_level_id;
+public int total_score;
+public int total_stars;
+public string status;
+public string message;
+public ProgressData data;
+private void Start()
+private void OnGetProgressSuccess(GetProgressResponse response)
+private void OnGetLevelResultsSuccess(GetMapResultsResponse response)
+
+FILE: MapManager.cs
+public int progress_id;
+public int user_id;
+public int highest_unlocked_map_id;
+public int highest_unlocked_level_id;
+public int total_score;
+public int total_stars;
+public string status;
+public string message;
+public ProgressData data;
+public int map_id;
+public int total_stars;
+public string status;
+public string message;
+public PlayerMapData[] data;
+private void Start()
+private void OnMapCardClicked(int index)
+private void OnGetProgressSuccess(GetProgressResponse response)
+private void OnGetPlayerMapSuccess(GetPlayerMapDataResponse response)
+
+FILE: AudioData.cs
+public AudioClip clip;
+public float volume = 1f;
+public float pitch = 1f;
+public bool loop = false;
+
+FILE: AudioLibrary.cs
+public string id;
+public AudioData audioData;
+private Dictionary<string, AudioData> libraryDict;
+private void Initialize()
+public AudioData GetAudio(string id)
+
+FILE: CompoundData.cs
+public string compoundName;
+public string formula;
+public BondType bondType;
+public List<ElementData> elements;
+public Sprite icon;
+public List<ElementData> centralElements;
+public List<ElementData> peripheralElements;
+
+FILE: ElementData.cs
+public string elementName;
+public string symbol;
+public int valenceElectrons;
+public Sprite icon;
+
+FILE: LevelData.cs
+public int levelId;
+public bool unlockedByDefault;
+public TaskData initialTask;
+public int timeLimit = 300;
+public int penaltyAmount = 20;
+public int bonusAmount = 60;
+
+FILE: MapData.cs
+public int mapId;
+public string mapName;
+public Sprite thumbnail;
+public List<LevelData> levels;
+public string sceneName;
+
+FILE: QuestionData.cs
+public string hintText;
+public List<string> options;
+public int correctOptionIndex;
+
+FILE: DialogueData.cs
+public string characterName;
+public Sprite characterSprite;
+public string dialogueText;
+public List<DialogueEntry> dialogueEntries;
+
+FILE: InstructionDialogueData.cs
+public DialogueData nextDialogue;
+public TaskData taskToAssign;
+public DialogueData waitingDialogue;
+
+FILE: NormalDialogueData.cs
+public DialogueData nextDialogue;
+
+FILE: CraftingTaskData.cs
+public CompoundData targetCompound;
+private void Reset()
+
+FILE: ExplorationTaskData.cs
+public string targetInteractableID;
+private void Reset()
+
+FILE: QuestionTaskData.cs
+public QuestionData question;
+private void Reset()
+
+FILE: SubmissionTaskData.cs
+public CompoundData targetCompound;
+private void Reset()
+
+FILE: TaskData.cs
+public enum TaskType { Submission, AnsweringQuestion, Exploration, Crafting }
+public TaskType type;
+public bool showTaskOnHUD = true;
+public string hudDescription;
+public DialogueData onSuccessDialogue;
+public bool completesLevel;
+
+FILE: CollectableItem.cs
+public enum ItemType { Element, PaperPiece }
+public ItemType itemType;
+public SpriteRenderer spriteRenderer;
+public ElementData elementData; // Used if type is Element
+public int timeBonusOverride = 0; // If 0, uses bonusAmount from LevelData
+public string collectableID; // Matches targetInteractableID for exploration tasks
+private void Start()
+private void OnTriggerEnter2D(Collider2D collision)
+private void Collect()
+private void CheckExplorationTask()
+private void ApplyTimeBonus()
+
+FILE: CombinerInteraction.cs
+public string interactableID = "Combiner";
+public override void Interact()
+
+FILE: Interactable.cs
+public virtual bool RequiresActiveTask => true;
+public abstract void Interact();
+
+FILE: NPCInteraction.cs
+public LevelData levelData;
+public string interactableID = "Professor";
+public DialogueData defaultDialogue;
+public override bool RequiresActiveTask => false;
+private void OnTriggerEnter2D(Collider2D collision)
+public override void Interact()
+private void HandleExplorationTask(ExplorationTaskData exploration)
+private void ShowDefaultDialogue()
+private void HandleQuestionTask(QuestionTaskData questionTask)
+private void HandleSubmissionTask(SubmissionTaskData submission)
+private void ShowWaitingDialogue()
+
+FILE: Obstacle.cs
+public float penaltyTime = 10f;
+public float penaltyCooldown = 1.5f;
+public bool useTrigger = false;
+private float lastPenaltyTime = -999f;
+private void OnCollisionEnter2D(Collision2D collision)
+private void OnTriggerEnter2D(Collider2D other)
+private void TryApplyPenalty()
+private void ApplyPenalty()
+
+FILE: PlayerInteraction.cs
+public float interactionRange = 2f;
+public LayerMask interactableLayer;
+public KeyCode interactionKey = KeyCode.E;
+private Interactable nearestInteractable;
+private void Update()
+private void FindNearestInteractable()
+private void OnDrawGizmosSelected()
+
+FILE: PlayerMovement.cs
+public Rigidbody2D rb;
+public int speed;
+public InputAction playerControls;
+public Animator animator;
+private bool isFrozen = false;
+private PlayerDirection lastDirection = PlayerDirection.Down;
+public bool CanMove => !isFrozen;
+public void SetFrozen(bool frozen)
+private void UpdateAnimations()
+
+FILE: TaskInteractable.cs
+public string interactableID;
+public override void Interact()
+
+FILE: DialogueManager.cs
+public static DialogueManager Instance;
+public GameObject dialoguePanel;
+public Text nameText;
+public Text dialogueText;
+public Image characterIcon;
+public float typingSpeed = 0.05f;
+public event Action OnDialogueStart;
+public event Action OnDialogueEnd;
+private Queue<DialogueEntry> sentences;
+private bool isTyping;
+private string currentSentence;
+private PlayerMovement player;
+private DialogueData currentDialogueData;
+public void StartDialogue(DialogueData dialogue)
+public void DisplayNextSentence()
+private void CompleteSentence()
+
+FILE: DialogueUI.cs
+private DialogueManager manager;
+public void AdvanceDialogue()
+
+FILE: TaskManager.cs
+public static TaskManager Instance;
+public TaskState CurrentState { get; private set; } = TaskState.None;
+public LevelData CurrentLevelData { get; private set; }
+public TaskData CurrentTask { get; private set; }
+public bool IsGameLoopStarted { get; private set; }
+public event Action<TaskData> OnTaskAssigned;
+public event Action OnTaskCompleted;
+public event Action OnLevelCompleted;
+public event Action OnGameLoopStarted;
+private void Awake()
+public void InitializeLevel(LevelData level)
+public void AssignTask(TaskData task)
+public void StartGameLoop()
+public void CompleteTask()
+public void CompleteLevel()
+public void ResetTask()
+
+FILE: BondConnector.cs
+public bool IsDrawing { get; private set; }
+public int BondLevel { get; private set; } = 1;
+public CombinerNode StartNode => startNode;
+public CombinerNode EndNode => endNode;
+private CombinerNode startNode;
+private CombinerNode endNode;
+private RectTransform rectTransform;
+private Image image;
+private void Awake()
+public void StartDrawing(CombinerNode node)
+public void FinishDrawing(CombinerNode node)
+private void Update()
+private Vector3 GetNodeCenter(CombinerNode node)
+private void UpdateLine(Vector3 targetPosition)
+public void IncrementBondLevel()
+public void OnPointerDown(PointerEventData eventData)
+
+FILE: CombinerNode.cs
+public ElementData elementData { get; private set; }
+private Image mainImage;
+private void Awake()
+public void Setup(ElementData data)
+public void OnPointerDown(PointerEventData eventData)
+public void SetStabilityHighlight(bool isStable)
+
+FILE: DraggableItem.cs
+public Image image;
+public ElementData elementData;
+public CompoundData compoundData;
+private void OnEnable()
+public void Setup(ElementData data)
+public void Setup(CompoundData data)
+public void OnBeginDrag(PointerEventData eventData)
+public void OnDrag(PointerEventData eventData)
+public void OnEndDrag(PointerEventData eventData)
+
+FILE: DropableArea.cs
+private RectTransform _rectTransform;
+private Canvas _parentCanvas;
+private void Awake()
+public void OnDrop(PointerEventData eventData)
+
+FILE: DropableSlot.cs
+public void OnDrop(PointerEventData eventData)
+
+FILE: InventoryManager.cs
+public static InventoryManager Instance;
+public List<InventorySlot> slots;
+public GameObject itemPrefab;
+private void Awake()
+public bool AddItem(ElementData element)
+public bool AddItem(CompoundData compound)
+private void SpawnNewItem(ElementData element, InventorySlot slot)
+private void SpawnNewItem(CompoundData compound, InventorySlot slot)
+public bool HasItem(CompoundData compound)
+public void RemoveItem(CompoundData compound)
+
+FILE: InventorySlot.cs
+public bool IsOccupied => transform.childCount > 0;
+public void OnDrop(PointerEventData eventData)
+
+FILE: QuizUI.cs
+public static QuizUI Instance;
+private List<GameObject> activeButtons = new List<GameObject>();
+private QuestionData currentQuestion;
+private string currentHint;
+private int wrongAnswerCount;
+public bool IsQuizActive => quizPanel != null && quizPanel.activeSelf;
+private void Awake()
+private void Start()
+public void ShowQuiz(QuestionData question)
+public void CloseQuiz()
+private void SubmitAnswer(int index)
+private void ShowFeedback(string message)
+private void HideFeedback()
+private void ToggleHint()
+
+FILE: WorkspaceDropArea.cs
+public void OnDrop(PointerEventData eventData)
+
+FILE: WorkspaceManager.cs
+public static WorkspaceManager Instance;
+public List<CompoundData> allCompoundsDatabase;
+private List<CombinerNode> nodes = new List<CombinerNode>();
+private List<BondConnector> bonds = new List<BondConnector>();
+public bool IsWorkspaceActive => workspaceUI != null && workspaceUI.activeSelf;
+private BondConnector activeBond;
+private CombinerNode startNode;
+private int wrongValidationCount;
+private float lastPenaltyTime;
+private void Awake()
+private void Start()
+public void OpenWorkspace()
+public void CloseWorkspace()
+private void ReturnElementsToInventory()
+public void OnDrop(PointerEventData eventData)
+public void OnNodeRightClick(CombinerNode node)
+public void OnNodeLeftClick(CombinerNode node)
+private BondConnector GetBondBetween(CombinerNode a, CombinerNode b)
+private void Update()
+public void CancelActiveBond()
+public void RemoveBond(BondConnector bond)
+public void CheckValidation()
+private CompoundData CraftCompound()
+private void ValidateWithTask(CompoundData crafted)
+public void ToggleValenceHint()
+private void UpdateHintContent()
+public void ClearWorkspace()
+
+FILE: CompoundValidator.cs
+public bool IsCorrect;
+public bool IsStable;
+public string Message;
+public List<CombinerNode> UnstableNodes;
+public static CompoundValidator Instance;
+private void Awake()
+public ValidationResult Validate(List<CombinerNode> nodes, List<BondConnector> bonds, CompoundData target)
+private int GetSharedElectrons(CombinerNode node, List<BondConnector> bonds)
+private bool CheckCentrality(List<CombinerNode> nodes, List<BondConnector> bonds, CompoundData target)
+
+FILE: HUDManager.cs
+public static HUDManager Instance;
+private void Awake()
+private void Start()
+private void OnDestroy()
+public void SetActionHint(string text)
+private void HandleTaskAssigned(TaskData task)
+private void HandleTaskCompleted()
+private void SyncCurrentTask()
+private void Update()
+private void UpdateTimerDisplay()
+private void UpdateBonusDisplay()
+
+FILE: ScoreManager.cs
+public static ScoreManager Instance;
+public int BonusPoints { get; private set; }
+public int FinalScore { get; private set; }
+public int Stars { get; private set; }
+public event Action<int, int, int> OnResultCalculated; // Stars, Score, Bonus
+public int bonusMultiplier = 60;
+private void Awake()
+public void AddBonusPoint(int points)
+public void CalculateResult()
+public void ResetScore()
+
+FILE: TimerManager.cs
+public static TimerManager Instance;
+public float RemainingTime { get; private set; }
+public float MaxTime { get; private set; }
+public bool IsRunning { get; private set; }
+public bool IsPaused { get; private set; }
+public event Action OnTimerStart;
+public event Action OnTimerStop;
+public event Action OnTimeUp;
+private void Awake()
+private void Start()
+private void OnDestroy()
+private void Update()
+private void HandleTaskAssigned(TaskData task)
+private void HandleGameLoopStarted()
+public void StartTimer(float duration)
+public void PauseTimer()
+public void ResumeTimer()
+public void StopTimer()
+public void AddTime(float seconds)
+public void DeductTime(float seconds)
+
+FILE: ResultUI.cs
+public static ResultUI Instance;
+public bool IsAnyPanelActive => (winPanel != null && winPanel.activeSelf) || (losePanel != null && losePanel.activeSelf);
+public bool IsWinPanelActive => winPanel != null && winPanel.activeSelf;
+public bool IsLosePanelActive => losePanel != null && losePanel.activeSelf;
+private void Awake()
+private void Start()
+private void OnDestroy()
+public void ShowWinPanel()
+public void ShowLosePanel()
+public void RetryLevel()
+public void GoToNextLevel()
+public void ExitLevel()
+
+FILE: ProgressManager.cs
+public static ProgressManager Instance;
+public int HighestUnlockedMapId { get; private set; } = 1;
+public int HighestUnlockedLevelId { get; private set; } = 1;
+public string status;
+public string message;
+public ProgressData data;
+public int highest_unlocked_map_id;
+public int highest_unlocked_level_id;
+private void Awake()
+private void Start()
+public void FetchProgress()
+private void OnFetchSuccess(ProgressResponse response)
+public void UpdateLocalProgress(int mapId, int levelId)
+
+FILE: LeaderboardEntryUI.cs
+public void Setup(int rank, string playerName, int playerMap, int playerLevel, int score)
+
+FILE: LeaderboardUI.cs
+public string username;
+public int total_score;
+public int total_stars;
+public int highest_unlocked_map_id;
+public int highest_unlocked_level_id;
+public string status;
+public string message;
+public List<LeaderboardEntry> data;
+private void Start()
+public void OpenLeaderboard()
+public void CloseLeaderboard()
+public void FetchGlobalLeaderboard()
+private void PopulateLeaderboard(List<LeaderboardEntry> entries)
+private GameObject GetPrefabForRank(int rank)
+
+FILE: AudioManager.cs
+public static AudioManager Instance;
+private bool isMuted = false;
+private const string MUTE_KEY = "AudioMuted";
+private void Awake()
+private void OnEnable()
+private void OnDisable()
+private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+private void Start()
+public void SetupButtonSounds()
+private void LoadMuteState()
+private void UpdateAudioSources()
+public void ToggleMute()
+public bool IsMuted() => isMuted;
+public void PlayBGM(string musicID)
+public void PlaySFX(string soundID)
+public void PlayBGM(AudioClip clip)
+public void PlaySFX(AudioClip clip)
+
+FILE: PlaySoundOnClick.cs
+private void Start()
+private void PlaySound()

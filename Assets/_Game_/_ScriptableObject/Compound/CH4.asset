@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9b73e92233d41644a12272f30d173e6, type: 3}
   m_Name: CH4
   m_EditorClassIdentifier: Assembly-CSharp::CompoundData
-  compoundId: 0
   compoundName: Gas Metana
   formula: CH4
   bondType: 0
@@ -22,7 +21,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
   - {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
   - {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
-  icon: {fileID: -3110347988923365483, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+  icon: {fileID: -3110347988923365483, guid: 69067c15b202c734bbc8d93872167e59, type: 3}
   centralElements:
   - {fileID: 11400000, guid: ae8f4ac0e81cdf34b88c9c2a3d1f2a70, type: 2}
   peripheralElements:

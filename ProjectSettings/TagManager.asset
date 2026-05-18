@@ -57,6 +57,9 @@ TagManager:
   - name: Walls
     uniqueID: 1696322071
     locked: 0
+  - name: Accesories
+    uniqueID: 1655414167
+    locked: 0
   - name: Interactable
     uniqueID: 2723097459
     locked: 0

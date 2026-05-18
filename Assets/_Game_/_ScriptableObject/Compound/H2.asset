@@ -12,14 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9b73e92233d41644a12272f30d173e6, type: 3}
   m_Name: H2
   m_EditorClassIdentifier: Assembly-CSharp::CompoundData
-  compoundId: 1
   compoundName: Hidrogen
   formula: H2
   bondType: 0
   elements:
   - {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
   - {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
-  icon: {fileID: 3917295195884708508, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+  icon: {fileID: 3917295195884708508, guid: 69067c15b202c734bbc8d93872167e59, type: 3}
   centralElements:
   - {fileID: 11400000, guid: 1c17d63131b191047bb25c79b9202037, type: 2}
   peripheralElements:

@@ -174,7 +174,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9da8cab7435cff845aa233f11ec358be, type: 2}
   hintPanel: {fileID: 1240485665}
   hintButton: {fileID: 1240485666}
+  combineButton: {fileID: 0}
   hintText: {fileID: 1240485664}
+  feedbackText: {fileID: 0}
   penaltyCooldown: 3
 --- !u!1 &67681173
 GameObject:
@@ -397,6 +399,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0edb3c42581dda439a66b912aeb3d55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerManager
+  floatingTextPrefab: {fileID: 0}
+  floatingTextSpawnPoint: {fileID: 0}
 --- !u!1 &269065764
 GameObject:
   m_ObjectHideFlags: 0
@@ -14532,7 +14536,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1571869837
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
@@ -14684,7 +14688,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1571869837
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6666809175822274969, guid: 815cb94267355a549bc1cd2927d2d825, type: 3}
@@ -14830,7 +14834,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1571869837
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
@@ -16249,7 +16253,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1571869837
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
@@ -16395,7 +16399,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1571869837
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
@@ -16829,6 +16833,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4865833942186003547, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865833942186003547, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865833942186003547, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865833942186003547, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865833942186003547, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865833942186003547, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5699528829157017730, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
       propertyPath: m_Name
       value: PlayerInterface
@@ -16944,6 +16972,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2942743966853752834, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+    - {fileID: 8348332060460126369, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1993587339821131620, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
       insertIndex: -1
@@ -17338,7 +17367,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1696322071
-  m_SortingLayer: 5
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -23502,7 +23531,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1571869837
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}

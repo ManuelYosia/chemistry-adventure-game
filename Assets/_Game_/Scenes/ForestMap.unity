@@ -1084,7 +1084,7 @@ PrefabInstance:
     - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 5687360816613267754, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+      objectReference: {fileID: 5687360816613267754, guid: 69067c15b202c734bbc8d93872167e59, type: 3}
     - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1394,7 +1394,7 @@ PrefabInstance:
     - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 3466476342300006737, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+      objectReference: {fileID: 3466476342300006737, guid: 69067c15b202c734bbc8d93872167e59, type: 3}
     - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1796,7 +1796,7 @@ PrefabInstance:
     - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 5402018722344389053, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+      objectReference: {fileID: 5402018722344389053, guid: 69067c15b202c734bbc8d93872167e59, type: 3}
     - target: {fileID: 7215366921050994609, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -2057,7 +2057,7 @@ PrefabInstance:
     - target: {fileID: 4169836320218445869, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 6629037412373475190, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+      objectReference: {fileID: 6629037412373475190, guid: 69067c15b202c734bbc8d93872167e59, type: 3}
     - target: {fileID: 6428680943745624363, guid: 03d44c5b1dfae8a4f8875a623f95efb6, type: 3}
       propertyPath: m_Name
       value: LockedImage

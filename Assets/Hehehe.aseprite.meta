@@ -1,0 +1,2312 @@
+fileFormatVersion: 2
+guid: 1a52e52dd8dfcce46b07d0e7cf92ffc6
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 2
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 16
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  previousAsepriteImporterSettings:
+    fileImportMode: 2
+    importHiddenLayers: 0
+    layerImportMode: 1
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
+  asepriteImporterSettings:
+    fileImportMode: 2
+    importHiddenLayers: 0
+    layerImportMode: 1
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 639144457086561352
+  textureAssetName: 
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  animatedSpriteImportData: []
+  spriteSheetImportData: []
+  tileSetImportData:
+  - name: Dummy_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 16
+      height: 16
+    spriteID: 46c29f36d57dd014392ed78279b69e50
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+  - name: Dummy_2
+    originalName: 
+    pivot: {x: -3, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 133
+      width: 2
+      height: 16
+    spriteID: a8333fe5dba13f243ac5b9499aad7dd6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 86, y: 133}
+  - name: Dummy_3
+    originalName: 
+    pivot: {x: 4, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 157
+      width: 2
+      height: 16
+    spriteID: 229d660a9fd6ce742b8773c4a089b3d7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 157}
+  - name: Dummy_4
+    originalName: 
+    pivot: {x: 0.5, y: 1}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 244
+      width: 16
+      height: 8
+    spriteID: 681fcf7eb0373424da43132bf81cb894
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 244}
+  - name: Dummy_5
+    originalName: 
+    pivot: {x: -3, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 181
+      width: 2
+      height: 16
+    spriteID: 2cf5f25f1559d564582b0ffcb3238dc2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 86, y: 181}
+  - name: Dummy_6
+    originalName: 
+    pivot: {x: 4, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 205
+      width: 2
+      height: 16
+    spriteID: 1da0e6cbafbd77049ae57ecc239fd4c1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 205}
+  - name: Dummy_7
+    originalName: 
+    pivot: {x: -3, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 229
+      width: 2
+      height: 16
+    spriteID: a336f5dfc5b12624c8a7f578add2ba9f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 86, y: 229}
+  - name: Dummy_8
+    originalName: 
+    pivot: {x: -3, y: 1}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 143
+      width: 2
+      height: 8
+    spriteID: 93dc722208d0a4b42aa1578d17a6ab34
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 105, y: 143}
+  - name: Dummy_9
+    originalName: 
+    pivot: {x: 4, y: 1}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 159
+      width: 2
+      height: 8
+    spriteID: d64cae75eb098524e938bf954312369c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 159}
+  - name: Dummy_10
+    originalName: 
+    pivot: {x: 4, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 71
+      width: 2
+      height: 16
+    spriteID: 5586b2307315b1c47bd1098fe1d58073
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 71}
+  - name: Dummy_11
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 28
+      width: 16
+      height: 16
+    spriteID: 468b19dc4c67ad941bf6e8fd4144c070
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 28}
+  - name: Dummy_12
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 52
+      width: 16
+      height: 16
+    spriteID: fd082f8baf5eabe458096bc69603a8bd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 52}
+  - name: Dummy_13
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 76
+      width: 16
+      height: 16
+    spriteID: 65ee6a4b25cc8b14eadaaabdfe8a7220
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 76}
+  - name: Dummy_14
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 100
+      width: 16
+      height: 16
+    spriteID: 98975e4a621ebad4686cdc48b6722816
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 100}
+  - name: Dummy_15
+    originalName: 
+    pivot: {x: -3, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 175
+      width: 2
+      height: 8
+    spriteID: 125f6c1cb5d3e0f41bdf4b278577a518
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 105, y: 167}
+  - name: Dummy_16
+    originalName: 
+    pivot: {x: 4, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 191
+      width: 2
+      height: 8
+    spriteID: 09d52f6063e6f86468d5847401856374
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 183}
+  - name: Dummy_17
+    originalName: 
+    pivot: {x: 0.5, y: 2.6666667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 16
+      width: 16
+      height: 3
+    spriteID: 8fe89fc37cd83db42b9b58ebaab14875
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 16}
+  - name: Dummy_18
+    originalName: 
+    pivot: {x: -3, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 95
+      width: 2
+      height: 16
+    spriteID: 24c4b4c8d6c1e23468bcb97345009ff5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 105, y: 95}
+  - name: Dummy_19
+    originalName: 
+    pivot: {x: 4, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 119
+      width: 2
+      height: 16
+    spriteID: 3abc384df49964a44bef6a142f5db410
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 119}
+  - name: Dummy_20
+    originalName: 
+    pivot: {x: 0.5, y: -1.6666667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 27
+      width: 16
+      height: 3
+    spriteID: 03b69074f13a8f64ab667f2b8658b809
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 14}
+  - name: Dummy_21
+    originalName: 
+    pivot: {x: -3, y: 1}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 207
+      width: 2
+      height: 8
+    spriteID: 2fb93f026b1738c46ade8ab88745c0d7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 105, y: 207}
+  - name: Dummy_22
+    originalName: 
+    pivot: {x: 4, y: 1}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 223
+      width: 2
+      height: 8
+    spriteID: 4f134a1dce6762b458173050890e611c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 223}
+  - name: Dummy_23
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 124
+      width: 16
+      height: 16
+    spriteID: 955beb6f92638624591c994e246238e0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 124}
+  - name: Dummy_24
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 148
+      width: 16
+      height: 16
+    spriteID: 8b274b95ecde31e48881e8f07e7700ab
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 148}
+  - name: Dummy_25
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 172
+      width: 16
+      height: 16
+    spriteID: b1d267f7b93e5a742963318be6a1dc47
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 172}
+  - name: Dummy_26
+    originalName: 
+    pivot: {x: 0.5, y: -1.6666667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 38
+      width: 16
+      height: 3
+    spriteID: 7036863e94234db429fb228a13b27ef8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 25}
+  - name: Dummy_27
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 196
+      width: 16
+      height: 16
+    spriteID: 0ace453f51bdada4192cf8103ab496b1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 196}
+  - name: Dummy_28
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 220
+      width: 16
+      height: 16
+    spriteID: 22b19d8c2667eb242a557cc4b9d509fe
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 220}
+  - name: Dummy_29
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 4
+      width: 16
+      height: 16
+    spriteID: 7eec396ba0cb07848aa0529f78b130cb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 4}
+  - name: Dummy_30
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 28
+      width: 16
+      height: 16
+    spriteID: a027b6711d702cb43af8c8c27069f60c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 28}
+  - name: Dummy_31
+    originalName: 
+    pivot: {x: 0.5, y: 0.44444445}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 102
+      width: 6
+      height: 9
+    spriteID: 25f14136cec13fc4885d7de4082dfe55
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 95, y: 98}
+  - name: Dummy_32
+    originalName: 
+    pivot: {x: 0.44444445, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 119
+      width: 9
+      height: 6
+    spriteID: e89f4233c79ca3646a616cbbd06cd8b2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 96, y: 114}
+  - name: Dummy_33
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 52
+      width: 16
+      height: 16
+    spriteID: e44eb6e3e97a5ec4e93fca80ed3a20ca
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 52}
+  - name: Dummy_34
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 76
+      width: 16
+      height: 16
+    spriteID: 0ae2ab823a2115545b298de8dccd9e81
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 76}
+  - name: Dummy_35
+    originalName: 
+    pivot: {x: 0.45454547, y: 0.33333334}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 166
+      width: 11
+      height: 12
+    spriteID: 2aba2f8b77bc28a40be04c6fd37baa90
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 73, y: 162}
+  - name: Dummy_36
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 100
+      width: 16
+      height: 16
+    spriteID: dcc55b8f05428d64791237d44bb41135
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 100}
+  - name: Dummy_37
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 124
+      width: 16
+      height: 16
+    spriteID: 1cfa68acd7909444aaf3aa7b17ac706d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 124}
+  - name: Dummy_38
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 148
+      width: 16
+      height: 16
+    spriteID: cdeb81703f912e048b9014735cdb4922
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 148}
+  - name: Dummy_39
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 172
+      width: 16
+      height: 16
+    spriteID: 214d77a38abadf64f8aec5e316036c1a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 172}
+  - name: Dummy_40
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 196
+      width: 16
+      height: 16
+    spriteID: bf32a87b0c412c8418482882c9ac3cfe
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 196}
+  - name: Dummy_41
+    originalName: 
+    pivot: {x: 0.5, y: -1.6666667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 49
+      width: 16
+      height: 3
+    spriteID: 54852760bdcc5f74099683273cc21580
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 36}
+  - name: Dummy_42
+    originalName: 
+    pivot: {x: 0.5, y: -1.6666667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 60
+      width: 16
+      height: 3
+    spriteID: a241bfd3bf26f2e48a9813ef20eb2370
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 47}
+  - name: Dummy_43
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 244
+      width: 16
+      height: 8
+    spriteID: 9f43a20840434954b9833224e50985d1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 236}
+  - name: Dummy_44
+    originalName: 
+    pivot: {x: 0.5, y: 0.4666667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 52
+      width: 16
+      height: 15
+    spriteID: 7d5c1a7e4fe34c04d92874420b3b2d2b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 51}
+  - name: Dummy_45
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: 220
+      width: 16
+      height: 16
+    spriteID: 22ce603a658417947ac15847f6be7c48
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 28, y: 220}
+  - name: Dummy_46
+    originalName: 
+    pivot: {x: -0.33333334, y: 0.8}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 66
+      width: 6
+      height: 10
+    spriteID: 3dd3a067cb9ac3641927f0c12e638961
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 90, y: 66}
+  - name: Dummy_47
+    originalName: 
+    pivot: {x: 1.3333334, y: 0.8}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 84
+      width: 6
+      height: 10
+    spriteID: 885da53b34f30ba40b7dcaddaaf30b00
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 84}
+  - name: Dummy_48
+    originalName: 
+    pivot: {x: 8, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 110
+      y: 157
+      width: 1
+      height: 6
+    spriteID: c96f3d5b26ef1984e841488dc36f69ee
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 110, y: 152}
+  - name: Dummy_49
+    originalName: 
+    pivot: {x: -7, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 110
+      y: 181
+      width: 1
+      height: 6
+    spriteID: 49025d3dfac23c64d83dc1a318cc04b6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 95, y: 176}
+  - name: Dummy_50
+    originalName: 
+    pivot: {x: -7, y: 0.4615385}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 239
+      width: 1
+      height: 13
+    spriteID: ea22810ca94841743a729b9b972e6d76
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 104, y: 237}
+  - name: Dummy_51
+    originalName: 
+    pivot: {x: 8, y: 0.53846157}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 110
+      y: 133
+      width: 1
+      height: 13
+    spriteID: dbd0f471fff91e248add2ae35b9015e4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 110, y: 132}
+  - name: Dummy_52
+    originalName: 
+    pivot: {x: 0.5, y: 2}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 246
+      width: 16
+      height: 4
+    spriteID: e8033e93f76071343af090b1ad7d9d07
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 246}
+  - name: Dummy_53
+    originalName: 
+    pivot: {x: 0.5, y: 2}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 119
+      y: 4
+      width: 16
+      height: 4
+    spriteID: 573c23593b432224688251a0704a409c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 119, y: 4}
+  - name: Dummy_54
+    originalName: 
+    pivot: {x: 0.8, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 24
+      width: 10
+      height: 13
+    spriteID: cf1db377cf2abd747993ae18cfc8291e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 100, y: 21}
+  - name: Dummy_55
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 45
+      width: 10
+      height: 13
+    spriteID: 41e5f1e761342674581aeff130644f90
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 97, y: 42}
+  - name: Dummy_56
+    originalName: 
+    pivot: {x: 0.72727275, y: 0.33333334}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 186
+      width: 11
+      height: 12
+    spriteID: 66a41a3cb5083484d946a5d680068673
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 182}
+  - name: Dummy_57
+    originalName: 
+    pivot: {x: 0.27272728, y: 0.33333334}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 206
+      width: 11
+      height: 12
+    spriteID: 35b5e9db88555eb47863c3497320f58c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 71, y: 202}
+  - name: Dummy_58
+    originalName: 
+    pivot: {x: 0.72727275, y: 0.4166667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 226
+      width: 11
+      height: 12
+    spriteID: aebcda5c1662a37438ff35851a2b21ed
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 223}
+  - name: Dummy_59
+    originalName: 
+    pivot: {x: 0.27272728, y: 0.4166667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 4
+      width: 11
+      height: 12
+    spriteID: 76a41c12acb89594fa882b117bd55c80
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 95, y: 1}
+  - name: Dummy_60
+    originalName: 
+    pivot: {x: 0.45454547, y: 0.5555556}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 243
+      width: 11
+      height: 9
+    spriteID: 6262ae77df8e7874a8edd281108e6d37
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 49, y: 240}
+  - name: Dummy_61
+    originalName: 
+    pivot: {x: 0.5, y: 0.4166667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 46
+      width: 16
+      height: 12
+    spriteID: 77ff4d47139547047bcecc978f425252
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 43}
+  - name: Dummy_62
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 75
+      width: 16
+      height: 13
+    spriteID: 5c7e33e137478694aa92426c3e3bb925
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 72}
+  - name: Dummy_63
+    originalName: 
+    pivot: {x: 0.53333336, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 25
+      width: 15
+      height: 13
+    spriteID: 5f8a80457ddbb89478dd2643bc4a45a4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 22}
+  - name: Dummy_64
+    originalName: 
+    pivot: {x: 0.5, y: 0.45454547}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 86
+      width: 16
+      height: 11
+    spriteID: 73340181e57c3f04a9f2f7fc243f5103
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 83}
+  - name: Dummy_65
+    originalName: 
+    pivot: {x: 0.27272728, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 145
+      width: 11
+      height: 13
+    spriteID: 88379ec35686eb3499b2db4e8c9974fa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 71, y: 142}
+  - name: Dummy_66
+    originalName: 
+    pivot: {x: 0.5, y: 0.4166667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 105
+      width: 12
+      height: 12
+    spriteID: 8a3730ed13fb776439d0f91301a95959
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 74, y: 102}
+  - name: Dummy_67
+    originalName: 
+    pivot: {x: 0.5, y: 0.4166667}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 125
+      width: 12
+      height: 12
+    spriteID: cbc5b5d6fbd68eb4a951495a0af1ff74
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 74, y: 122}
+  - name: Dummy_68
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 96
+      width: 16
+      height: 13
+    spriteID: 1e42cfa5db1587d46a581a6b35017af8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 93}
+  - name: Dummy_69
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 4
+      width: 16
+      height: 16
+    spriteID: 8259159c9023a6944974df2adc3038a5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 4}
+  - name: Dummy_70
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 117
+      width: 16
+      height: 13
+    spriteID: ee2ed5e379878af498aa5404801121dc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 114}
+  - name: Dummy_71
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 138
+      width: 16
+      height: 13
+    spriteID: 1d064b5cd203b814f99fcf0a593e4da3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 135}
+  - name: Dummy_72
+    originalName: 
+    pivot: {x: 0.5, y: 0.33333334}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 66
+      width: 16
+      height: 12
+    spriteID: 3572b55fef5008843adb108bb2b9d7f9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 62}
+  - name: Dummy_73
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 28
+      width: 16
+      height: 16
+    spriteID: f687d9533a8534b48ab2eff9b5c9cc5a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 28}
+  - name: Dummy_74
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 159
+      width: 16
+      height: 13
+    spriteID: 03c4b76f02a4dbb4482db9da63c30aae
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 156}
+  - name: Dummy_75
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 180
+      width: 16
+      height: 13
+    spriteID: 1a1718a5f5f246441befe60446b22b82
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 177}
+  - name: Dummy_76
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 201
+      width: 16
+      height: 13
+    spriteID: 58c301565be7ded409a9489f38ca5e19
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 198}
+  - name: Dummy_77
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 52
+      y: 222
+      width: 16
+      height: 13
+    spriteID: ccd14cb875cb8cd4badf9933561445c6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 52, y: 219}
+  - name: Dummy_78
+    originalName: 
+    pivot: {x: 0.5, y: 0.3846154}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 4
+      width: 16
+      height: 13
+    spriteID: f9d3ec2298027334db08a55afb90f964
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 1}
+  asepriteLayers:
+  - layerIndex: 0
+    uuid:
+      value0: 4287466680
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Layer 1
+    layerFlags: 3
+    layerType: 2
+    blendMode: 0
+    cells: []
+    linkedCells: []
+    tileCells:
+    - layerIndex: 0
+      frameIndex: 0
+      cellRect:
+        x: 16
+        y: 0
+        width: 15
+        height: 14
+      tileIndices: 0000000000000000000000000000000000000000000000000000000000000000240000002200000021000000000000000000000000000000000000001c0000000b000000010000000c000000020000000d0000000e000000030000001700000018000000190000000000000000000000000000000000000000000000080000000400000009000000070000000400000004000000060000001a0000001a0000001a00000000000000000000000000000000000000020000000300000000000000110000001100000000000000000000000000000000000000230000003c0000001f00000020000000000000000000000012000000130000000000000014000000140000000000000000000000000000000000000038000000390000003d0000003e000000000000000000000015000000160000000f0000001000000008000000090000000000000000000000000000003a0000003b0000003f0000004000000000000000000000000000000000000000000000000000000000000000000000000000000036000000410000000000000049000000000000004e0000000000000000000000000000000900000008000000100000000f000000000000000000000037000000420000004d0000004a000000000000004b0000004c000000000000000000000000000000000000000000000034000000000000000000000000000000430000004400000045000000000000004600000047000000000000001d0000001b0000001e00000031000000300000002e0000002f00000000000000000000000000000048000000000000000000000000000000000000002d00000000000000000000003200000033000000000000000000000000000000000000000000000000000000000000002b00000000000000000000000000000000000000000000000000000035000000000000000000000000000000000000000000000000000000000000002c0000000000000025000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000260000002700000028000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000290000002a0000002a000000
+    tileSetIndex: 0
+    parentIndex: -1
+  tileSets:
+  - id: 0
+    name: Dummy
+    tileSize:
+      x: 16
+      y: 16
+    tiles:
+    - tileId: 1
+      size:
+        x: 16
+        y: 16
+      name: Dummy_1
+      spriteId: 46c29f36d57dd014392ed78279b69e50
+    - tileId: 2
+      size:
+        x: 16
+        y: 16
+      name: Dummy_2
+      spriteId: a8333fe5dba13f243ac5b9499aad7dd6
+    - tileId: 3
+      size:
+        x: 16
+        y: 16
+      name: Dummy_3
+      spriteId: 229d660a9fd6ce742b8773c4a089b3d7
+    - tileId: 4
+      size:
+        x: 16
+        y: 16
+      name: Dummy_4
+      spriteId: 681fcf7eb0373424da43132bf81cb894
+    - tileId: 5
+      size:
+        x: 16
+        y: 16
+      name: Dummy_5
+      spriteId: 2cf5f25f1559d564582b0ffcb3238dc2
+    - tileId: 6
+      size:
+        x: 16
+        y: 16
+      name: Dummy_6
+      spriteId: 1da0e6cbafbd77049ae57ecc239fd4c1
+    - tileId: 7
+      size:
+        x: 16
+        y: 16
+      name: Dummy_7
+      spriteId: a336f5dfc5b12624c8a7f578add2ba9f
+    - tileId: 8
+      size:
+        x: 16
+        y: 16
+      name: Dummy_8
+      spriteId: 93dc722208d0a4b42aa1578d17a6ab34
+    - tileId: 9
+      size:
+        x: 16
+        y: 16
+      name: Dummy_9
+      spriteId: d64cae75eb098524e938bf954312369c
+    - tileId: 10
+      size:
+        x: 16
+        y: 16
+      name: Dummy_10
+      spriteId: 5586b2307315b1c47bd1098fe1d58073
+    - tileId: 11
+      size:
+        x: 16
+        y: 16
+      name: Dummy_11
+      spriteId: 468b19dc4c67ad941bf6e8fd4144c070
+    - tileId: 12
+      size:
+        x: 16
+        y: 16
+      name: Dummy_12
+      spriteId: fd082f8baf5eabe458096bc69603a8bd
+    - tileId: 13
+      size:
+        x: 16
+        y: 16
+      name: Dummy_13
+      spriteId: 65ee6a4b25cc8b14eadaaabdfe8a7220
+    - tileId: 14
+      size:
+        x: 16
+        y: 16
+      name: Dummy_14
+      spriteId: 98975e4a621ebad4686cdc48b6722816
+    - tileId: 15
+      size:
+        x: 16
+        y: 16
+      name: Dummy_15
+      spriteId: 125f6c1cb5d3e0f41bdf4b278577a518
+    - tileId: 16
+      size:
+        x: 16
+        y: 16
+      name: Dummy_16
+      spriteId: 09d52f6063e6f86468d5847401856374
+    - tileId: 17
+      size:
+        x: 16
+        y: 16
+      name: Dummy_17
+      spriteId: 8fe89fc37cd83db42b9b58ebaab14875
+    - tileId: 18
+      size:
+        x: 16
+        y: 16
+      name: Dummy_18
+      spriteId: 24c4b4c8d6c1e23468bcb97345009ff5
+    - tileId: 19
+      size:
+        x: 16
+        y: 16
+      name: Dummy_19
+      spriteId: 3abc384df49964a44bef6a142f5db410
+    - tileId: 20
+      size:
+        x: 16
+        y: 16
+      name: Dummy_20
+      spriteId: 03b69074f13a8f64ab667f2b8658b809
+    - tileId: 21
+      size:
+        x: 16
+        y: 16
+      name: Dummy_21
+      spriteId: 2fb93f026b1738c46ade8ab88745c0d7
+    - tileId: 22
+      size:
+        x: 16
+        y: 16
+      name: Dummy_22
+      spriteId: 4f134a1dce6762b458173050890e611c
+    - tileId: 23
+      size:
+        x: 16
+        y: 16
+      name: Dummy_23
+      spriteId: 955beb6f92638624591c994e246238e0
+    - tileId: 24
+      size:
+        x: 16
+        y: 16
+      name: Dummy_24
+      spriteId: 8b274b95ecde31e48881e8f07e7700ab
+    - tileId: 25
+      size:
+        x: 16
+        y: 16
+      name: Dummy_25
+      spriteId: b1d267f7b93e5a742963318be6a1dc47
+    - tileId: 26
+      size:
+        x: 16
+        y: 16
+      name: Dummy_26
+      spriteId: 7036863e94234db429fb228a13b27ef8
+    - tileId: 27
+      size:
+        x: 16
+        y: 16
+      name: Dummy_27
+      spriteId: 0ace453f51bdada4192cf8103ab496b1
+    - tileId: 28
+      size:
+        x: 16
+        y: 16
+      name: Dummy_28
+      spriteId: 22b19d8c2667eb242a557cc4b9d509fe
+    - tileId: 29
+      size:
+        x: 16
+        y: 16
+      name: Dummy_29
+      spriteId: 7eec396ba0cb07848aa0529f78b130cb
+    - tileId: 30
+      size:
+        x: 16
+        y: 16
+      name: Dummy_30
+      spriteId: a027b6711d702cb43af8c8c27069f60c
+    - tileId: 31
+      size:
+        x: 16
+        y: 16
+      name: Dummy_31
+      spriteId: 25f14136cec13fc4885d7de4082dfe55
+    - tileId: 32
+      size:
+        x: 16
+        y: 16
+      name: Dummy_32
+      spriteId: e89f4233c79ca3646a616cbbd06cd8b2
+    - tileId: 33
+      size:
+        x: 16
+        y: 16
+      name: Dummy_33
+      spriteId: e44eb6e3e97a5ec4e93fca80ed3a20ca
+    - tileId: 34
+      size:
+        x: 16
+        y: 16
+      name: Dummy_34
+      spriteId: 0ae2ab823a2115545b298de8dccd9e81
+    - tileId: 35
+      size:
+        x: 16
+        y: 16
+      name: Dummy_35
+      spriteId: 2aba2f8b77bc28a40be04c6fd37baa90
+    - tileId: 36
+      size:
+        x: 16
+        y: 16
+      name: Dummy_36
+      spriteId: dcc55b8f05428d64791237d44bb41135
+    - tileId: 37
+      size:
+        x: 16
+        y: 16
+      name: Dummy_37
+      spriteId: 1cfa68acd7909444aaf3aa7b17ac706d
+    - tileId: 38
+      size:
+        x: 16
+        y: 16
+      name: Dummy_38
+      spriteId: cdeb81703f912e048b9014735cdb4922
+    - tileId: 39
+      size:
+        x: 16
+        y: 16
+      name: Dummy_39
+      spriteId: 214d77a38abadf64f8aec5e316036c1a
+    - tileId: 40
+      size:
+        x: 16
+        y: 16
+      name: Dummy_40
+      spriteId: bf32a87b0c412c8418482882c9ac3cfe
+    - tileId: 41
+      size:
+        x: 16
+        y: 16
+      name: Dummy_41
+      spriteId: 54852760bdcc5f74099683273cc21580
+    - tileId: 42
+      size:
+        x: 16
+        y: 16
+      name: Dummy_42
+      spriteId: a241bfd3bf26f2e48a9813ef20eb2370
+    - tileId: 43
+      size:
+        x: 16
+        y: 16
+      name: Dummy_43
+      spriteId: 9f43a20840434954b9833224e50985d1
+    - tileId: 44
+      size:
+        x: 16
+        y: 16
+      name: Dummy_44
+      spriteId: 7d5c1a7e4fe34c04d92874420b3b2d2b
+    - tileId: 45
+      size:
+        x: 16
+        y: 16
+      name: Dummy_45
+      spriteId: 22ce603a658417947ac15847f6be7c48
+    - tileId: 46
+      size:
+        x: 16
+        y: 16
+      name: Dummy_46
+      spriteId: 3dd3a067cb9ac3641927f0c12e638961
+    - tileId: 47
+      size:
+        x: 16
+        y: 16
+      name: Dummy_47
+      spriteId: 885da53b34f30ba40b7dcaddaaf30b00
+    - tileId: 48
+      size:
+        x: 16
+        y: 16
+      name: Dummy_48
+      spriteId: c96f3d5b26ef1984e841488dc36f69ee
+    - tileId: 49
+      size:
+        x: 16
+        y: 16
+      name: Dummy_49
+      spriteId: 49025d3dfac23c64d83dc1a318cc04b6
+    - tileId: 50
+      size:
+        x: 16
+        y: 16
+      name: Dummy_50
+      spriteId: ea22810ca94841743a729b9b972e6d76
+    - tileId: 51
+      size:
+        x: 16
+        y: 16
+      name: Dummy_51
+      spriteId: dbd0f471fff91e248add2ae35b9015e4
+    - tileId: 52
+      size:
+        x: 16
+        y: 16
+      name: Dummy_52
+      spriteId: e8033e93f76071343af090b1ad7d9d07
+    - tileId: 53
+      size:
+        x: 16
+        y: 16
+      name: Dummy_53
+      spriteId: 573c23593b432224688251a0704a409c
+    - tileId: 54
+      size:
+        x: 16
+        y: 16
+      name: Dummy_54
+      spriteId: cf1db377cf2abd747993ae18cfc8291e
+    - tileId: 55
+      size:
+        x: 16
+        y: 16
+      name: Dummy_55
+      spriteId: 41e5f1e761342674581aeff130644f90
+    - tileId: 56
+      size:
+        x: 16
+        y: 16
+      name: Dummy_56
+      spriteId: 66a41a3cb5083484d946a5d680068673
+    - tileId: 57
+      size:
+        x: 16
+        y: 16
+      name: Dummy_57
+      spriteId: 35b5e9db88555eb47863c3497320f58c
+    - tileId: 58
+      size:
+        x: 16
+        y: 16
+      name: Dummy_58
+      spriteId: aebcda5c1662a37438ff35851a2b21ed
+    - tileId: 59
+      size:
+        x: 16
+        y: 16
+      name: Dummy_59
+      spriteId: 76a41c12acb89594fa882b117bd55c80
+    - tileId: 60
+      size:
+        x: 16
+        y: 16
+      name: Dummy_60
+      spriteId: 6262ae77df8e7874a8edd281108e6d37
+    - tileId: 61
+      size:
+        x: 16
+        y: 16
+      name: Dummy_61
+      spriteId: 77ff4d47139547047bcecc978f425252
+    - tileId: 62
+      size:
+        x: 16
+        y: 16
+      name: Dummy_62
+      spriteId: 5c7e33e137478694aa92426c3e3bb925
+    - tileId: 63
+      size:
+        x: 16
+        y: 16
+      name: Dummy_63
+      spriteId: 5f8a80457ddbb89478dd2643bc4a45a4
+    - tileId: 64
+      size:
+        x: 16
+        y: 16
+      name: Dummy_64
+      spriteId: 73340181e57c3f04a9f2f7fc243f5103
+    - tileId: 65
+      size:
+        x: 16
+        y: 16
+      name: Dummy_65
+      spriteId: 88379ec35686eb3499b2db4e8c9974fa
+    - tileId: 66
+      size:
+        x: 16
+        y: 16
+      name: Dummy_66
+      spriteId: 8a3730ed13fb776439d0f91301a95959
+    - tileId: 67
+      size:
+        x: 16
+        y: 16
+      name: Dummy_67
+      spriteId: cbc5b5d6fbd68eb4a951495a0af1ff74
+    - tileId: 68
+      size:
+        x: 16
+        y: 16
+      name: Dummy_68
+      spriteId: 1e42cfa5db1587d46a581a6b35017af8
+    - tileId: 69
+      size:
+        x: 16
+        y: 16
+      name: Dummy_69
+      spriteId: 8259159c9023a6944974df2adc3038a5
+    - tileId: 70
+      size:
+        x: 16
+        y: 16
+      name: Dummy_70
+      spriteId: ee2ed5e379878af498aa5404801121dc
+    - tileId: 71
+      size:
+        x: 16
+        y: 16
+      name: Dummy_71
+      spriteId: 1d064b5cd203b814f99fcf0a593e4da3
+    - tileId: 72
+      size:
+        x: 16
+        y: 16
+      name: Dummy_72
+      spriteId: 3572b55fef5008843adb108bb2b9d7f9
+    - tileId: 73
+      size:
+        x: 16
+        y: 16
+      name: Dummy_73
+      spriteId: f687d9533a8534b48ab2eff9b5c9cc5a
+    - tileId: 74
+      size:
+        x: 16
+        y: 16
+      name: Dummy_74
+      spriteId: 03c4b76f02a4dbb4482db9da63c30aae
+    - tileId: 75
+      size:
+        x: 16
+        y: 16
+      name: Dummy_75
+      spriteId: 1a1718a5f5f246441befe60446b22b82
+    - tileId: 76
+      size:
+        x: 16
+        y: 16
+      name: Dummy_76
+      spriteId: 58c301565be7ded409a9489f38ca5e19
+    - tileId: 77
+      size:
+        x: 16
+        y: 16
+      name: Dummy_77
+      spriteId: ccd14cb875cb8cd4badf9933561445c6
+    - tileId: 78
+      size:
+        x: 16
+        y: 16
+      name: Dummy_78
+      spriteId: f9d3ec2298027334db08a55afb90f964
+    guid: 1150820078
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: WebGL
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  generatePhysicsShape: 0
+  secondarySpriteTextures: []
+  spritePackingTag: 
+  canvasSize: {x: 256, y: 256}
+  previousTextureSize: {x: 256, y: 256}

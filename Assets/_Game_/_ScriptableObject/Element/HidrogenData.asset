@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc49f59713891db4790114ae27e4c395, type: 3}
   m_Name: HidrogenData
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  elementId: 2
   elementName: Hidrogen
   symbol: H
   valenceElectrons: 1
-  icon: {fileID: -56389684126255199, guid: 27d034a2f94652d438c6411378e64e4b, type: 3}
+  icon: {fileID: -56389684126255199, guid: f33551c313d5c0f468068fbca61e7dda, type: 3}

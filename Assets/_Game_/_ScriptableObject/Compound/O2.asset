@@ -18,7 +18,7 @@ MonoBehaviour:
   elements:
   - {fileID: 11400000, guid: 91684a1cdc1d03142968154f63d09289, type: 2}
   - {fileID: 11400000, guid: 91684a1cdc1d03142968154f63d09289, type: 2}
-  icon: {fileID: -7338299114928310112, guid: ccb3f1b2159d6534ba431681d5cc44d7, type: 3}
+  icon: {fileID: 1779859030670209206, guid: 69067c15b202c734bbc8d93872167e59, type: 3}
   centralElements:
   - {fileID: 11400000, guid: 91684a1cdc1d03142968154f63d09289, type: 2}
   peripheralElements:

@@ -8709,7 +8709,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a03463169b47f3041aae1f5c6cb31875, type: 2}
   hintPanel: {fileID: 1837631800}
   hintButton: {fileID: 1837631799}
+  combineButton: {fileID: 0}
   hintText: {fileID: 1837631798}
+  feedbackText: {fileID: 0}
   penaltyCooldown: 3
 --- !u!1 &1334571637
 GameObject:
@@ -9810,6 +9812,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2942743966853752834, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+    - {fileID: 8348332060460126369, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1993587339821131620, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
       insertIndex: -1
@@ -28733,6 +28736,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0edb3c42581dda439a66b912aeb3d55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerManager
+  floatingTextPrefab: {fileID: 0}
+  floatingTextSpawnPoint: {fileID: 0}
 --- !u!224 &2135325181 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1993587339821131620, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
