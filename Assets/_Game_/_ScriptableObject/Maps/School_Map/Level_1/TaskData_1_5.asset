@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CraftingTaskData
   type: 3
   showTaskOnHUD: 1
-  hudDescription: Buat senyawa H2
+  hudDescription: ' Pergi ke laboratorium dan hubungkan kedua unsur'
   onSuccessDialogue: {fileID: 11400000, guid: 7c208bf06b0a3754ea5ec604ba6bff72, type: 2}
   completesLevel: 0
   targetCompound: {fileID: 11400000, guid: d147e0a2dbd947d45ac38e13077487a8, type: 2}

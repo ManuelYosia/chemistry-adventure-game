@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Cari unsur H yang hilang!
+  hudDescription: Cari unsur H di perpustakaan
   onSuccessDialogue: {fileID: 11400000, guid: 714b846dc97932a4495d3670c45edd2c, type: 2}
   completesLevel: 0
-  targetInteractableID: Element_2
+  targetInteractableID: Element_H_2
   explorationHint: 

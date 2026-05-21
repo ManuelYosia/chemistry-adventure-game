@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Dialogue_3_2
   m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Oh di situ rupanya! Sekarang kita punya H, H, dan O. Lengkap!
-  - characterName: System
-    characterSprite: {fileID: 0}
-    dialogueText: ' Bawa unsur ke Combiner dan buat senyawa H2O!'
+  - characterName: Kai
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Nah, ini dia unsur Oksigen!
+  - characterName: Kai
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Sekarang udah ada H, H, dan O. Tinggal dibawa ke Combiner!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 671d85bf3f61e12409dd5af3e89b71a2, type: 2}
   waitingDialogue: {fileID: 0}

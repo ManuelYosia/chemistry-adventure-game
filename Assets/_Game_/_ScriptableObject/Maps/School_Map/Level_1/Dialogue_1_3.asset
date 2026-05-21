@@ -15,8 +15,10 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Oke, dua atom H udah siap. Sekarang hubungkan mereka. Ingat \u2014
-      mereka butuh berbagi elektron biar stabil. Itulah yang namanya ikatan kovalen!"
+    dialogueText: Hati-hati ya!
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Salah sedikit bisa bikin rusak alatnya.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 69b445e81c638b44ba380e36cf40e900, type: 2}
   waitingDialogue: {fileID: 11400000, guid: 95ad46f1185a9994d9bc744adaf91ac2, type: 2}

@@ -15,19 +15,14 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Eh, cepet juga kamu! Oke, sekarang kasusnya agak beda dikit.
+    dialogueText: Oke, sekarang kasusnya agak beda dikit.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Ada atom Hidrogen dan atom Klorin yang harusnya berikatan. Tapi
-      si Klorin ini kabur entah ke mana di dalam lab.
+    dialogueText: Ada atom Hidrogen dan atom Klorin yang harusnya berikatan, tapi
+      si Klorin ini sepertinya berada di aula.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Padahal mereka tuh cocok banget \u2014 dua unsur yang berbeda,
-      tapi bisa bikin ikatan yang stabil. Namanya HCl, asam klorida."
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Coba cariin si Klorin-nya ya, kayaknya nyasar di sekitar ruangan
-      ini!
+    dialogueText: Coba temukan unsur Klorin tersebut ya, kayaknya di sekitar aula.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: f1a7dd5906a60834889a047bb476da28, type: 2}
   waitingDialogue: {fileID: 0}

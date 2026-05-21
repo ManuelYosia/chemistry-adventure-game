@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Pergi ke Combiner sekarang!
+  hudDescription: Pergi ke laboratorium dan hubungkan kedua unsur
   onSuccessDialogue: {fileID: 11400000, guid: e36a51fcb8f7ade4f9bb3152b58ef783, type: 2}
   completesLevel: 0
   targetInteractableID: Combiner

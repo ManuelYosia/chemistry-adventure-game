@@ -15,8 +15,11 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: 'H2O berhasil! Air terbentuk! Molekul paling penting di dunia ini,
-      dan kamu yang bikin. '
+    dialogueText: H2O berhasil! Air terbentuk!
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Molekul paling penting di dunia ini, dan kamu yang bikin. O jadi
+      pusatnya, dan dua H menempel di kanan-kirinya.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 6adcfacaf7c23d64b9bf18b1b88aa8c3, type: 2}
   waitingDialogue: {fileID: 0}

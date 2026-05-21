@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SubmissionTaskData
   type: 0
   showTaskOnHUD: 1
-  hudDescription: Berikan senyawa HCl ke Profesor!
+  hudDescription: Berikan senyawa HCl kepada Profesor
   onSuccessDialogue: {fileID: 11400000, guid: 5121b52a102efa74db7dfd66c5b2e638, type: 2}
   completesLevel: 0
   targetCompound: {fileID: 11400000, guid: aadb8c0a68e3d3147ba8729ca1a11a61, type: 2}

@@ -63,6 +63,9 @@ TagManager:
   - name: Interactable
     uniqueID: 2723097459
     locked: 0
+  - name: Guide
+    uniqueID: 3988535887
+    locked: 0
   - name: Character
     uniqueID: 2380847013
     locked: 0

@@ -15,8 +15,11 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: HCl terbentuk! Ikatan kovalen tunggal antara H dan Cl. Simpel tapi
-      powerful.
+    dialogueText: HCl terbentuk! Ikatan kovalen tunggal antara H dan Cl.
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: 'Simpel tapi powerful. Cukup satu ikatan aja karena keduanya sudah
+      saling melengkapi. '
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: a417796a63a0272408bbcfed2288a0bd, type: 2}
   waitingDialogue: {fileID: 0}

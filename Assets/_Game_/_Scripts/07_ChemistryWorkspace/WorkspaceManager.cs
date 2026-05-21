@@ -109,7 +109,15 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
         if (workspaceUI != null) workspaceUI.SetActive(false);
 
         PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
-        if (player != null) player.SetFrozen(false);
+        if (player != null)
+        {
+            // Do not unfreeze if a dialogue is currently active (e.g., success dialogue just started)
+            bool isDialogueActive = DialogueManager.Instance != null && DialogueManager.Instance.dialoguePanel != null && DialogueManager.Instance.dialoguePanel.activeSelf;
+            if (!isDialogueActive)
+            {
+                player.SetFrozen(false);
+            }
+        }
 
         ReturnElementsToInventory();
     }
@@ -252,6 +260,43 @@ public class WorkspaceManager : MonoBehaviour, IDropHandler
     {
         if (bonds.Contains(bond)) bonds.Remove(bond);
         Destroy(bond.gameObject);
+        UpdateStabilityVisuals();
+    }
+
+    public void RemoveNode(CombinerNode node)
+    {
+        if (!nodes.Contains(node)) return;
+
+        // If we are currently drawing a bond starting from this node, cancel it
+        if (startNode == node)
+        {
+            CancelActiveBond();
+        }
+
+        // Find and remove all bonds connected to this node
+        List<BondConnector> bondsToRemove = new List<BondConnector>();
+        foreach (var bond in bonds)
+        {
+            if (bond.StartNode == node || bond.EndNode == node)
+            {
+                bondsToRemove.Add(bond);
+            }
+        }
+
+        foreach (var bond in bondsToRemove)
+        {
+            RemoveBond(bond);
+        }
+
+        // Return element to inventory
+        if (InventoryManager.Instance != null && node.elementData != null)
+        {
+            InventoryManager.Instance.AddItem(node.elementData);
+        }
+
+        nodes.Remove(node);
+        Destroy(node.gameObject);
+
         UpdateStabilityVisuals();
     }
 

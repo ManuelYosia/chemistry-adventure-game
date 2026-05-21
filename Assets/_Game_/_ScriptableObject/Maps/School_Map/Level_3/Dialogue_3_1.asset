@@ -15,20 +15,16 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Wah, pas banget kamu dateng ke sisi ini! Ada masalah lagi nih di
-      meja sebelah.
+    dialogueText: Nah, selanjutnya aku perlu bantuanmu untuk mencari unsur Oksigen
+      yang hilang.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Ada dua atom Hidrogen dan satu atom Oksigen yang harusnya bisa
-      jadi air. H\u2082O. Yep, air biasa yang kamu minum setiap hari."
+    dialogueText: Dua atom Hidrogen dan satu atom Oksigen yang harusnya bisa jadi
+      air. H2O. Yep, air biasa yang kamu minum setiap hari.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Tapi si Oksigen-nya entah nyasar ke mana. Padahal tanpa dia, dua
-      atom H itu nggak bisa kemana-mana.
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Tapi si Oksigen-nya entah nyasar ke mana. Padahal tanpa dia, dua
-      atom H itu nggak bisa kemana-mana.
+    dialogueText: Tolong cariin Oksigen-nya ya. Kayaknya dia hilang di sekitar kelas
+      dekat aula.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 8ecedec79b3794246919b4c229c5dc04, type: 2}
   waitingDialogue: {fileID: 0}

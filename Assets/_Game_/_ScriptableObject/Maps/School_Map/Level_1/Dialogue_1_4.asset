@@ -15,8 +15,10 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: H berhasil terbentuk! Lihat? Dua atom yang tadinya sendirian, sekarang
-      stabil bareng. Kayak teman yang saling support.
+    dialogueText: Senyawa H2 berhasil terbentuk!
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Mereka sekarang sudah menjadi senyawa yang lebih stabil.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: f3575841f8de67843b63756b6ea93a25, type: 2}
   waitingDialogue: {fileID: 0}

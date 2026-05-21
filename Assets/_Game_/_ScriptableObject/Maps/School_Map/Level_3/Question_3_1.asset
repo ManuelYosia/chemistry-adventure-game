@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d148da86866c84e91575d0efad8250, type: 3}
   m_Name: Question_3_1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
-  questionText: "Jenis ikatan yang terbentuk pada H\u2082O adalah?"
+  questionText: Jenis ikatan yang terbentuk pada H2O adalah?
   hintText: Dua atom hidrogen harus dihubungkan ke oksigen secara terpisah, bukan
     saling terhubung satu sama lain.
   options:
   - Ikatan kovalen rangkap dua
   - Ikatan kovalen tunggal
-  - Ikatan kovalen rankap 3
+  - Ikatan kovalen rankap tiga
   correctOptionIndex: 1

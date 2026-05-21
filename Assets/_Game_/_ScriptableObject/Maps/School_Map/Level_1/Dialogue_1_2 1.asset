@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Dialogue_1_2 1
   m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Nah itu dia! Gampang kan? Sekarang bawa ke Combiner!
+  - characterName: Kai
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Oke, dua atom H udah siap.
+  - characterName: Kai
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Sekarang waktunya pergi ke combiner yang berada di laboratorium
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 70677148bccd38a48a042c7de6f66412, type: 2}
   waitingDialogue: {fileID: 0}

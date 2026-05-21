@@ -15,10 +15,8 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Terimakasih!
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Sekarang jawab pertanyaan saya.
+    dialogueText: Sekarang aku mau tanya beberapa hal untuk mengetahui informasi
+      tentang senyawa ini.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 0c45fcebbca958345befec814c2f529b, type: 2}
   waitingDialogue: {fileID: 0}

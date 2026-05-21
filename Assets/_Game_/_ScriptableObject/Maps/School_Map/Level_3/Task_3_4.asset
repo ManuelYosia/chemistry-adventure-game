@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CraftingTaskData
   type: 3
   showTaskOnHUD: 1
-  hudDescription: Buat senyawa H2O
+  hudDescription: Pergi ke Combiner dan hubungkan H, H, dan O
   onSuccessDialogue: {fileID: 11400000, guid: 3f09a5dcb54f15b489570928027953f3, type: 2}
   completesLevel: 0
   targetCompound: {fileID: 11400000, guid: 19a6e20fb11987746a0a714a4196dec5, type: 2}

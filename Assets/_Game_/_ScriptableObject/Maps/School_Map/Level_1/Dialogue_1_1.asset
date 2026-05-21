@@ -15,20 +15,20 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Oh, kamu akhirnya datang! Aku udah nungguin dari tadi nih.
+    dialogueText: Oh, kamu akhirnya datang Aku udah nungguin dari tadi nih.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Jadi gini \u2014 aku lagi ngerjain eksperimen di lab, terus tiba-tiba
-      ada yang aneh. Ada dua atom Hidrogen yang harusnya udah berikatan, tapi malah
-      pisah sendiri. Mereka jadi nggak stabil"
+    dialogueText: Jadi gini ada dua atom Hidrogen yang harusnya udah berikatan, tapi
+      malah pisah sendiri. Mereka jadi nggak stabil.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Tugasmu simpel kok \u2014 temuin atom Hidrogen yang ilang itu
-      di ruangan ini, terus bawa ke Combiner. Kita hubungin mereka biar stabil lagi."
+    dialogueText: Tugasmu simpel kok temuin atom Hidrogen yang hilang itu.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Oh ya, nanti di Combiner kamu bakal dikasih beberapa pertanyaan
-      juga. Santai aja, nggak ada yang susah kok... mungkin.
+    dialogueText: Unsur H pertama berada di kantin dan H kedua berada di perpustakaan.
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Buruan ya!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: be7af217ec25e6c4994214464e6ed2e7, type: 2}
   waitingDialogue: {fileID: 11400000, guid: eff1c7ee8c2791944b188e58589facec, type: 2}

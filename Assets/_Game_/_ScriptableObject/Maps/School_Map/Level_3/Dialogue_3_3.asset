@@ -15,8 +15,7 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Nah sekarang kamu punya tiga unsur. Hubungkan masing-masing H ke
-      O dengan ikatan kovalen tunggal. O jadi pusatnya ya!
+    dialogueText: Hati-hati alat ini sangat mudah rusak
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 79c722bdf44a6f04db83f8932177b963, type: 2}
   waitingDialogue: {fileID: 0}

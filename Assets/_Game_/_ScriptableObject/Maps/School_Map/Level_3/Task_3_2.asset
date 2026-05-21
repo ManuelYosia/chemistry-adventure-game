@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Cari unsur O!
+  hudDescription: Cari unsur O di kelas
   onSuccessDialogue: {fileID: 11400000, guid: bb77c9be273af5842b8ce0f27061714b, type: 2}
   completesLevel: 0
   targetInteractableID: Element_O

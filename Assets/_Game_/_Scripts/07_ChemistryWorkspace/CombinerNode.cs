@@ -27,6 +27,10 @@ public class CombinerNode : MonoBehaviour, IPointerDownHandler
         {
             WorkspaceManager.Instance.OnNodeLeftClick(this);
         }
+        else if (eventData.button == PointerEventData.InputButton.Middle)
+        {
+            WorkspaceManager.Instance.RemoveNode(this);
+        }
     }
 
     public void SetStabilityHighlight(bool isStable)

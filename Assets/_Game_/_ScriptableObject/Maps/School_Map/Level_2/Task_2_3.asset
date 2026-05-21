@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Pergi ke combiner dan bentuk senyawa HCL!
+  hudDescription: Kembali ke laboratorium dan hubungkan H dengan Cl
   onSuccessDialogue: {fileID: 11400000, guid: 13e22ed77563ace41a9124db97583c83, type: 2}
   completesLevel: 0
   targetInteractableID: Combiner
