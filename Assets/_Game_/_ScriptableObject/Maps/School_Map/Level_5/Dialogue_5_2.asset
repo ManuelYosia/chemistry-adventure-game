@@ -15,7 +15,14 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Bagus! Sekarang ke pertanyaan selanjutnya.
+    dialogueText: Jawabanmu benar!
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Atom-atom berikatan karena mereka ingin mencapai konfigurasi elektron
+      yang stabil seperti gas mulia.
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Mari kita lanjutkan ke pertanyaan selanjutnya.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 2fa50b035b91ab3438c4785a73d0c4d5, type: 2}
   waitingDialogue: {fileID: 0}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Pergi ke combiner segera!
+  hudDescription: Pergi ke Combiner dan hubungkan C dengan keempat H
   onSuccessDialogue: {fileID: 11400000, guid: 1fa8c6c6613887c478d765df555ec301, type: 2}
   completesLevel: 0
   targetInteractableID: Combiner

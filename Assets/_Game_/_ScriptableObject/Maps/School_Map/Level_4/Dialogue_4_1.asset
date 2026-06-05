@@ -15,15 +15,19 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Nah, sekarang ketemu sama bintangnya \u2014 Karbon!"
+    dialogueText: Nah, sekarang ketemu sama unsur Karbon!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Karbon itu unik banget. Dia bisa bikin 4 ikatan sekaligus. Makanya
-      dia jadi 'sang pengikat' di dunia kimia.
+    dialogueText: Karbon memiliki 4 elektron valensi. Sehingga membutuhkan 4 elektron
+      lagi untuk dapat stabil.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
     dialogueText: Tapi masalahnya, atom Karbon yang harusnya nempel ke keempat atom
-      H ini malah menghilang. Bisa tolong cari dia dimana sekarang?
+      H ini malah menghilang.
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Tolong temukan unsur C. Sepertinya unsur tersebut berada di ruang
+      kelas A.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 8caa86e8ee6d9844da673e6ffaddba3a, type: 2}
   waitingDialogue: {fileID: 0}

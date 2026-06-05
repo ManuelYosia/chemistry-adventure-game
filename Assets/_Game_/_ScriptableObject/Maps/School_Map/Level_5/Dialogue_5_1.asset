@@ -15,12 +15,12 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Selamat datang di ruang evaluasi \u2014 ruangan terakhir di Zona
-      Ikatan Dasar!"
+    dialogueText: Selamat datang di ruang evaluasi. Ruangan terakhir di Zona Ikatan
+      Dasar!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Selama kamu di lab ini, kita udah benerin H\u2082, HCl, H\u2082O,
-      sama CH\u2084. Semua punya satu kesamaan \u2014 ikatan kovalen."
+    dialogueText: Selama kamu di lab ini, kita udah benerin H2, HCl, H2O, sama CH4.
+      Semua punya satu kesamaan yaitu ikatan kovalen.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
     dialogueText: Sekarang aku butuh kamu buktiin bahwa kamu beneran ngerti konsepnya,

@@ -15,8 +15,11 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "CH4 \u2014 Metana! Berhasil terbentuk! Karbon bisa pegang 4 atom
-      H sekaligus dan tetap stabil."
+    dialogueText: Metana! Berhasil terbentuk!
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Karbon bisa terikat dengan 4 atom H sekaligus dan tetap stabil.
+      Itulah kehebatan si Karbon!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: aa61916b8a6a0544b82dbf6185c07d8c, type: 2}
   waitingDialogue: {fileID: 0}

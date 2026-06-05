@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CraftingTaskData
   type: 3
   showTaskOnHUD: 1
-  hudDescription: Buat senyawa CH4
+  hudDescription: Pergi ke Combiner dan hubungkan C dengan keempat H
   onSuccessDialogue: {fileID: 11400000, guid: a48894b1f6fb2f34a9262244c94a8eaf, type: 2}
   completesLevel: 0
   targetCompound: {fileID: 11400000, guid: 564d81242ff7c1942a24bdf29b97d199, type: 2}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Temukan atom C
+  hudDescription: Cari unsur C di ruang kelas A
   onSuccessDialogue: {fileID: 11400000, guid: ab56e7a7e90351b4ab28221e107fb545, type: 2}
   completesLevel: 0
   targetInteractableID: Element_C

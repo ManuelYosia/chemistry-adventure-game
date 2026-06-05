@@ -48,6 +48,10 @@ public class Account : MonoBehaviour
     {
         usernameObject.text = response.data.username;
         levelObject.text = "Level " + response.data.highest_unlocked_map + "-" + response.data.highest_unlocked_level;
+
+        PlayerPrefs.SetInt("HighestMapId", response.data.highest_unlocked_map);
+        PlayerPrefs.SetInt("HighestLevelId", response.data.highest_unlocked_level);
+        PlayerPrefs.Save();
     }
     public void Logout()
     {

@@ -18,20 +18,20 @@ MonoBehaviour:
     dialogueText: Oh, kamu udah sampai! Selamat datang di lab kota!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Tapi seperti yang kamu liat sendiri \u2014 lab ini lagi nggak
-      baik-baik aja. Setelah aku cek, masalahnya ada di ikatan kimia yang nggak stabil
-      di dalam sistem lab."
+    dialogueText: Tapi seperti yang kamu liat sendiri, lab ini lagi nggak baik-baik
+      aja. Setelah aku cek, masalahnya sama seperti di zona sebelumnya
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "\"Di sekolah tadi kamu udah kenal ikatan kovalen tunggal. Nah,
-      di sini levelnya naik \u2014 ikatan rangkap dua!"
+    dialogueText: Di sekolah tadi kamu udah kenal ikatan kovalen tunggal. Nah, di
+      sini levelnya naik jadi ikatan rangkap dua!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Kasus pertama \u2014 ada dua atom Oksigen yang butuh berikatan.
-      Tapi satu ikatan aja nggak cukup. Mereka butuh ikatan rangkap dua biar stabil!"
+    dialogueText: Kasus pertama ada dua atom Oksigen yang butuh berikatan. Tapi salah
+      satu unsur O nya terlepas. Sehingga ikatannya menjadi tidak stabil
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Cariin dulu atom O-nya ya, kayaknya nyasar di sekitar ruangan ini.
+    dialogueText: Tolong kamu pergi ke ruangan persiapan, sepertinya unsur O nya
+      terlempar hingga ke ruangan tersebut akibat gempa barusan.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 28cbd200861e9b44aa22383a919ed9ea, type: 2}
   waitingDialogue: {fileID: 0}

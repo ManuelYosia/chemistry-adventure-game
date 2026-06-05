@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Dialogue_4_2
   m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Oke, atom C nya udah ketemu nih.
-  - characterName: System
-    characterSprite: {fileID: 0}
-    dialogueText: Bawa unsur ke Combiner dan buat senyawa CH4!
+  - characterName: Player
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Akhirnya unsur karbonnya ketemu juga!
+  - characterName: Player
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Sekarang udah ada C dan keempat atom H-nya. Waktunya ke Combiner!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 20327840b1f1f184da4a9b74edce2f2a, type: 2}
   waitingDialogue: {fileID: 0}

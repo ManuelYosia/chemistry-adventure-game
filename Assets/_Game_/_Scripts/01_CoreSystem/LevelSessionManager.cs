@@ -70,7 +70,7 @@ public class LevelSessionManager : MonoBehaviour
         if (Main.ApiManager != null)
         {
             int score = ScoreManager.Instance != null ? ScoreManager.Instance.FinalScore : 0;
-            int stars = ScoreManager.Instance != null ? ScoreManager.Instance.Stars : 1;
+            int stars = ScoreManager.Instance != null ? ScoreManager.Instance.Stars : 0;
 
             // We'll use values from TaskManager's LevelData if available
 

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestionTaskData
   type: 1
   showTaskOnHUD: 1
-  hudDescription: Jawab pertanyaan professor
+  hudDescription: Berbicara dan menjawab pertanyaan dari Profesor
   onSuccessDialogue: {fileID: 0}
   completesLevel: 1
   question: {fileID: 11400000, guid: 11cbd739a0736e646af9fcee7709b5d1, type: 2}

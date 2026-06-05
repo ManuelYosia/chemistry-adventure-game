@@ -15,13 +15,10 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Kamu udah buktiin bahwa ikatan kovalen bukan cuma soal menghubungin
-      unsur \u2014 tapi soal ngerti kenapa mereka harus berikatan."
+    dialogueText: Kamu udah buktiin bahwa ikatan kovalen bukan cuma soal menghubungkan
+      unsur tapi soal ngerti kenapa mereka harus berikatan.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Aku bangga sama kamu. Tapi... perjalanan belum selesai.
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Di luar sana, ada Zona Ikatan Ganda yang jauh lebih kompleks. Siap
-      buat lanjut ke Kota?
+    dialogueText: Tapi... perjalanan belum selesai. Masih banyak unsur yang perlu
+      kita stabilkan.
   nextDialogue: {fileID: 0}

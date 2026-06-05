@@ -15,8 +15,7 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Karbon butuh 4 ikatan biar stabil. Hubungkan keempat atom H ke
-      atom C. Satu-satu ya, teliti!
+    dialogueText: Gunakan dengan hati-hati ya!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: a90638225abe9b341bea745830ac8cb9, type: 2}
   waitingDialogue: {fileID: 0}

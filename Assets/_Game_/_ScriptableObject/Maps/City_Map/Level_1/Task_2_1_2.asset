@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Cari unsur O!
+  hudDescription: Cari unsur O yang hilang di ruangan persiapan
   onSuccessDialogue: {fileID: 11400000, guid: 221b0b824b3fa9347aaf658a3001f6a0, type: 2}
   completesLevel: 0
   targetInteractableID: Element_O
