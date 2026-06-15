@@ -18,17 +18,16 @@ MonoBehaviour:
     dialogueText: Nah, sekarang agak tricky nih!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Kamu inget CO dari lab kota? Waktu itu CO gagal dengan ikatan
-      tunggal. Tapi ternyata CO bisa stabil lho \u2014 caranya beda dari yang kamu
-      kira!"
+    dialogueText: Kamu inget CO dari lab kota? Waktu itu CO gagal dengan ikatan tunggal.
+      Tapi ternyata CO bisa stabil lho caranya beda dari yang kamu kira!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
     dialogueText: CO itu sebenernya punya ikatan rangkap tiga antara Karbon dan Oksigen.
       Dua unsur yang berbeda, tapi bisa berikatan tiga kali!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Atom O-nya udah siap di sini. Tapi si Karbon-nya malah kabur entah
-      ke mana di ruangan ini. Cariin dulu ya!
+    dialogueText: Atom O-nya udah siap di sini. Tapi si Karbon-nya belum ketemu coba
+      kamu cari di ruang generator ya
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 1e6c1aaacefa99e47806edb8f61b961d, type: 2}
   waitingDialogue: {fileID: 0}

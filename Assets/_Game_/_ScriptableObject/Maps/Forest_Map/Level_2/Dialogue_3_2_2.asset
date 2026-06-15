@@ -15,7 +15,10 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Pergi ke Combiner dan buat senyawa N2!
+    dialogueText: Coba gabungkan ke dua unsur N teresebut
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Hati-hati ya! alatnya mudah rusak
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 2c8f3908031232a4e933df19c72a7a50, type: 2}
   waitingDialogue: {fileID: 0}

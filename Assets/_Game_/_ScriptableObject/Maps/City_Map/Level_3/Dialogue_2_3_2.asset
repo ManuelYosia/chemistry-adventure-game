@@ -13,15 +13,12 @@ MonoBehaviour:
   m_Name: Dialogue_2_3_2
   m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
-  - characterName: System
-    characterSprite: {fileID: 0}
-    dialogueText: Satu unsur O yang hilang telah ditemukan!
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: 'Dapet semuanya! Ini dia momen yang ditunggu-tunggu! '
-  - characterName: System
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Bawa unsur ke Combiner dan buat senyawa CO2!
+  - characterName: Player
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Nah akhirnya ketemu juga!
+  - characterName: Player
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Saatnya mencari combiner untuk menggabungkan ketiga unsur.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 67a2c7a6d69e8f6428737a2446c40fad, type: 2}
   waitingDialogue: {fileID: 0}

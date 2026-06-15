@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Cari combiner untuk membuat senyawa!
+  hudDescription: Pergi ke combiner di ruangan utama dan buat senyawa O2
   onSuccessDialogue: {fileID: 11400000, guid: 4041693d4926dd84d966160b0802c787, type: 2}
   completesLevel: 0
   targetInteractableID: Combiner

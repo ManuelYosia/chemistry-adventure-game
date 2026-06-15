@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Dialogue_3_1_2
   m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: 'Nah itu dia! Ayo bawa ke Combiner! '
-  - characterName: System
-    characterSprite: {fileID: 0}
-    dialogueText: Bawa unsur ke Combiner dan buat senyawa N2!
+  - characterName: Player
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Nah, ini dia atom Nitrogen-nya!
+  - characterName: Player
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Sekarang tinggal bawa ke Combiner!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: ce34a77e7cd2476468e0f2d9cfd70eb9, type: 2}
   waitingDialogue: {fileID: 0}

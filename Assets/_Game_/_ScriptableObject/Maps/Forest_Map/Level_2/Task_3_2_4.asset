@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SubmissionTaskData
   type: 0
   showTaskOnHUD: 1
-  hudDescription: Temui professor untuk memberikan laporan penelitian!
+  hudDescription: Berikan senyawa N2 ke Profesor
   onSuccessDialogue: {fileID: 11400000, guid: 855d08bf4cc386642b37d6cdf7e7f6aa, type: 2}
   completesLevel: 0
   targetCompound: {fileID: 11400000, guid: 9da8cab7435cff845aa233f11ec358be, type: 2}

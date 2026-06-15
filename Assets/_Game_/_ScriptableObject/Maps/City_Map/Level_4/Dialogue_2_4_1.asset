@@ -15,18 +15,18 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Eh, kamu liat nggak? Ada yang ngacak-ngacak struktur CO2
+    dialogueText: Eh lihat, ada yang berusaha untuk membuat senyawa CO2.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Mereka naruh Oksigen di tengah, Karbon di pinggir. Salah total!
+    dialogueText: Tapi sayangnya mereka menjadikan unsur Oksigen sebagai pusat dari
+      senyawa
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Dalam sebuah molekul, ada yang namanya atom pusat \u2014 atom
-      yang jadi 'bos'-nya, yang ngiket semua atom lain."
+    dialogueText: Itu tidak akan berhasil sampai kapan pun!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Nah, aku mau tau dulu seberapa paham kamu soal ini. Jawab beberapa
-      pertanyaanku ya!
+    dialogueText: Nah, aku mau tau dulu seberapa paham kamu soal ini. Jawab pertanyaanku
+      ya!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: ae2aebb2d5521f84da413358929daa5e, type: 2}
   waitingDialogue: {fileID: 0}

@@ -15,8 +15,7 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Satu atom C dan satu atom O. Kali ini bukan rangkap dua seperti
-      di CO\u2082 \u2014 tapi rangkap tiga! Coba hubungkan mereka sekarang."
+    dialogueText: Hati-hati ya! Alatnya mudah rusak
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 42847c10b9a9eb6438563126a0710758, type: 2}
   waitingDialogue: {fileID: 0}

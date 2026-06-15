@@ -132,6 +132,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1831156132}
     m_Modifications:
+    - target: {fileID: 396166101119513671, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
+      propertyPath: m_Text
+      value: Hutan
+      objectReference: {fileID: 0}
     - target: {fileID: 2647967384139772540, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
       propertyPath: m_Name
       value: Card (2)
@@ -1926,6 +1930,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1831156132}
     m_Modifications:
+    - target: {fileID: 396166101119513671, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
+      propertyPath: m_Text
+      value: Sekolah
+      objectReference: {fileID: 0}
     - target: {fileID: 2647967384139772540, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
       propertyPath: m_Name
       value: Card
@@ -2029,7 +2037,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 396166101119513671, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
       propertyPath: m_Text
-      value: City
+      value: Kota
       objectReference: {fileID: 0}
     - target: {fileID: 2647967384139772540, guid: 42854d33da79148488bbe2a5acac523d, type: 3}
       propertyPath: m_Name

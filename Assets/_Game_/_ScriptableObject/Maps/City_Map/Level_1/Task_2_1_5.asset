@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SubmissionTaskData
   type: 0
   showTaskOnHUD: 1
-  hudDescription: Berikan senyawa O2 ke Profesor!
+  hudDescription: Berikan senyawa O2 ke Profesor
   onSuccessDialogue: {fileID: 11400000, guid: a6b5c813e6344ad44b9e800f253adf93, type: 2}
   completesLevel: 0
   targetCompound: {fileID: 11400000, guid: a7947c69efc9a46479628b18eb31b9c0, type: 2}

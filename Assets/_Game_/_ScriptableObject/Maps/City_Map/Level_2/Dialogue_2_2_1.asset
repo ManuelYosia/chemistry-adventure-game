@@ -18,8 +18,8 @@ MonoBehaviour:
     dialogueText: Nah ini nih yang bikin aku pusing dari tadi.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Jadi gini \u2014 ada yang coba hubungin atom Karbon sama Oksigen,
-      tapi hasilnya error. Tau kenapa?"
+    dialogueText: Jadi gini, ada yang coba menggabungkan atom Karbon sama Oksigen,
+      tapi hasilnya error. Tau kenapa?
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
     dialogueText: Karena mereka cuma pakai satu ikatan. Padahal Karbon butuh 4 ikatan

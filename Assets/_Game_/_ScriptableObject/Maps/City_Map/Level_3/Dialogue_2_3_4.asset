@@ -15,8 +15,7 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: CO2 berhasil! Simetris, stabil, sempurna! Karbon seneng banget
-      nih, 4 ikatannya akhirnya terpenuhi.
+    dialogueText: Bagus! Kamu berhasil membuat senyawa CO2 yang stabil.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 20f55c47cf7f8564f8f869daa3087938, type: 2}
   waitingDialogue: {fileID: 0}

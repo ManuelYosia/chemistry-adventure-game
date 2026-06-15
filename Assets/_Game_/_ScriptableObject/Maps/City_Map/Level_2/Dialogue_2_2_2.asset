@@ -15,7 +15,7 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Nah lanjut ke pertanyaan selanjutnya.
+    dialogueText: Nah lanjut ke pertanyaan berikutnya.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 4154731eb9d0f60478b87009bc491a19, type: 2}
   waitingDialogue: {fileID: 0}

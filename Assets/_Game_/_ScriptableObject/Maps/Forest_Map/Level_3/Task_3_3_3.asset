@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Cari combiner segera!
+  hudDescription: Pergi ke Combiner dan hubungkan C dengan O
   onSuccessDialogue: {fileID: 11400000, guid: 2997f7180b1f8374291e5748b4143b92, type: 2}
   completesLevel: 0
   targetInteractableID: Combiner

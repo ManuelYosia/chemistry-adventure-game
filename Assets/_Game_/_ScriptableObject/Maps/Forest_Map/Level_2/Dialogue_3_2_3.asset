@@ -13,13 +13,9 @@ MonoBehaviour:
   m_Name: Dialogue_3_2_3
   m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Tepat! Ikatan rangkap tiga pakai 3 pasangan elektron \u2014 makanya
-      dia jauh lebih kuat dari rangkap dua maupun tunggal."
-  - characterName: System
-    characterSprite: {fileID: 0}
-    dialogueText: Berikan senyawa N2 ke Profesor!
+  - characterName: Player
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Tiga pasangan elektron sekaligus pantas aja ikatannya sekuat ini!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 6231c77bb1cd4b54b9ae0eb46d6935b6, type: 2}
   waitingDialogue: {fileID: 0}

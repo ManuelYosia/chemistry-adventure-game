@@ -15,24 +15,21 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Oke, dari tadi kamu udah tau masalahnya \u2014 Karbon butuh lebih
-      dari satu Oksigen!"
+    dialogueText: Oke, dari tadi kamu udah tau masalahnya Karbon butuh lebih dari
+      satu Oksigen!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Kali ini ada satu atom Karbon dan DUA atom Oksigen. Kalau digabungin
-      dengan ikatan rangkap dua di kanan dan kiri, hasilnya bakal sempurna!
+    dialogueText: Kali ini ada satu atom Karbon dan dua atom Oksigen. Kalau digabungkan
+      dengan ikatan rangkap dua di kanan dan kiri, akan menghasilkan senyawa yang
+      stabil!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Namanya CO\u2082 \u2014 karbon dioksida. Yang kamu keluarin tiap
-      kali napas itu lho."
+    dialogueText: Namanya CO2 atau karbon dioksida. Yang kamu keluarin tiap kali
+      napas itu lho.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Namanya CO\u2082 \u2014 karbon dioksida. Yang kamu keluarin tiap
-      kali napas itu lho."
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Satu atom O-nya lagi kabur di sekitar reaktor ini. Cariin cepet
-      ya!
+    dialogueText: Satu atom O-nya hilang di sekitar ruangan reaktor. Coba kamu kesana
+      dan temukan atom O tersebut.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 823aa6e6e2addd849a95101e065665d6, type: 2}
   waitingDialogue: {fileID: 0}

@@ -18,13 +18,16 @@ MonoBehaviour:
     dialogueText: "Nah, ini ruangan yang paling aku suka \u2014 ruang analisis!"
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Sekarang kita bandingkan dua molekul yang udah kamu kenal \u2014
-      O2 dari kota dan N2 dari sini. Keduanya mirip \u2014 sama-sama dua atom yang
-      berikatan. Tapi ikatan mereka beda!"
+    dialogueText: Sekarang kita bandingkan dua molekul yang udah kamu kenal  O2 dari
+      kota dan N2 dari sini.
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Keduanya mirip sama-sama dua atom yang berikatan. Tapi ikatan mereka
+      beda!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
     dialogueText: O2 pakai ikatan rangkap dua. N2 pakai ikatan rangkap tiga. Dan
-      karena itu, N2 jauh lebih kuat dari O2
+      karena itu, N2 jauh lebih kuat dari O2.O2
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
     dialogueText: Nah, aku mau tau seberapa paham kamu soal ini. Jawab pertanyaanku

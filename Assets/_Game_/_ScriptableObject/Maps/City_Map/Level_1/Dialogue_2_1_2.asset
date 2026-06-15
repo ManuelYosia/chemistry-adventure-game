@@ -13,12 +13,9 @@ MonoBehaviour:
   m_Name: Dialogue_2_1_2
   m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
   dialogueEntries:
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Nah itu dia! Ayo bawa ke Combiner!
-  - characterName: System
-    characterSprite: {fileID: 0}
-    dialogueText: "Bawa unsur ke Combiner dan buat senyawa O\u2082!"
+  - characterName: Kai
+    characterSprite: {fileID: -1623035907476497291, guid: 139a997931516d3489b5fcf3ef08c1eb, type: 3}
+    dialogueText: Nah ketemu! Saatnya ke combiner untuk menyatukan!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 7b5d5530855fd354b801085f9f3ac1a6, type: 2}
   waitingDialogue: {fileID: 0}

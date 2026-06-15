@@ -15,8 +15,11 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Ini bukti bahwa jumlah ikatan itu penting banget. Unsur yang sama,
-      tapi dengan ikatan yang tepat, hasilnya jauh berbeda. Nah, aku mau tanya dulu.
+    dialogueText: 'Ini bukti bahwa jumlah ikatan itu penting banget. Unsur yang sama,
+      tapi dengan ikatan yang tepat, hasilnya jauh berbeda. '
+  - characterName: Professor
+    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
+    dialogueText: Nah, aku mau tanya dulu.
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 2743eb2821a03514a9889b1dd97953ea, type: 2}
   waitingDialogue: {fileID: 0}

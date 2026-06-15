@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CraftingTaskData
   type: 3
   showTaskOnHUD: 1
-  hudDescription: Buat senyawa CO
+  hudDescription: Pergi ke Combiner dan hubungkan C dengan O
   onSuccessDialogue: {fileID: 11400000, guid: e10cffb138060cf4cb74a807267650e8, type: 2}
   completesLevel: 0
   targetCompound: {fileID: 11400000, guid: 79a13384a8a14ae45ad215695df772db, type: 2}

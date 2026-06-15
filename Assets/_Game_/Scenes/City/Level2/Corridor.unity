@@ -1002,7 +1002,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 60
-    OrthographicSize: 5.9171715
+    OrthographicSize: 3
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -1231,7 +1231,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5.9171715
+  orthographic size: 3
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1528,10 +1528,37 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a7947c69efc9a46479628b18eb31b9c0, type: 2}
   hintPanel: {fileID: 1837631800}
   hintButton: {fileID: 1837631799}
-  combineButton: {fileID: 0}
+  combineButton: {fileID: 1297029467}
   hintText: {fileID: 1837631798}
-  feedbackText: {fileID: 0}
+  feedbackText: {fileID: 1297029466}
   penaltyCooldown: 3
+--- !u!224 &1279805290 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8167895448587863233, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+  m_PrefabInstance: {fileID: 1837631794}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1297029466 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6938925610458065829, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+  m_PrefabInstance: {fileID: 1837631794}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1297029467 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3789841263403773074, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+  m_PrefabInstance: {fileID: 1837631794}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1334571637
 GameObject:
   m_ObjectHideFlags: 0
@@ -2828,8 +2855,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0edb3c42581dda439a66b912aeb3d55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerManager
-  floatingTextPrefab: {fileID: 0}
-  floatingTextSpawnPoint: {fileID: 0}
+  floatingTextPrefab: {fileID: 3627071976655161345, guid: 4e31f50301623f44f8d96685d0b712a3, type: 3}
+  floatingTextSpawnPoint: {fileID: 1279805290}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -15,8 +15,7 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Dua atom O udah siap. Hubungkan mereka dengan ikatan rangkap dua
-      ya. Dua garis, bukan satu!
+    dialogueText: Hati-hati ya! alat ini mudah rusak
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 62db25f9a45f26a418a3e17b33aa73ff, type: 2}
   waitingDialogue: {fileID: 0}

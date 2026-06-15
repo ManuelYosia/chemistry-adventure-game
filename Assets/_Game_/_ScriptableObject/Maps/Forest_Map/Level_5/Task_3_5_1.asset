@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Temui Profesor di ruang evaluasi!
+  hudDescription: Temui Profesor di ruang evaluasi
   onSuccessDialogue: {fileID: 11400000, guid: c3e5ed9fb1cc53d408ae1bac005b6ece, type: 2}
   completesLevel: 0
   targetInteractableID: Professor

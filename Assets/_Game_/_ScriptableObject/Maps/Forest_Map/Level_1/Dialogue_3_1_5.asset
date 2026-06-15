@@ -12,11 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c97af162cb4dc44d8d755ca8e6c9c74, type: 3}
   m_Name: Dialogue_3_1_5
   m_EditorClassIdentifier: Assembly-CSharp::InstructionDialogueData
-  dialogueEntries:
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "N\u2082 berhasil terbentuk! Tau nggak, 78% udara yang kamu hirup
-      itu adalah Nitrogen dalam bentuk N2."
+  dialogueEntries: []
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: b2a6f9d4cc56c5443896625f2d71819f, type: 2}
   waitingDialogue: {fileID: 0}

@@ -321,6 +321,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1244275197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &67030041 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6953167264244229098, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+  m_PrefabInstance: {fileID: 1837631794}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!224 &68811367 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8167895448587863233, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+  m_PrefabInstance: {fileID: 1837631794}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &78929884
 GameObject:
   m_ObjectHideFlags: 0
@@ -368,7 +384,7 @@ MonoBehaviour:
   hudPanel: {fileID: 1837631809}
   timerText: {fileID: 1837631808}
   bonusText: {fileID: 0}
-  actionHintText: {fileID: 1837631795}
+  actionHintText: {fileID: 67030041}
   actionHintObject: {fileID: 1837631796}
   normalColor: {r: 0, g: 1, b: 0, a: 1}
   warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -1438,9 +1454,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a03463169b47f3041aae1f5c6cb31875, type: 2}
   hintPanel: {fileID: 1837631800}
   hintButton: {fileID: 1837631799}
-  combineButton: {fileID: 0}
+  combineButton: {fileID: 1837631795}
   hintText: {fileID: 1837631798}
-  feedbackText: {fileID: 0}
+  feedbackText: {fileID: 1990259641}
   penaltyCooldown: 3
 --- !u!1 &1334571637
 GameObject:
@@ -2550,15 +2566,15 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
 --- !u!114 &1837631795 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6953167264244229098, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3789841263403773074, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
   m_PrefabInstance: {fileID: 1837631794}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1837631796 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 872973386965831146, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
@@ -2779,6 +2795,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2456082981102202801, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
   m_PrefabInstance: {fileID: 1837631794}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1990259641 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6938925610458065829, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}
+  m_PrefabInstance: {fileID: 1837631794}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &2021373399
 GameObject:
   m_ObjectHideFlags: 0
@@ -3028,8 +3055,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0edb3c42581dda439a66b912aeb3d55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerManager
-  floatingTextPrefab: {fileID: 0}
-  floatingTextSpawnPoint: {fileID: 0}
+  floatingTextPrefab: {fileID: 3627071976655161345, guid: 4e31f50301623f44f8d96685d0b712a3, type: 3}
+  floatingTextSpawnPoint: {fileID: 68811367}
 --- !u!224 &2135325181 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1993587339821131620, guid: 3f74c3e6c619ad3429943a9ded2c5c36, type: 3}

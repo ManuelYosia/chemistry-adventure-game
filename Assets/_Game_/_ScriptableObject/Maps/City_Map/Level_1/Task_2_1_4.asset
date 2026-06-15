@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CraftingTaskData
   type: 3
   showTaskOnHUD: 1
-  hudDescription: Buat senyawa O2!
+  hudDescription: Pergi ke combiner di ruangan utama dan buat senyawa O2
   onSuccessDialogue: {fileID: 11400000, guid: 5d7d5a5ced270a7488b1274c449696d3, type: 2}
   completesLevel: 0
   targetCompound: {fileID: 11400000, guid: a7947c69efc9a46479628b18eb31b9c0, type: 2}

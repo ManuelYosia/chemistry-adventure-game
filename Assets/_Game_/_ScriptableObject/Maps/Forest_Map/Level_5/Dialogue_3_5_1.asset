@@ -15,27 +15,24 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Ini dia \u2014 ruang evaluasi terakhir. Kamu udah jauh banget
-      lho."
+    dialogueText: Ini dia ruang evaluasi terakhir
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
     dialogueText: Dari lab sekolah, lab kota, sampai lab hutan ini. Kamu udah ketemu
       ikatan kovalen tunggal, rangkap dua, dan rangkap tiga. Semua ikatan di dunia
-      kimia kovalen udah kamu pelajari!
+      kimia kovalen sudah kamu pelajari!
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Sekarang satu hal terakhir \u2014 buktiin bahwa kamu beneran ngerti
-      semuanya. Bukan cuma hafal rumusnya, tapi ngerti kenapa ikatan-ikatan itu terbentuk."
+    dialogueText: Sekarang satu hal terakhir buktikan bahwa kamu beneran memahami
+      semuanya. Bukan cuma hafal rumusnya, tapi mengerti kenapa ikatan-ikatan itu
+      terbentuk
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Kalau kamu bisa jawab pertanyaan terakhir ini, semua laboratorium
-      akan kembali stabil \u2014 sekolah, kota, dan hutan ini."
+    dialogueText: Kalau kamu bisa jawab pertanyaan terakhir ini, maka tugas mu akan
+      berakhir
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Aku percaya sama kamu. Lakukan yang terbaik!
-  - characterName: Professor
-    characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: "Sebelum aku resmi meluluskan kamu \u2014 dua pertanyaan terakhir!"
+    dialogueText: 'Aku percaya sama kamu. Lakukan yang terbaik! '
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 2e32b2e33c5fb3a43a9d57f467d94f32, type: 2}
   waitingDialogue: {fileID: 0}

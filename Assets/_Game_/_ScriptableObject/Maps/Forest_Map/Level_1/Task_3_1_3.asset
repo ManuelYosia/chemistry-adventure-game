@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplorationTaskData
   type: 2
   showTaskOnHUD: 1
-  hudDescription: Segera cari combiner untuk membuat senyawa N2
+  hudDescription: Pergi ke Combiner di ruang eksperimen dan hubungkan kedua atom
+    N
   onSuccessDialogue: {fileID: 11400000, guid: bd5fdf642f4173a4fb55625bfda927e4, type: 2}
   completesLevel: 0
   targetInteractableID: Combiner

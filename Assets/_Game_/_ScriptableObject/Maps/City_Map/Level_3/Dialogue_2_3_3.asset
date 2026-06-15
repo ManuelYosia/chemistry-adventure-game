@@ -15,8 +15,7 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Satu atom C di tengah, dua atom O di kanan dan kiri. Masing-masing
-      dihubungkan dengan ikatan rangkap dua. Coba sekarang!
+    dialogueText: Hati-hati alat ini sangat mudah sekali rusak!
   nextDialogue: {fileID: 0}
   taskToAssign: {fileID: 11400000, guid: 315878a5723b261439ad74226a18c2df, type: 2}
   waitingDialogue: {fileID: 0}

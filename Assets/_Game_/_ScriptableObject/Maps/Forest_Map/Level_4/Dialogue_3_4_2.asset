@@ -15,7 +15,7 @@ MonoBehaviour:
   dialogueEntries:
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
-    dialogueText: Bagus! Kamu sudah menjadi lebih pintar hahaha.
+    dialogueText: Bagus! Kamu sudah menjadi lebih pintar.
   - characterName: Professor
     characterSprite: {fileID: 6875680299717860759, guid: 1ddff1ee55e401c4aa6777e86878bf47, type: 3}
     dialogueText: Sekarang lanjut ke pertanyaan selanjutnya
